@@ -101,7 +101,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 const tree={}; M.forEach((r,i)=>{const [s,a]=r.k.split('.').map(Number);(tree[s]=tree[s]||{});(tree[s][a]=tree[s][a]||[]).push(i);});
 const sks=Object.keys(tree).map(Number).sort((a,b)=>a-b);
 function chName(s,a){const rows=tree[s][a];const last=M[rows[rows.length-1]];
-  if(last.colophon){const m=last.colophon.match(/([^\s]+ऽध्यायः)/);if(m)return {dev:m[1],done:true};}
+  if(last.colophon){const m=last.colophon.match(/([^\s]+ऽध्यायः)/);if(m)return {dev:m[1].replace(/^.*स्कन्धे(ऽ)?/,(x,g)=>g?'अ':''),done:true};}
   return {dev:'अध्यायः '+devDig(a),done:false};}
 let script=localStorage.getItem('bmv_script')||'dev';
 const $=id=>document.getElementById(id);
