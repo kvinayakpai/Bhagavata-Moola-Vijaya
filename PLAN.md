@@ -64,8 +64,8 @@ alone runs to many sessions. Progress is tracked by page in `_state.txt`.
 
 ## 6. Decisions for the project owner
 
-1. **Publishing.** This repository is public and the edition is copyrighted. Until decided, digitized text and
-   page images are kept out of this repository.
+1. **Publishing.** Decided 2026-12-12 by the owner: push typed text and page images to this public repository
+   as each batch is done.
 2. **Meanings.** Whether to add English, Hindi or Kannada meanings at all, given that the book has none.
 3. **Konkani.** Per the playbook, only after a 10–20 verse pilot reviewed by a native speaker, dialect chosen first.
 4. **Review.** Who reviews the Sanskrit text against the book before it is called final.
