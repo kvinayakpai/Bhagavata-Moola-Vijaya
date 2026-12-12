@@ -1,0 +1,11 @@
+BHAGAVATA MOOLA VIJAYA — STATE FILE
+Last updated: 2026-12-12
+
+Source: Drive "bhagavata moolah vijaya.pdf" (953 PDF pages; book page n = PDF page n + 44).
+Access: Drive connector cannot download files over 10 MB; read page images through the Drive viewer
+with the file's link sharing on.
+
+Phase 1 (digitize mula): not started in repo. Working copy kept outside the public repo (see README Rights).
+Last book page digitized: none
+Last key: none
+Open decisions: publishing (repo is public); meanings; Konkani pilot.

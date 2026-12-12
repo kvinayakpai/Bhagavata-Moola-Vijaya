@@ -1,0 +1,29 @@
+# Bhagavata Moola Vijaya
+
+A verse-keyed digital edition and viewer of the Sanskrit mūla of the Śrīmad Bhāgavatam,
+Vaiṣṇava recension, modelled on the Tatva Jalam viewer (`kvinayakpai/Bhagavadgita`).
+
+**Status (2026-12-12): planning. No text has been digitized or published yet.** See `PLAN.md` and `_state.txt`.
+
+## Source: one source of truth
+
+The only source for this project is the printed book:
+
+> *Śrīmadbhāgavatam — Vaiṣṇavapāṭhaḥ (The Vaiṣṇava Recension)*, edited by P.S. Śeṣagiri Ācārya.
+> Published by Śrī Pejāvara Adhokṣaja Maṭha, Udupi, and Pūrṇaprajña Saṃśodhana Mandiram, Bengaluru.
+> Fourth edition, 2012. xliv + 910 pages. © Pūrṇaprajña Saṃśodhana Mandiram, Bangalore.
+
+## Source-only rule
+
+- Nothing is added from general knowledge, the internet, or memory.
+- No other edition, recension, commentator or tradition is brought in, even to fill a gap.
+- Printed spellings are kept as printed. Corrections come only from the book's own errata list
+  (śuddhipatra), and every change is logged in `CORRECTIONS.md` with the page and the exact wording.
+- Where a page cannot be read with certainty, the verse is marked as unverified in the state file.
+  No placeholder text is ever written into the content files.
+- Completeness is under-claimed: a verse is "verified" only after it has been checked against the page image.
+
+## Rights
+
+The edited text, footnotes and scans are © Pūrṇaprajña Saṃśodhana Mandiram. The digitized text and page
+images are held outside this public repository until the owner of this project decides how they may be published.
