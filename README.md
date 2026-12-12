@@ -25,5 +25,5 @@ The only source for this project is the printed book:
 
 ## Rights
 
-The edited text, footnotes and scans are © Pūrṇaprajña Saṃśodhana Mandiram. The digitized text and page
-images are held outside this public repository until the owner of this project decides how they may be published.
+The edited text, footnotes and scans are © Pūrṇaprajña Saṃśodhana Mandiram. The owner of this project chose
+on 2026-12-12 to publish the digitized text and page images in this public repository as each batch is done.

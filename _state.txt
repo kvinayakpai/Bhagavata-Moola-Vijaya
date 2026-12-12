@@ -2,10 +2,15 @@ BHAGAVATA MOOLA VIJAYA — STATE FILE
 Last updated: 2026-12-12
 
 Source: Drive "bhagavata moolah vijaya.pdf" (953 PDF pages; book page n = PDF page n + 44).
-Access: Drive connector cannot download files over 10 MB; read page images through the Drive viewer
+Access: Drive connector cannot download files over 10 MB; page images are read through the Drive viewer
 with the file's link sharing on.
 
-Phase 1 (digitize mula): not started in repo. Working copy kept outside the public repo (see README Rights).
-Last book page digitized: none
-Last key: none
-Open decisions: publishing (repo is public); meanings; Konkani pilot.
+Phase 1 (digitize mula): in progress. Source file: data/mula_dev.jsonl (one śloka per line).
+  Fields: k (skandha.adhyaya.shloka), pg (book page), t (text, footnote marks as superscripts),
+  sp (speaker line before the śloka), fn (footnotes on that page keyed by mark), colophon (adhyaya end),
+  head (headings above), flag (reading to re-check at higher zoom; NOT yet verified).
+Last book page digitized: 3 (partly; 1.2.18 is the last full śloka typed; p.3 footnotes not yet typed)
+Last key: 1.2.18
+Unverified: every line carrying "flag"; p.3 footnotes 1 and 2 (marks on 1.2.14, 1.2.16).
+Publishing: owner chose public repo (2026-12-12).
+Open decisions: meanings (book has none; not started); Konkani pilot.
