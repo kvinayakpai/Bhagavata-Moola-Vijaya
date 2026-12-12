@@ -3,7 +3,7 @@
 A verse-keyed digital edition and viewer of the Sanskrit mūla of the Śrīmad Bhāgavatam,
 Vaiṣṇava recension, modelled on the Tatva Jalam viewer (`kvinayakpai/Bhagavadgita`).
 
-**Status (2026-12-12): planning. No text has been digitized or published yet.** See `PLAN.md` and `_state.txt`.
+**Status (2026-12-12): typing in progress.** Book pages 1–241 of 909 are typed (Skandha 1–3, Skandha 4 up to 4.29.7). The viewer (`index.html`, built by `tools/build_site.py` into `assets/mula.js`) shows everything typed so far in Devanagari and in Kannada script. Nothing is proofread against the errata yet, and there is no translation. See `PLAN.md` and `_state.txt`.
 
 ## Source: one source of truth
 

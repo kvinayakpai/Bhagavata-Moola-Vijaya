@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>श्रीमद्भागवतम् · Bhāgavata Mūla (Vaiṣṇava recension)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif+Kannada:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6ee; --paper:#fffdf8; --ink:#2b2118; --muted:#7a6a58; --line:#e7dccb;
+  --accent:#8a3b12; --accent-soft:#f3e3d3; --flag:#9a6b00; --flag-bg:#fff6dc;
+  --dev:'Noto Serif Devanagari',serif; --kn:'Noto Serif Kannada',serif; --ui:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#17130f;--paper:#201a15;--ink:#eee4d6;--muted:#a8977f;--line:#3a3028;--accent:#e0915c;--accent-soft:#3a2a1e;--flag:#e6bb55;--flag-bg:#2e2615}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px}
+header{background:var(--paper);border-bottom:1px solid var(--line);padding:18px 20px 12px}
+.wrap{max-width:980px;margin:0 auto}
+h1{margin:0;font-family:var(--dev);font-weight:600;font-size:28px;color:var(--accent)}
+.sub{color:var(--muted);margin-top:4px;font-size:13.5px;line-height:1.5}
+.progress{margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.bar{flex:1;min-width:160px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 20px}
+.controls .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,input[type=search]{font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+select.dev{font-family:var(--dev)}
+input[type=search]{flex:1;min-width:180px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:13.5px;padding:7px 11px;border:0;background:var(--paper);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--accent);color:#fff}
+label.chk{font-size:13px;color:var(--muted);display:flex;gap:5px;align-items:center;cursor:pointer}
+main{padding:18px 20px 60px}
+.chhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:6px 0 14px}
+.chtitle{font-family:var(--dev);font-size:22px;color:var(--accent)}
+.nav button{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.nav button:disabled{opacity:.4;cursor:default}
+.head{text-align:center;font-family:var(--dev);font-size:19px;margin:18px 0 8px;color:var(--accent)}
+.head.kn{font-family:var(--kn)}
+.v{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;position:relative}
+.v.hit{outline:2px solid var(--accent)}
+.sp{font-family:var(--dev);text-align:center;font-weight:600;color:var(--accent);margin:2px 0 6px;font-size:16px}
+.sp.kn{font-family:var(--kn)}
+.txt{font-family:var(--dev);font-size:20px;line-height:1.75}
+.txt.kn{font-family:var(--kn);font-size:19px}
+.txt+.txt{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.meta{display:flex;gap:12px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.key{font-weight:600;color:var(--ink)}
+.pg{color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.fns{margin-top:8px;padding-top:6px;border-top:1px solid var(--line);font-size:14px}
+.fn{font-family:var(--dev);color:var(--muted);line-height:1.6}
+.fn.kn{font-family:var(--kn)}
+.fn b{font-family:var(--ui);font-weight:600;color:var(--ink);margin-right:4px}
+.flag{margin-top:8px;background:var(--flag-bg);color:var(--flag);border-radius:8px;padding:6px 9px;font-size:12.5px;line-height:1.5}
+.flag::before{content:'Reading note: '}
+body:not(.showflags) .flag{display:none}
+.flagdot{width:7px;height:7px;border-radius:50%;background:var(--flag);display:inline-block}
+.col{text-align:center;font-family:var(--dev);font-size:17px;margin:14px 0 22px;color:var(--accent)}
+.col.kn{font-family:var(--kn)}
+.empty{color:var(--muted);text-align:center;padding:40px}
+.result{cursor:pointer}
+.note{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;z-index:20;overflow:auto;padding:20px}
+#lb.on{display:block}
+#lb img{display:block;margin:0 auto;max-width:min(100%,900px);background:#fff}
+#lb .x{position:fixed;top:12px;right:16px;color:#fff;font-size:28px;cursor:pointer;font-family:var(--ui)}
+#lb .cap{color:#ddd;text-align:center;font-size:13px;margin-bottom:8px}
+</style>
+</head>
+<body class="showflags">
+<header><div class="wrap">
+  <h1>श्रीमद्भागवतम् · ಶ್ರೀಮದ್ಭಾಗವತಮ್</h1>
+  <div class="sub">Vaiṣṇava recension (वैष्णवपाठः), edited by P.S. Śeṣagiri Ācārya. Sri Pejavara Adhokshaja Mutt, Udupi, and Poornaprajna Samshodhana Mandiram, Bengaluru, 4th edition, 2012. Sanskrit mūla only, typed from the page images of the printed book.</div>
+  <div class="progress"><span id="prog"></span><div class="bar"><i id="progbar"></i></div></div>
+</div></header>
+<div class="controls"><div class="wrap">
+  <select id="sk" class="dev" aria-label="Skandha"></select>
+  <select id="ad" class="dev" aria-label="Adhyaya"></select>
+  <div class="seg" id="script">
+    <button data-s="dev" class="on">देवनागरी</button><button data-s="kn">ಕನ್ನಡ</button><button data-s="both">Both</button>
+  </div>
+  <input type="search" id="q" placeholder="Search the text (Devanagari or Kannada)…">
+  <label class="chk"><input type="checkbox" id="showflags" checked> Reading notes</label>
+</div></div>
+<main><div class="wrap" id="view"></div></main>
+<div id="lb"><div class="x" id="lbx">×</div><div class="cap" id="lbcap"></div><img id="lbimg" alt="Book page"></div>
+<script src="assets/mula.js"></script>
+<script>
+(function(){
+const M=window.MULA, META=window.MULA_META;
+const SKN=['','प्रथम','द्वितीय','तृतीय','चतुर्थ','पञ्चम','षष्ठ','सप्तम','अष्टम','नवम','दशम','एकादश','द्वादश'];
+const devDig=n=>String(n).replace(/[0-9]/g,d=>'०१२३४५६७८९'[d]);
+const knDig=n=>String(n).replace(/[0-9]/g,d=>'೦೧೨೩೪೫೬೭೮೯'[d]);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// group into skandha -> adhyaya
+const tree={}; M.forEach((r,i)=>{const [s,a]=r.k.split('.').map(Number);(tree[s]=tree[s]||{});(tree[s][a]=tree[s][a]||[]).push(i);});
+const sks=Object.keys(tree).map(Number).sort((a,b)=>a-b);
+function chName(s,a){const rows=tree[s][a];const last=M[rows[rows.length-1]];
+  if(last.colophon){const m=last.colophon.match(/([^\s]+ऽध्यायः)/);if(m)return {dev:m[1],done:true};}
+  return {dev:'अध्यायः '+devDig(a),done:false};}
+let script=localStorage.getItem('bmv_script')||'dev';
+const $=id=>document.getElementById(id);
+const pct=Math.round(100*META.last_page/META.book_pages);
+$('prog').textContent=`Typed so far: book pages 1–${META.last_page} of ${META.book_pages} (${pct}%), ${META.rows.toLocaleString()} ślokas, up to ${META.last_key}. Not yet proofread against the book's errata list. No translation.`;
+$('progbar').style.width=pct+'%';
+function fillSk(){ $('sk').innerHTML=sks.map(s=>`<option value="${s}">${SKN[s]}स्कन्धः (${s})</option>`).join(''); }
+function fillAd(s){ $('ad').innerHTML=Object.keys(tree[s]).map(Number).sort((a,b)=>a-b).map(a=>{const c=chName(s,a);return `<option value="${a}">${a}. ${c.dev}${c.done?'':' (typing in progress)'}</option>`}).join(''); }
+function lines(t){ // split a verse at the half-verse danda, keep the verse number on the last line
+  return t.split(' । ').map((x,i,arr)=>esc(x)+(i<arr.length-1?' ।':'')).join('<br>'); }
+function textBlock(r){
+  let h='';
+  if(script!=='kn') h+=`<div class="txt">${lines(r.t)}</div>`;
+  if(script!=='dev') h+=`<div class="txt kn">${lines(r.kn.t)}</div>`;
+  return h;}
+function both(dev,kn,cls){let h='';if(script!=='kn')h+=`<div class="${cls}">${esc(dev)}</div>`;if(script!=='dev'&&kn)h+=`<div class="${cls} kn">${esc(kn)}</div>`;return h;}
+function verse(i,hit){const r=M[i];let h='';
+  if(r.head) r.head.split(' | ').forEach((x,j)=>{h+=both(x,r.kn.head.split(' | ')[j],'head')});
+  h+=`<div class="v${hit?' hit':''}" id="v-${r.k}">`;
+  if(r.sp) h+=both(r.sp,r.kn.sp,'sp');
+  h+=textBlock(r);
+  if(r.post) h+=both(r.post,r.kn.post,'txt');
+  if(r.fn&&r.fn.length){h+='<div class="fns">';r.fn.forEach((f,j)=>{
+    if(script!=='kn')h+=`<div class="fn"><b>${esc(f.n)}</b>${esc(f.t)}</div>`;
+    if(script!=='dev')h+=`<div class="fn kn"><b>${esc(f.n)}</b>${esc(r.kn.fn[j])}</div>`;});h+='</div>';}
+  if(r.flag) h+=`<div class="flag">${esc(r.flag)}</div>`;
+  h+=`<div class="meta"><span class="key">${r.k}</span><span class="pg" data-pg="${r.pg}">Book page ${r.pg}${r.pg_end?'–'+r.pg_end:''}</span>${r.flag?'<span class="flagdot" title="Has a reading note"></span>':''}</div></div>`;
+  if(r.colophon) h+=both(r.colophon,r.kn.colophon,'col');
+  return h;}
+function show(s,a,focus){
+  $('sk').value=s; fillAd(s); $('ad').value=a;
+  const ads=Object.keys(tree[s]).map(Number).sort((x,y)=>x-y);
+  const all=[];sks.forEach(S=>Object.keys(tree[S]).map(Number).sort((x,y)=>x-y).forEach(A=>all.push([S,A])));
+  const idx=all.findIndex(p=>p[0]==s&&p[1]==a);
+  const c=chName(s,a);
+  let h=`<div class="chhead"><div class="chtitle">${SKN[s]}स्कन्धे ${c.dev}${c.done?'':' <small style="font-size:13px;color:var(--muted);font-family:var(--ui)">typing in progress</small>'}</div>
+  <div class="nav"><button id="prev" ${idx<=0?'disabled':''}>‹ Previous</button> <button id="next" ${idx>=all.length-1?'disabled':''}>Next ›</button></div></div>`;
+  tree[s][a].forEach(i=>h+=verse(i,focus&&M[i].k===focus));
+  h+=`<div class="nav" style="text-align:right"><button id="next2" ${idx>=all.length-1?'disabled':''}>Next chapter ›</button></div>`;
+  h+=note();
+  $('view').innerHTML=h;
+  const go=p=>{location.hash=p[0]+'.'+p[1];};
+  if(idx>0)$('prev').onclick=()=>go(all[idx-1]);
+  if(idx<all.length-1){$('next').onclick=()=>go(all[idx+1]);$('next2').onclick=()=>go(all[idx+1]);}
+  if(focus){const el=document.getElementById('v-'+focus);if(el)setTimeout(()=>el.scrollIntoView({block:'center'}),0);} else window.scrollTo(0,0);
+}
+function note(){return `<div class="note">The Devanagari is typed from the scanned book, page by page, exactly as printed; footnote readings marked ❀ are the book's readings from the oldest manuscript. Lines with a reading note have a glyph that is still to be re-checked against the page image; nothing has been corrected from outside the book. The Kannada is the same text written in Kannada letters (a letter-for-letter change of script, no change of wording). Click a book page number to see the scanned page.</div>`;}
+function search(q){
+  const qq=q.trim(); if(!qq){route();return;}
+  const res=[];for(let i=0;i<M.length&&res.length<200;i++){const r=M[i];const hay=r.t+' '+r.kn.t+' '+(r.sp||'')+' '+(r.fn||[]).map(f=>f.t).join(' ');if(hay.includes(qq))res.push(i);}
+  let h=`<div class="chhead"><div class="chtitle" style="font-family:var(--ui);font-size:17px">${res.length>=200?'First 200':res.length} result${res.length==1?'':'s'} for “${esc(qq)}”</div></div>`;
+  if(!res.length)h+='<div class="empty">No śloka typed so far contains that text.</div>';
+  res.forEach(i=>{h+=`<div class="result" data-k="${M[i].k}">${verse(i)}</div>`;});
+  $('view').innerHTML=h;
+  document.querySelectorAll('.result').forEach(el=>el.addEventListener('click',e=>{if(e.target.classList.contains('pg'))return;$('q').value='';location.hash=el.dataset.k;}));
+}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));const p=h.split('.').map(Number);
+  let s=sks[0],a=1,focus=null;
+  if(p[0]&&tree[p[0]]){s=p[0];if(p[1]&&tree[s][p[1]])a=p[1];else a=Number(Object.keys(tree[s])[0]);if(p[2])focus=h;}
+  show(s,a,focus);
+}
+fillSk();
+document.querySelectorAll('#script button').forEach(b=>{b.classList.toggle('on',b.dataset.s===script);b.onclick=()=>{script=b.dataset.s;localStorage.setItem('bmv_script',script);document.querySelectorAll('#script button').forEach(x=>x.classList.toggle('on',x===b));$('q').value?search($('q').value):route();};});
+$('sk').onchange=()=>{location.hash=$('sk').value+'.'+Object.keys(tree[$('sk').value])[0];};
+$('ad').onchange=()=>{location.hash=$('sk').value+'.'+$('ad').value;};
+let t;$('q').oninput=()=>{clearTimeout(t);t=setTimeout(()=>search($('q').value),250);};
+$('showflags').onchange=e=>document.body.classList.toggle('showflags',e.target.checked);
+document.addEventListener('click',e=>{if(e.target.classList.contains('pg')){const n=String(e.target.dataset.pg).padStart(4,'0');$('lbimg').src='pages/page_'+n+'.jpg';$('lbcap').textContent='Book page '+e.target.dataset.pg+' (scan)';$('lb').classList.add('on');e.stopPropagation();}});
+$('lbx').onclick=()=>{$('lb').classList.remove('on');};$('lb').onclick=e=>{if(e.target.id==='lb')$('lb').classList.remove('on');};
+addEventListener('hashchange',route);
+route();
+})();
+</script>
+</body>
+</html>
