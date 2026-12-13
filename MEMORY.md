@@ -10,3 +10,4 @@
 - Row field `post`: a half-line printed on its own line after the verse number (first use 4.23.33, book p.227); keep it out of `t` so `t` still ends with the number.
 - From Skandha 5 the book prints prose passages as numbered verses. A prose line-end hyphen is layout only; the word is joined. Two verses printed under one number (e.g. ॥ २०-२१ ॥ at 5.1, book p.253) are one row keyed 5.1.20-21.
 - A verse that runs over a page break: pg = page where it starts, pg2 = page where it ends; its footnotes from both pages go in its fn list. First case 5.1.23 (book pp.253-254; footnote 6 is printed on p.253).
+- Kannada meanings (Dec 13, Vinayak: "Need kannada meanings also"): data/kn_meaning.jsonl, one row per key {k, m, note?}; machine-made, labelled so on the site; sample 1.1.1-23 done; rest after typing. Disputed words are left untranslated with a note.
