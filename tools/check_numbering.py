@@ -9,7 +9,7 @@ for r in rows:
     if r.get('head') or r.get('colophon'): prev=k;continue
     m=re.search(r'॥ ([०-९]+(?:-[०-९]+)?) ॥\s*$',r['t'])
     if m:
-        if '-'.join(str(num(x)) for x in m.group(1).split('-'))!=p[-1]: print('NUMMISMATCH',k);bad+=1
+        if '-'.join(str(num(x)) for x in m.group(1).split('-'))!=p[-1] and not re.search(r'number printed [०-९]+; numbered '+p[-1]+' by sequence',r.get('flag','')): print('NUMMISMATCH',k);bad+=1
     elif 'no verse number printed' not in r.get('flag',''): print('NOEND',k);bad+=1
     lo=lambda x:x.split('-')[0]; hi=lambda x:x.split('-')[-1]
     if prev and prev.split('.')[:-1]==p[:-1] and hi(prev.split('.')[-1]).isdigit() and lo(p[-1]).isdigit() and int(lo(p[-1]))!=int(hi(prev.split('.')[-1]))+1: print('GAP',prev,k);bad+=1
