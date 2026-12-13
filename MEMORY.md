@@ -11,3 +11,4 @@
 - From Skandha 5 the book prints prose passages as numbered verses. A prose line-end hyphen is layout only; the word is joined. Two verses printed under one number (e.g. ॥ २०-२१ ॥ at 5.1, book p.253) are one row keyed 5.1.20-21.
 - A verse that runs over a page break: pg = page where it starts, pg2 = page where it ends; its footnotes from both pages go in its fn list. First case 5.1.23 (book pp.253-254; footnote 6 is printed on p.253).
 - Kannada meanings (Dec 13, Vinayak: "Need kannada meanings also"): data/kn_meaning.jsonl, one row per key {k, m, note?}; machine-made, labelled so on the site; sample 1.1.1-23 done; rest after typing. Disputed words are left untranslated with a note.
+- Dec 13: from book page 318 (6.1.18) to 385 the footnote marks were left out of `t` by mistake (175 rows on 55 pages). Pages 386 on have them again. Repair those rows from the saved scans in pages/ before the audits. The ³ in 1.9.46 (कुडुम्ब³) is a correct mark, not a stray.
