@@ -2,6 +2,8 @@
 
 Kannada script is a mechanical Devanagari -> Kannada letter mapping (no change of
 wording, no meaning). Every row keeps its Devanagari text as typed from the book.
+Kannada meanings (data/kn_meaning.jsonl) are machine-made, not from the book and
+not checked; the viewer labels them so.
 Run: python3 tools/build_site.py
 """
 import json, os, sys
@@ -9,6 +11,7 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'data', 'mula_dev.jsonl')
 OUT = os.path.join(ROOT, 'assets', 'mula.js')
+MEAN = os.path.join(ROOT, 'data', 'kn_meaning.jsonl')
 
 SPECIAL = {'ॐ': 'ಓಂ', '।': '।', '॥': '॥'}
 
@@ -39,6 +42,15 @@ ROMAN_SKANDHA = None
 
 def main():
     rows = [json.loads(l) for l in open(SRC, encoding='utf-8')]
+    mean = {}
+    if os.path.exists(MEAN):
+        for l in open(MEAN, encoding='utf-8'):
+            if l.strip():
+                m = json.loads(l); mean[m['k']] = m
+    keys = {r['k'] for r in rows}
+    for k in mean:
+        if k not in keys:
+            sys.exit(f'meaning for unknown key {k}')
     out = []
     for r in rows:
         o = {'k': r['k'], 'pg': r['pg'], 't': r['t']}
@@ -54,9 +66,13 @@ def main():
         if r.get('fn'):
             kn['fn'] = [to_kannada(x['t']) for x in r['fn']]
         o['kn'] = kn
+        if r['k'] in mean:
+            o['mkn'] = mean[r['k']]['m']
+            if mean[r['k']].get('note'):
+                o['mkn_note'] = mean[r['k']]['note']
         out.append(o)
     last = rows[-1]
-    meta = {'rows': len(rows), 'last_key': last['k'], 'last_page': last['pg'], 'book_pages': 909}
+    meta = {'rows': len(rows), 'last_key': last['k'], 'last_page': last['pg'], 'book_pages': 909, 'meanings': len(mean)}
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write('window.MULA_META=' + json.dumps(meta, ensure_ascii=False) + ';\n')
         f.write('window.MULA=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')

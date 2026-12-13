@@ -59,6 +59,10 @@ main{padding:18px 20px 60px}
 .flag{margin-top:8px;background:var(--flag-bg);color:var(--flag);border-radius:8px;padding:6px 9px;font-size:12.5px;line-height:1.5}
 .flag::before{content:'Reading note: '}
 body:not(.showflags) .flag{display:none}
+.mean{margin-top:10px;background:var(--accent-soft);border-radius:8px;padding:8px 11px;font-family:var(--kn);font-size:16px;line-height:1.7}
+.mean .ml{display:block;font-family:var(--ui);font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.mean .mn{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+body:not(.showmean) .mean{display:none}
 .flagdot{width:7px;height:7px;border-radius:50%;background:var(--flag);display:inline-block}
 .col{text-align:center;font-family:var(--dev);font-size:17px;margin:14px 0 22px;color:var(--accent)}
 .col.kn{font-family:var(--kn)}
@@ -72,7 +76,7 @@ body:not(.showflags) .flag{display:none}
 #lb .cap{color:#ddd;text-align:center;font-size:13px;margin-bottom:8px}
 </style>
 </head>
-<body class="showflags">
+<body class="showflags showmean">
 <header><div class="wrap">
   <h1>श्रीमद्भागवतम् · ಶ್ರೀಮದ್ಭಾಗವತಮ್</h1>
   <div class="sub">Vaiṣṇava recension (वैष्णवपाठः), edited by P.S. Śeṣagiri Ācārya. Sri Pejavara Adhokshaja Mutt, Udupi, and Poornaprajna Samshodhana Mandiram, Bengaluru, 4th edition, 2012. Sanskrit mūla only, typed from the page images of the printed book.</div>
@@ -86,6 +90,7 @@ body:not(.showflags) .flag{display:none}
   </div>
   <input type="search" id="q" placeholder="Search the text (Devanagari or Kannada)…">
   <label class="chk"><input type="checkbox" id="showflags" checked> Reading notes</label>
+  <label class="chk"><input type="checkbox" id="showmean" checked> ಕನ್ನಡ ಅರ್ಥ (machine-made)</label>
 </div></div>
 <main><div class="wrap" id="view"></div></main>
 <div id="lb"><div class="x" id="lbx">×</div><div class="cap" id="lbcap"></div><img id="lbimg" alt="Book page"></div>
@@ -106,7 +111,7 @@ function chName(s,a){const rows=tree[s][a];const last=M[rows[rows.length-1]];
 let script=localStorage.getItem('bmv_script')||'dev';
 const $=id=>document.getElementById(id);
 const pct=Math.round(100*META.last_page/META.book_pages);
-$('prog').textContent=`Typed so far: book pages 1–${META.last_page} of ${META.book_pages} (${pct}%), ${META.rows.toLocaleString()} ślokas, up to ${META.last_key}. Not yet proofread against the book's errata list. No translation.`;
+$('prog').textContent=`Typed so far: book pages 1–${META.last_page} of ${META.book_pages} (${pct}%), ${META.rows.toLocaleString()} ślokas, up to ${META.last_key}. Not yet proofread against the book's errata list. Machine-made Kannada meanings: ${META.meanings||0} ślokas so far.`;
 $('progbar').style.width=pct+'%';
 function fillSk(){ $('sk').innerHTML=sks.map(s=>`<option value="${s}">${SKN[s]}स्कन्धः (${s})</option>`).join(''); }
 function fillAd(s){ $('ad').innerHTML=Object.keys(tree[s]).map(Number).sort((a,b)=>a-b).map(a=>{const c=chName(s,a);return `<option value="${a}">${a}. ${c.dev}${c.done?'':' (typing in progress)'}</option>`}).join(''); }
@@ -127,6 +132,7 @@ function verse(i,hit){const r=M[i];let h='';
   if(r.fn&&r.fn.length){h+='<div class="fns">';r.fn.forEach((f,j)=>{
     if(script!=='kn')h+=`<div class="fn"><b>${esc(f.n)}</b>${esc(f.t)}</div>`;
     if(script!=='dev')h+=`<div class="fn kn"><b>${esc(f.n)}</b>${esc(r.kn.fn[j])}</div>`;});h+='</div>';}
+  if(r.mkn) h+=`<div class="mean"><span class="ml">ಯಂತ್ರ ರಚಿತ ಕನ್ನಡ ಅರ್ಥ · machine-made Kannada meaning, not from the book, not yet checked by a scholar</span>${esc(r.mkn)}${r.mkn_note?`<span class="mn">${esc(r.mkn_note)}</span>`:''}</div>`;
   if(r.flag) h+=`<div class="flag">${esc(r.flag)}</div>`;
   h+=`<div class="meta"><span class="key">${r.k}</span><span class="pg" data-pg="${r.pg}">Book page ${r.pg}${r.pg_end?'–'+r.pg_end:''}</span>${r.flag?'<span class="flagdot" title="Has a reading note"></span>':''}</div></div>`;
   if(r.colophon) h+=both(r.colophon,r.kn.colophon,'col');
@@ -148,7 +154,7 @@ function show(s,a,focus){
   if(idx<all.length-1){$('next').onclick=()=>go(all[idx+1]);$('next2').onclick=()=>go(all[idx+1]);}
   if(focus){const el=document.getElementById('v-'+focus);if(el)setTimeout(()=>el.scrollIntoView({block:'center'}),0);} else window.scrollTo(0,0);
 }
-function note(){return `<div class="note">The Devanagari is typed from the scanned book, page by page, exactly as printed; footnote readings marked ❀ are the book's readings from the oldest manuscript. Lines with a reading note have a glyph that is still to be re-checked against the page image; nothing has been corrected from outside the book. The Kannada is the same text written in Kannada letters (a letter-for-letter change of script, no change of wording). Click a book page number to see the scanned page.</div>`;}
+function note(){return `<div class="note">The Devanagari is typed from the scanned book, page by page, exactly as printed; footnote readings marked ❀ are the book's readings from the oldest manuscript. Lines with a reading note have a glyph that is still to be re-checked against the page image; nothing has been corrected from outside the book. The Kannada is the same text written in Kannada letters (a letter-for-letter change of script, no change of wording). The Kannada meanings (ಅರ್ಥ) are machine-made: they are not in the book, they are not taken from any commentary, and no scholar has checked them yet. So far they cover ${META.meanings||0} ślokas. Click a book page number to see the scanned page.</div>`;}
 function search(q){
   const qq=q.trim(); if(!qq){route();return;}
   const res=[];for(let i=0;i<M.length&&res.length<200;i++){const r=M[i];const hay=r.t+' '+r.kn.t+' '+(r.sp||'')+' '+(r.fn||[]).map(f=>f.t).join(' ');if(hay.includes(qq))res.push(i);}
@@ -170,6 +176,7 @@ $('sk').onchange=()=>{location.hash=$('sk').value+'.'+Object.keys(tree[$('sk').v
 $('ad').onchange=()=>{location.hash=$('sk').value+'.'+$('ad').value;};
 let t;$('q').oninput=()=>{clearTimeout(t);t=setTimeout(()=>search($('q').value),250);};
 $('showflags').onchange=e=>document.body.classList.toggle('showflags',e.target.checked);
+$('showmean').onchange=e=>document.body.classList.toggle('showmean',e.target.checked);
 document.addEventListener('click',e=>{if(e.target.classList.contains('pg')){const n=String(e.target.dataset.pg).padStart(4,'0');$('lbimg').src='pages/page_'+n+'.jpg';$('lbcap').textContent='Book page '+e.target.dataset.pg+' (scan)';$('lb').classList.add('on');e.stopPropagation();}});
 $('lbx').onclick=()=>{$('lb').classList.remove('on');};$('lb').onclick=e=>{if(e.target.id==='lb')$('lb').classList.remove('on');};
 addEventListener('hashchange',route);
