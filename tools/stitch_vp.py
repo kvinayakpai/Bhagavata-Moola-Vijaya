@@ -21,9 +21,9 @@ for i in range(len(rows_b)):
         end = i; break
 b = b[:end]
 # find shift s such that b[0:h] == a[s:s+h]
-h = 40
+h = int(os.environ.get('H',40))
 best, bs = None, None
-for s in range(0, a.shape[0] - h):
+for s in range(int(os.environ.get('MINS',0)), a.shape[0] - h):
     d = np.abs(a[s:s+h] - b[:h]).mean()
     if best is None or d < best:
         best, bs = d, s
