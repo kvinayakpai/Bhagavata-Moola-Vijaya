@@ -1,5 +1,5 @@
 BHAGAVATA MOOLA VIJAYA — STATE FILE
-Last updated: 2026-12-13
+Last updated: 2026-12-21
 
 Source: Drive "bhagavata moolah vijaya.pdf" (953 PDF pages; book page n = PDF page n + 44).
 Access: Drive connector cannot download files over 10 MB; page images are read through the Drive viewer
@@ -13,4 +13,5 @@ Last book page digitized: 492 (PDF 536)
 Last key: 9.8.57
 Unverified: every line carrying "flag" (see data). Pages 1–2 re-read at 4x and images added.
 Publishing: owner chose public repo (2026-12-12).
-Open decisions: meanings (book has none; not started); Konkani pilot.
+Kannada meanings: machine-made, labelled on the site; done for all 7490 typed verses (data/kn_meaning.jsonl, to 9.8.57), 2026-12-21.
+Open decisions: resume typing from 9.8.58 (book page 492/493); Konkani pilot.
