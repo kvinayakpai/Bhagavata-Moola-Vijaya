@@ -19,4 +19,3 @@ Appendix (book page 882 onward) is kept in data/appendix_mula_dev.jsonl and data
 Meanings revision (PLAN.md section 7, step 1), 2026-12-23: tier A (under 0.9) done in book order from 10.42.9 to 10.89.24; next is tier A from 10.89.25 on, then tier B, then tier C.
 Reading to check against the page: 10.80.38 धनयोरिवासीन् (typed so; construal unclear).
 Word-by-word Kannada meanings (data/kn_words.jsonl, {k, w:[[sanskrit, kannada],...]}), machine-made, shown on the site: Skandha 1 complete (814 verses, 1.1.1 to 1.20.16), 2026-12-23; next is 2.1.1. Doubtful words are marked in the entry itself.
-Found while doing them, to check against the page: 1.6.3 is typed कथं वेदमुदस्राक्षीः but was split as कथं वा इदम्; see note below if corrected.
