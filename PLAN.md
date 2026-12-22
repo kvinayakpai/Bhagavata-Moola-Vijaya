@@ -83,3 +83,5 @@ Written after the review of 2026-12-22. The whole book is typed; it is a first d
 4. **Errata** (śuddhipatra, end of the front matter) applied; each change logged in `CORRECTIONS.md`.
 5. **Proofreading** of every page against its scan, starting from page 623, with doubtful readings flagged.
 6. **README updated; appendix and Māhātmya shown on the site.**
+
+Added 2026-12-23 at the owner's word: word-by-word Kannada meanings (`data/kn_words.jsonl`), skandha by skandha from Skandha 1.
