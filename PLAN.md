@@ -69,3 +69,17 @@ alone runs to many sessions. Progress is tracked by page in `_state.txt`.
 2. **Meanings.** Whether to add English, Hindi or Kannada meanings at all, given that the book has none.
 3. **Konkani.** Per the playbook, only after a 10–20 verse pilot reviewed by a native speaker, dialect chosen first.
 4. **Review.** Who reviews the Sanskrit text against the book before it is called final.
+
+## 7. Correction plan (2026-12-23)
+
+Written after the review of 2026-12-22. The whole book is typed; it is a first draft. Owner's order: meanings first.
+
+1. **Thin Kannada meanings, from book page 623.** The yardstick is length of meaning ÷ length of verse; pages 1–622
+   average about 1.3. Tier A: under 0.9 (407 verses). Tier B: 0.9–1.05 (about 1,390). Tier C: read the rest and fix
+   only what is incomplete. Rules: every word of the verse is covered; words not in the verse go in brackets; doubtful
+   construal is said in `note`; nothing from any commentary or other edition.
+2. **Two known typing errors:** 3.9.5 (वरार्हाः) and 10.74.43 (उद्बुद्ध), text and meaning.
+3. **Page scans and footnotes from book page 623** added to the repository, like pages 1–622.
+4. **Errata** (śuddhipatra, end of the front matter) applied; each change logged in `CORRECTIONS.md`.
+5. **Proofreading** of every page against its scan, starting from page 623, with doubtful readings flagged.
+6. **README updated; appendix and Māhātmya shown on the site.**
