@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'data', 'mula_dev.jsonl')
 OUT = os.path.join(ROOT, 'assets', 'mula.js')
 MEAN = os.path.join(ROOT, 'data', 'kn_meaning.jsonl')
+WORDS = os.path.join(ROOT, 'data', 'kn_words.jsonl')  # word-by-word Kannada, machine-made
 
 SPECIAL = {'ॐ': 'ಓಂ', '।': '।', '॥': '॥'}
 
@@ -51,6 +52,14 @@ def main():
     for k in mean:
         if k not in keys:
             sys.exit(f'meaning for unknown key {k}')
+    words = {}
+    if os.path.exists(WORDS):
+        for l in open(WORDS, encoding='utf-8'):
+            if l.strip():
+                m = json.loads(l); words[m['k']] = m['w']
+    for k in words:
+        if k not in keys:
+            sys.exit(f'words for unknown key {k}')
     out = []
     for r in rows:
         o = {'k': r['k'], 'pg': r['pg'], 't': r['t']}
@@ -70,9 +79,11 @@ def main():
             o['mkn'] = mean[r['k']]['m']
             if mean[r['k']].get('note'):
                 o['mkn_note'] = mean[r['k']]['note']
+        if r['k'] in words:
+            o['w'] = words[r['k']]
         out.append(o)
     last = rows[-1]
-    meta = {'rows': len(rows), 'last_key': last['k'], 'last_page': last['pg'], 'book_pages': 909, 'meanings': len(mean)}
+    meta = {'rows': len(rows), 'last_key': last['k'], 'last_page': last['pg'], 'book_pages': 909, 'meanings': len(mean), 'words': len(words)}
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write('window.MULA_META=' + json.dumps(meta, ensure_ascii=False) + ';\n')
         f.write('window.MULA=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')

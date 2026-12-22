@@ -63,6 +63,11 @@ body:not(.showflags) .flag{display:none}
 .mean .ml{display:block;font-family:var(--ui);font-size:11.5px;color:var(--muted);margin-bottom:3px}
 .mean .mn{display:block;font-size:13px;color:var(--muted);margin-top:4px}
 body:not(.showmean) .mean{display:none}
+.words{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:15.5px;line-height:1.85}
+.words .ml{display:block;font-family:var(--ui);font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.words b{font-family:var(--dev),var(--kn);font-weight:600;color:var(--accent)}
+.words span.g{font-family:var(--kn)}
+body:not(.showwords) .words{display:none}
 .flagdot{width:7px;height:7px;border-radius:50%;background:var(--flag);display:inline-block}
 .col{text-align:center;font-family:var(--dev);font-size:17px;margin:14px 0 22px;color:var(--accent)}
 .col.kn{font-family:var(--kn)}
@@ -76,7 +81,7 @@ body:not(.showmean) .mean{display:none}
 #lb .cap{color:#ddd;text-align:center;font-size:13px;margin-bottom:8px}
 </style>
 </head>
-<body class="showflags showmean">
+<body class="showflags showmean showwords">
 <header><div class="wrap">
   <h1>श्रीमद्भागवतम् · ಶ್ರೀಮದ್ಭಾಗವತಮ್</h1>
   <div class="sub">Vaiṣṇava recension (वैष्णवपाठः), edited by P.S. Śeṣagiri Ācārya. Sri Pejavara Adhokshaja Mutt, Udupi, and Poornaprajna Samshodhana Mandiram, Bengaluru, 4th edition, 2012. Sanskrit mūla only, typed from the page images of the printed book.</div>
@@ -91,6 +96,7 @@ body:not(.showmean) .mean{display:none}
   <input type="search" id="q" placeholder="Search the text (Devanagari or Kannada)…">
   <label class="chk"><input type="checkbox" id="showflags" checked> Reading notes</label>
   <label class="chk"><input type="checkbox" id="showmean" checked> ಕನ್ನಡ ಅರ್ಥ (machine-made)</label>
+  <label class="chk"><input type="checkbox" id="showwords" checked> ಪದಶಃ ಅರ್ಥ (word by word)</label>
 </div></div>
 <main><div class="wrap" id="view"></div></main>
 <div id="lb"><div class="x" id="lbx">×</div><div class="cap" id="lbcap"></div><img id="lbimg" alt="Book page"></div>
@@ -117,6 +123,7 @@ function fillSk(){ $('sk').innerHTML=sks.map(s=>`<option value="${s}">${SKN[s]}�
 function fillAd(s){ $('ad').innerHTML=Object.keys(tree[s]).map(Number).sort((a,b)=>a-b).map(a=>{const c=chName(s,a);return `<option value="${a}">${a}. ${c.dev}${c.done?'':' (typing in progress)'}</option>`}).join(''); }
 function lines(t){ // split a verse at the half-verse danda, keep the verse number on the last line
   return t.split(' । ').map((x,i,arr)=>esc(x)+(i<arr.length-1?' ।':'')).join('<br>'); }
+const toKn=t=>t.replace(/[\u0900-\u0963\u0966-\u097f]/g,c=>c==='ॐ'?'ಓಂ':String.fromCharCode(c.charCodeAt(0)-0x0900+0x0C80));
 function textBlock(r){
   let h='';
   if(script!=='kn') h+=`<div class="txt">${lines(r.t)}</div>`;
@@ -132,6 +139,7 @@ function verse(i,hit){const r=M[i];let h='';
   if(r.fn&&r.fn.length){h+='<div class="fns">';r.fn.forEach((f,j)=>{
     if(script!=='kn')h+=`<div class="fn"><b>${esc(f.n)}</b>${esc(f.t)}</div>`;
     if(script!=='dev')h+=`<div class="fn kn"><b>${esc(f.n)}</b>${esc(r.kn.fn[j])}</div>`;});h+='</div>';}
+  if(r.w) h+=`<div class="words"><span class="ml">ಪದಶಃ ಅರ್ಥ · machine-made word-by-word meaning, not from the book, not yet checked by a scholar</span>${r.w.map(p=>`<b>${esc(script==='kn'?toKn(p[0]):p[0])}</b> <span class="g">– ${esc(p[1])}</span>`).join('; ')}</div>`;
   if(r.mkn) h+=`<div class="mean"><span class="ml">ಯಂತ್ರ ರಚಿತ ಕನ್ನಡ ಅರ್ಥ · machine-made Kannada meaning, not from the book, not yet checked by a scholar</span>${esc(r.mkn)}${r.mkn_note?`<span class="mn">${esc(r.mkn_note)}</span>`:''}</div>`;
   if(r.flag) h+=`<div class="flag">${esc(r.flag)}</div>`;
   h+=`<div class="meta"><span class="key">${r.k}</span><span class="pg" data-pg="${r.pg}">Book page ${r.pg}${r.pg_end?'–'+r.pg_end:''}</span>${r.flag?'<span class="flagdot" title="Has a reading note"></span>':''}</div></div>`;
@@ -177,6 +185,7 @@ $('ad').onchange=()=>{location.hash=$('sk').value+'.'+$('ad').value;};
 let t;$('q').oninput=()=>{clearTimeout(t);t=setTimeout(()=>search($('q').value),250);};
 $('showflags').onchange=e=>document.body.classList.toggle('showflags',e.target.checked);
 $('showmean').onchange=e=>document.body.classList.toggle('showmean',e.target.checked);
+$('showwords').onchange=e=>document.body.classList.toggle('showwords',e.target.checked);
 document.addEventListener('click',e=>{if(e.target.classList.contains('pg')){const n=String(e.target.dataset.pg).padStart(4,'0');$('lbimg').src='pages/page_'+n+'.jpg';$('lbcap').textContent='Book page '+e.target.dataset.pg+' (scan)';$('lb').classList.add('on');e.stopPropagation();}});
 $('lbx').onclick=()=>{$('lb').classList.remove('on');};$('lb').onclick=e=>{if(e.target.id==='lb')$('lb').classList.remove('on');};
 addEventListener('hashchange',route);
