@@ -9,9 +9,9 @@ Phase 1 (digitize mula): in progress. Source file: data/mula_dev.jsonl (one ślo
   Fields: k (skandha.adhyaya.shloka), pg (book page), t (text, footnote marks as superscripts),
   sp (speaker line before the śloka), fn (footnotes on that page keyed by mark), colophon (adhyaya end),
   head (headings above), flag (reading to re-check at higher zoom; NOT yet verified).
-Last book page digitized: 830 (PDF 874)
-Last key: 11.23.20 (11.23 continues on book page 830 from verse 21). From book page 623: no page scans or footnotes published.
+Last book page digitized: 833 (PDF 877)
+Last key: 11.24.4 (11.24 continues on book page 833 from verse 5). From book page 623: no page scans or footnotes published.
 Unverified: every line carrying "flag" (see data). Pages 1–2 re-read at 4x and images added.
 Publishing: owner chose public repo (2026-12-12).
-Kannada meanings: machine-made, labelled on the site; written with each typed batch; in sync with the source file (13458 verses, to 11.23.20), 2026-12-22.
+Kannada meanings: machine-made, labelled on the site; written with each typed batch; in sync with the source file (13504 verses, to 11.24.4), 2026-12-22.
 Open decisions: Konkani pilot. Typing continues page by page to the end of the book (owner's word, 2026-12-21).
