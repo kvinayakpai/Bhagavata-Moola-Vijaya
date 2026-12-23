@@ -3,7 +3,7 @@
 A verse-keyed digital edition and viewer of the Sanskrit mūla of the Śrīmad Bhāgavatam,
 Vaiṣṇava recension, modelled on the Tatva Jalam viewer (`kvinayakpai/Bhagavadgita`).
 
-**Status (2026-12-23): first draft complete, not proofread.** The main text of all 12 Skandhas (book pages 1–881, 14,367 verses) is typed. The viewer (`index.html`, built by `tools/build_site.py` into `assets/mula.js`) shows it in Devanagari and in Kannada script, with a Kannada meaning and a word-by-word Kannada meaning for every verse. The meanings are machine-made, are not from the book, and have not been checked by a scholar; doubtful words are marked. The text has not been proofread against the scans or corrected from the errata list. The appendix and Māhātmya are typed but not yet shown on the site. Page scans are in the repository for book pages 1–622 only. See `PLAN.md` and `_state.txt`.
+**Status (2026-12-24): first draft complete, not proofread.** The main text of all 12 Skandhas (book pages 1–881, 14,367 verses) is typed. The viewer (`index.html`, built by `tools/build_site.py` into `assets/mula.js`) shows it in Devanagari and in Kannada script, with a Kannada meaning and a word-by-word Kannada meaning for every verse. The meanings are machine-made, are not from the book, and have not been checked by a scholar; doubtful words are marked. The text has been compared with the errata list (see `CORRECTIONS.md`); proofreading against the scans is in progress. The appendix and Māhātmya are typed but not yet shown on the site. Page scans are in the repository for all book pages (1–909). See `PLAN.md` and `_state.txt`.
 
 ## Source: one source of truth
 
