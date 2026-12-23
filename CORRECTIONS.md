@@ -16,11 +16,11 @@ Not found in the typed text of these pages, still to be looked for: p. 79 line 4
 (शफार्याः → शफर्याः), p. 633 line 13 (तद्भागवत), p. 818 line 12 (मुखाच्छ्रुतात्; typed मुखाच्छ्रुतान्, 11.19.11),
 p. 507 line 17 (halves of a verse interchanged).
 
-## Typing errors corrected
+## Corrections made
 
 | Verse | Was | Now | Checked against |
 |---|---|---|---|
 | 3.16.27 | परार्ध्य | परार्घ्य | scan p. 115 |
-| 11.22.30 | सिध्दिः | सिद्धिः | errata list |
+| 11.22.30 | सिध्दिः | सिद्धिः | printed सिध्दिः on p. 827; the errata list gives the corrected form, which is used |
 
 Earlier corrections (2026-12-23) are listed in `_state.txt`.
