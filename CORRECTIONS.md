@@ -145,6 +145,8 @@ p. 507 line 17 (halves of a verse interchanged).
 | 8.3.31 | मूमुचदुस्त्रियाणाम् | मूमुचदुस्रियाणाम् | scan p. 421 |
 | 5.23.36-38 | मदाधूर्णिता | मदाधूर्ण्णिता | scan p. 311; printed so |
 | 9.13.8 | श्वश्र्वा | श्वश्वा | scan p. 505; printed so |
+| 10.82.39 | भर्त्सयन् | भत्सयन् | scan p. 729; printed so |
+| 12.2.37 | मरुश्चेक्ष्वाकु | मरुच्चेक्ष्वाकु | scan p. 855; printed so |
 
 Earlier corrections (2026-12-23) are listed in `_state.txt`.
 | 1.13.19 | 33 | ह्युचलन्ति | ह्युच्चलन्ति | footnote 7 |
