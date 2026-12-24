@@ -176,6 +176,9 @@ p. 507 line 17 (halves of a verse interchanged).
 | M.6.57 | मृदङ्गताललितं | मृदङ्गतालललितं | scan p. 906 |
 | 10.49.82 | क्षतबलो | क्षतंबलो | scan p. 644; printed with anusvara |
 | 9.7.51 | प्रस्नावितं | प्रस्रावितं | scan p. 488; letter read on the enlarged scan |
+| 8.11.9 | परायुरृषयो | परायुऋषयो | scan p. 443; no repha in the scan |
+| 10.19.6 | सज्यमन्यत्र | सज्जमन्यत्र | scan p. 572; same glyph as गयाज्जयन्त्यां |
+| 10.27.21 | नीरिजत् | नीरैजत् | scan p. 588 |
 
 Earlier corrections (2026-12-23) are listed in `_state.txt`.
 | 1.13.19 | 33 | ह्युचलन्ति | ह्युच्चलन्ति | footnote 7 |
