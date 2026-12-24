@@ -24,3 +24,4 @@ These came from only five scan pages looked at closely (60, 84, 98 and 99 in par
 2026-12-24: scans from p.623: Drive viewer full screen, 125%, window 1240x992, one PageDown per capture (step 957 px), joined by private strip.py; machine reading (tesseract Devanagari/san/hin) of every page compared with the typed text (private ocr.sh, cmp.py).
 
 2026-12-24: verses (pages 1-909) and all footnotes compared with four machine readings of the scans; differing words looked at in the scan and corrected (CORRECTIONS.md). Star notes added at 10.61.38 and 10.82.26. Appendix (P.*) and Mahatmya (M.*) shown in the viewer. Word-by-word meanings for the appendix and Mahatmya: data/appendix_kn_words.jsonl, complete (596 rows).
+2026-12-24: the two-reading suspects ranked highest (476 words) were also looked at in the scan; 2 fixed (10.49.82, 9.7.51).
