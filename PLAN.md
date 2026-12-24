@@ -69,7 +69,7 @@ alone runs to many sessions. Progress is tracked by page in `_state.txt`.
 1. **Publishing.** Decided 2026-12-12 by the owner: push typed text and page images to this public repository
    as each batch is done.
 2. **Meanings.** Whether to add English, Hindi or Kannada meanings at all, given that the book has none.
-3. **Konkani.** Per the playbook, only after a 10–20 verse pilot reviewed by a native speaker, dialect chosen first.
+3. **Konkani.** Dropped on 24 Dec 2026 (decided by Vinayak).
 4. **Review.** Who reviews the Sanskrit text against the book before it is called final.
 
 ## 7. Correction plan (2026-12-23)
