@@ -56,7 +56,7 @@ For verses outside the workbook, a list with verse number, what is wrong and the
 - **Sanskrit text:** every page was compared with a machine reading of its scan, and the words that differed were looked at in the scan. An error that the machine reading shares can remain.
 - **Footnotes:** they went through the same comparison. The 11 pages where the placing of notes was in doubt were also compared by eye, and all agree with the scan.
 - **Doubtful meanings:** all 1,421 verses marked doubtful were read again beside the Sanskrit. 255 are still doubtful.
-- **Unmarked meanings:** about 8,697 were read in full: all of them from 1.1.1 to 10.10.19, and about 1,000 picked from the whole book. In a random 400, 4 had a clear error, about 1 in 100. In about 3,600 others, only the words that seemed to disagree were checked. All errors found are corrected.
-- **Not yet read again in full:** about 5,916 unmarked meanings, those after 10.10.19. At 1 in 100, over 50 of them may still have errors; the sample is small, so it could be 15 to over 125.
+- **Unmarked meanings:** about 11,140 were read in full: all of them from 1.1.1 to 10.73.22, and about 1,000 picked from the whole book. In a random 400, 4 had a clear error, about 1 in 100. In about 3,600 others, only the words that seemed to disagree were checked. All errors found are corrected.
+- **Not yet read again in full:** about 3,473 unmarked meanings, those after 10.73.22. At 1 in 100, over 30 of them may still have errors; the sample is small, so it could be 9 to over 75.
 
 All these checks were made by the same program that wrote the meanings. They do not replace a scholar's reading.
