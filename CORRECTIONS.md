@@ -175,6 +175,7 @@ p. 507 line 17 (halves of a verse interchanged).
 | M.3.52 | किं | क्रिं | scan p. 896; printed so |
 | M.6.57 | मृदङ्गताललितं | मृदङ्गतालललितं | scan p. 906 |
 | 10.49.82 | क्षतबलो | क्षतंबलो | scan p. 644; printed with anusvara |
+| 9.7.51 | प्रस्नावितं | प्रस्रावितं | scan p. 488; letter read on the enlarged scan |
 
 Earlier corrections (2026-12-23) are listed in `_state.txt`.
 | 1.13.19 | 33 | ह्युचलन्ति | ह्युच्चलन्ति | footnote 7 |
