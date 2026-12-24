@@ -27,16 +27,18 @@ half-verse or a prose passage under one number, it stays under that number. Extr
 ## 3. File layout
 
 ```
-data/mula_dev.js        window.BMV_MULA = { "1.1.1": {"t": "...", "sp": "...", "pg": 1}, ... }  one key per line
-data/notes_dev.js       window.BMV_NOTES = { "1.1.2": [{"n":1, "t":"शुभदम् (...)"}], ... }  footnotes as printed
-data/chapters.js        skandha/adhyāya list with titles from the contents pages, colophons, page ranges
-data/pagemap.json       book page → first and last key on it
-pages/page_NNNN.jpg     page images (held privately until the rights decision; see README)
-CORRECTIONS.md          every change from the errata list or any override, with date and exact wording
-_state.txt              where digitization stands: last page done, last key, open questions
-MEMORY.md               notes for later sessions
-tools/                  checkers and builders (numbering continuity, stray characters, duplicates, bundle checks)
-viewer-src.html → viewer.html   built the same way as Tatva Jalam (single self-contained file)
+data/mula_dev.jsonl             main text, one verse per line: k (key), pg (book page), t (text), sp (speaker),
+                                fn (footnotes), colophon, head, flag (print notes)
+data/kn_meaning.jsonl           Kannada meaning and note for each verse (machine-made)
+data/kn_words.jsonl             word-by-word Kannada meanings (machine-made)
+data/appendix_*.jsonl           the same three files for the appendix (P.*) and the Māhātmya (M.*)
+pages/page_NNNN.jpg             page scans, book pages 1-909
+review/Doubtful verses.xlsx     what a reader still has to confirm or decide
+CORRECTIONS.md                  every change to the typed text, with the page
+_state.txt                      where the work stands
+MEMORY.md                       notes for later sessions
+tools/                          build_site.py (builds assets/mula.js), check_numbering.py and helpers
+index.html, assets/             the site
 ```
 
 ## 4. Phases
@@ -85,3 +87,8 @@ Written after the review of 2026-12-22. The whole book is typed; it is a first d
 6. **README updated; appendix and Māhātmya shown on the site.**
 
 Added 2026-12-23 at the owner's word: word-by-word Kannada meanings (`data/kn_words.jsonl`), skandha by skandha from Skandha 1.
+
+
+Added 2026-12-24: sweep for what can be settled without a reader. Letters were compared again with clear examples in
+the same type; meanings that followed a word the book does not print were rewritten to follow the printed word; where the
+book prints ऽ, the word division it gives is used. What is left is in `review/Doubtful verses.xlsx`.
