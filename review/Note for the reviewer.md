@@ -18,7 +18,7 @@ Links:
 | Step | What | How many | Where in the workbook |
 | --- | --- | --- | --- |
 | 1 | Meanings that are partly a guess | 29 | Sheet "Still doubtful", rows marked "Priority" |
-| 2 | Other doubtful meanings or words | 226 | Sheet "Still doubtful", remaining rows |
+| 2 | Other doubtful meanings or words | 229 | Sheet "Still doubtful", remaining rows |
 | 3 | Letters in the Sanskrit text | 36 | Sheet "Letters" |
 | 4 | Meanings already corrected, to be confirmed | 593 | Sheet "Rewritten" |
 | 5 | Everything else, page by page | about 14,100 verses | Not in the workbook; read beside the scans |
@@ -55,7 +55,7 @@ For verses outside the workbook, a list with verse number, what is wrong and the
 
 - **Sanskrit text:** every page was compared with a machine reading of its scan, and the words that differed were looked at in the scan. An error that the machine reading shares can remain.
 - **Footnotes:** they went through the same comparison. The 11 pages where the placing of notes was in doubt were also compared by eye, and all agree with the scan.
-- **Doubtful meanings:** all 1,421 verses marked doubtful were read again beside the Sanskrit. 255 are still doubtful.
+- **Doubtful meanings:** all 1,421 verses marked doubtful were read again beside the Sanskrit. 258 are still doubtful.
 - **Unmarked meanings:** all of them (about 14,600) have now been read once in full beside the Sanskrit. About 1 in 100 had a clear error in a random 400; reading the rest in order turned up 78 more errors. All errors found are corrected.
 - **What may remain:** this was one re-reading by a machine, not by a scholar. Some errors will have been missed, so the unmarked meanings still need your reading.
 
