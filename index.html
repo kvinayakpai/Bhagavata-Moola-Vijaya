@@ -33,10 +33,10 @@ h1 em{font-weight:500;color:var(--ink-soft)}
 .search{padding:10px 14px;border-bottom:1px solid var(--rule-soft)}
 .search input{width:100%;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
 .search input:focus{outline:0;border-color:var(--ink-soft)}
-.ch-grid{display:flex;flex-wrap:wrap;gap:4px;padding:12px 16px 0}
+.ch-grid{display:flex;flex-wrap:wrap;gap:4px}
 .ch-btn{min-width:32px;padding:4px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
 .ch-btn.active{background:var(--rust);border-color:var(--rust);color:#fff}
-.ch-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 16px 0;padding-bottom:12px;border-bottom:1px solid var(--rule-soft)}
+.ch-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;padding-bottom:12px;border-bottom:1px solid var(--rule-soft)}
 select{font:inherit;font-size:13.5px;padding:6px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);max-width:100%;cursor:pointer}
 select.dev{font-family:var(--dev)}
 .ch-controls select{flex:1 1 100%}
@@ -90,6 +90,44 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;padding:8px 14px max(8px
 #lb img{display:block;margin:0 auto;max-width:min(100%,900px);background:#fff}
 #lb .x{position:fixed;top:12px;right:16px;color:#fff;font-size:28px;cursor:pointer}
 #lb .cap{color:#ddd;text-align:center;font-size:13px;margin-bottom:8px}
+[hidden]{display:none!important}
+.tabs{display:flex;border-bottom:1px solid var(--rule)}
+.tabs button{flex:1;padding:10px 2px;background:transparent;border:0;font:inherit;color:var(--ink-fade);font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.tabs button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+a{color:var(--rust)}
+.tier summary{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:10px 2px;cursor:pointer}
+.tname{font-family:var(--dev);font-size:17px;font-weight:600}
+.tcount,.ref{font-size:11px;color:var(--ink-fade)}
+.entries{list-style:none;margin:0;padding:0}
+.entries a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 10px;margin:4px 0;border-radius:8px;background:var(--paper);border:1px solid var(--rule-soft);color:var(--ink);text-decoration:none;font-family:var(--dev);font-size:15px}
+a.ref{display:inline-block;color:var(--rust);font-weight:600;padding:2px 3px}
+.pill{font:inherit;font-size:11px;font-weight:600;padding:6px 12px;border:1px solid var(--rule);border-radius:12px;background:transparent;color:var(--rust);cursor:pointer}
+#gok{font:inherit;padding:6px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--paper)}
+#gok.bad{border-color:#b00}
+.crumbs{margin-bottom:10px;font-family:var(--dev)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.hint{font-size:11.5px;line-height:1.6;color:var(--ink-fade)}
+.spk{border-bottom:1px solid var(--rule-soft)}
+.spk summary{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:7px 0;cursor:pointer;font-family:var(--dev)}
+.spk i{grid-column:1/-1;height:4px;border-radius:2px;background:var(--rust);opacity:.6}
+.refs{max-height:220px;overflow:auto;padding:4px 0 8px}
+svg.map{display:block;width:100%;height:auto;background:var(--paper);border:1px solid var(--rule);border-radius:8px;margin-bottom:10px;font-size:11px;fill:var(--ink)}
+svg.map .edge{fill:none;stroke:var(--rule);stroke-width:1.2}
+svg.map .node{fill:var(--card);stroke:var(--rust)}
+svg.map .cn{cursor:pointer;font-family:var(--dev)}
+svg.map .cn circle{fill:var(--rust)}
+svg.map .cn.on circle{fill:var(--ink)}
+svg.map .cn.on text{font-weight:700;fill:var(--rust)}
+.sec{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-fade);margin:12px 0 6px}
+.pg2{margin-left:auto;font-weight:700}
+.msgs{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.bubble{max-width:86%;padding:10px 14px;border-radius:16px 16px 16px 4px;line-height:1.7;white-space:pre-wrap;background:var(--paper);border:1px solid var(--rule);align-self:flex-start}
+.bubble.user{align-self:flex-end;background:var(--ink);color:var(--paper);border-radius:16px 16px 4px 16px}
+.ask{display:flex;gap:8px;align-items:flex-end}
+.ask textarea{flex:1;font:inherit;padding:9px 13px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);resize:vertical}
+.ask button{width:40px;height:40px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);cursor:pointer}
+.ask button:last-child{background:var(--rust);color:#fff;border-color:var(--rust)}
+.ask button.on{background:var(--rust)}
 </style>
 </head>
 <body class="showflags showmean showwords">
@@ -101,8 +139,13 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;padding:8px 14px max(8px
     <button data-s="dev" class="on">देव</button><button data-s="kn">ಕನ್ನಡ</button><button data-s="both">Both</button><button data-s="iast">Roman</button>
   </div>
 </header>
-<div class="search"><input type="search" id="q" placeholder="Search the text (Devanagari or Kannada)…"></div>
+<nav class="tabs" id="tabs"><button data-view="browse">Browse</button><button data-view="focus">Focus</button><button data-view="chapters">Chapters</button><button data-view="map">Map</button><button data-view="chat">Chat</button><button data-view="bridge">Bridge</button></nav>
+<div class="search" id="searchbar"><input type="search" id="q" placeholder="Search the text (Devanagari or Kannada)…"></div>
 </div>
+<main>
+<div id="view-browse" hidden></div>
+<div id="view-focus" hidden></div>
+<div id="view-chapters" hidden>
 <div class="ch-grid" id="skgrid" aria-label="Skandha"></div>
 <select id="sk" hidden></select>
 <div class="ch-controls">
@@ -111,9 +154,12 @@ footer{position:fixed;bottom:0;left:0;right:0;z-index:9;padding:8px 14px max(8px
   <label class="chk"><input type="checkbox" id="showmean" checked><span>ಕನ್ನಡ ಅರ್ಥ (machine-made)</span></label>
   <label class="chk"><input type="checkbox" id="showwords" checked><span>ಪದಶಃ ಅರ್ಥ (word by word)</span></label>
 </div>
-<main>
   <div class="sub">श्रीमद्भागवतम् · ಶ್ರೀಮದ್ಭಾಗವತಮ್<br>Vaiṣṇava recension (वैष्णवपाठः), edited by P.S. Śeṣagiri Ācārya. Sri Pejavara Adhokshaja Mutt, Udupi, and Poornaprajna Samshodhana Mandiram, Bengaluru, 4th edition, 2012. Sanskrit mūla only, typed from the page images of the printed book.<br><span id="prog"></span></div>
   <div id="view"></div>
+</div>
+<div id="view-map" hidden></div>
+<div id="view-chat" hidden></div>
+<div id="view-bridge" hidden></div>
 </main>
 </div>
 <footer id="stats"></footer>
@@ -144,7 +190,7 @@ $('prog').textContent=`All ${META.book_pages} book pages are typed: ${META.rows.
 $('stats').textContent=`${META.rows.toLocaleString()} ślokas · 12 Skandhas · ${META.extra} in appendix and Māhātmya · ${META.book_pages} book pages`;
 function fillSk(){ $('sk').innerHTML=sks.map(s=>`<option value="${s}">${s}</option>`).join('');
   $('skgrid').innerHTML=sks.map(s=>`<button class="ch-btn" data-sk="${s}" title="${secName(s)}">${s>12?secName(s):s}</button>`).join('');
-  $('skgrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value='';const h=sl(b.dataset.sk)+'.'+Object.keys(tree[b.dataset.sk])[0];if(location.hash.slice(1)===h)route();else location.hash=h;});
+  $('skgrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value='';const h=sl(b.dataset.sk)+'.'+Object.keys(tree[b.dataset.sk])[0];if(location.hash.slice(1)===h)window.BMV.refresh();else location.hash=h;});
 }
 function fillAd(s){ $('ad').innerHTML=Object.keys(tree[s]).map(Number).sort((a,b)=>a-b).map(a=>{const c=chName(s,a);return `<option value="${a}">${a}. ${c.dev}${c.done?'':' (typing in progress)'}</option>`}).join(''); }
 function lines(t){ // split a verse at the half-verse danda, keep the verse number on the last line
@@ -206,7 +252,8 @@ function show(s,a,focus){
 }
 function note(){return `<div class="note">The Devanagari is typed from the scanned book, page by page, exactly as printed; footnote readings marked ❀ are the book's readings from the oldest manuscript. Lines with a reading note have a glyph that is still to be re-checked against the page image; nothing has been corrected from outside the book. The Kannada is the same text written in Kannada letters (a letter-for-letter change of script, no change of wording), and Roman is the same text in IAST letters, with ळ written ḻ. The Kannada meanings (ಅರ್ಥ) are machine-made: they are not in the book, they are not taken from any commentary, and no scholar has checked them yet. Click a book page number to see the scanned page.</div>`;}
 function search(q){
-  const qq=q.trim(); if(!qq){route();return;}
+  const qq=q.trim(); if(!qq){window.BMV.refresh();return;}
+  window.BMV.setTab('chapters');
   const res=[];for(let i=0;i<M.length&&res.length<200;i++){const r=M[i];const hay=r.t+' '+r.kn.t+' '+(r.sp||'')+' '+(r.fn||[]).map(f=>f.t).join(' ');if(hay.includes(qq))res.push(i);}
   let h=`<div class="chhead"><div class="chtitle" style="font-family:var(--ui);font-size:17px">${res.length>=200?'First 200':res.length} result${res.length==1?'':'s'} for “${esc(qq)}”</div></div>`;
   if(!res.length)h+='<div class="empty">No śloka typed so far contains that text.</div>';
@@ -221,7 +268,7 @@ function route(){
   show(s,a,focus);
 }
 fillSk();
-document.querySelectorAll('#script button').forEach(b=>{b.classList.toggle('on',b.dataset.s===script);b.onclick=()=>{script=b.dataset.s;localStorage.setItem('bmv_script',script);document.querySelectorAll('#script button').forEach(x=>x.classList.toggle('on',x===b));$('q').value?search($('q').value):route();};});
+document.querySelectorAll('#script button').forEach(b=>{b.classList.toggle('on',b.dataset.s===script);b.onclick=()=>{script=b.dataset.s;localStorage.setItem('bmv_script',script);document.querySelectorAll('#script button').forEach(x=>x.classList.toggle('on',x===b));$('q').value?search($('q').value):window.BMV.refresh();};});
 $('ad').onchange=()=>{location.hash=sl($('sk').value)+'.'+$('ad').value;};
 let t;$('q').oninput=()=>{clearTimeout(t);t=setTimeout(()=>search($('q').value),250);};
 $('showflags').onchange=e=>document.body.classList.toggle('showflags',e.target.checked);
@@ -229,9 +276,10 @@ $('showmean').onchange=e=>document.body.classList.toggle('showmean',e.target.che
 $('showwords').onchange=e=>document.body.classList.toggle('showwords',e.target.checked);
 document.addEventListener('click',e=>{if(e.target.classList.contains('pg')){const n=String(e.target.dataset.pg).padStart(4,'0');$('lbimg').src='pages/page_'+n+'.jpg';$('lbcap').textContent='Book page '+e.target.dataset.pg+' (scan)';$('lb').classList.add('on');e.stopPropagation();}});
 $('lbx').onclick=()=>{$('lb').classList.remove('on');};$('lb').onclick=e=>{if(e.target.id==='lb')$('lb').classList.remove('on');};
-addEventListener('hashchange',route);
-route();
+window.BMV={M,tree,sks,$,esc,secName,sl,chName,toKn,toIast,verse,route,script:()=>script};
 })();
 </script>
+<script src="assets/gita.js"></script>
+<script src="assets/tabs.js"></script>
 </body>
 </html>
