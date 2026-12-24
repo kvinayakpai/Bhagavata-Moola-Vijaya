@@ -51,7 +51,7 @@ index.html, assets/             the site
 3. **Verify.** A second, separate pass compares every śloka with its page image, line by line. Only then is a
    verse marked verified. Audits: stray characters, Latin letters inside Devanāgarī, duplicate verses, verses
    leaking across keys.
-4. **Other scripts.** Kannada script and IAST are generated from the verified Devanāgarī by a tested
+4. **Other scripts (done 2026-12-24).** Kannada script and IAST are generated in the viewer from the typed Devanāgarī by a tested
    transliteration tool. This is script conversion, not translation.
 5. **Meanings (needs a decision).** The book has no translation or commentary. Any English, Hindi or Kannada
    meaning would be newly composed, with nothing in the source to check it against. Not started until decided.

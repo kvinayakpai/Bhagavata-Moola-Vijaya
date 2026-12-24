@@ -48,6 +48,9 @@ main{padding:18px 20px 60px}
 .sp.kn{font-family:var(--kn)}
 .txt{font-family:var(--dev);font-size:20px;line-height:1.75}
 .txt.kn{font-family:var(--kn);font-size:19px}
+.txt.ia,.sp.ia,.head.ia,.fn.ia,.col.ia,.words b.ia{font-family:"Noto Serif","Gentium Plus",Georgia,serif}
+.txt.ia{font-size:18px}
+.ia{overflow-wrap:anywhere}
 .txt+.txt{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .meta{display:flex;gap:12px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
 .key{font-weight:600;color:var(--ink)}
@@ -91,7 +94,7 @@ body:not(.showwords) .words{display:none}
   <select id="sk" class="dev" aria-label="Skandha"></select>
   <select id="ad" class="dev" aria-label="Adhyaya"></select>
   <div class="seg" id="script">
-    <button data-s="dev" class="on">देवनागरी</button><button data-s="kn">ಕನ್ನಡ</button><button data-s="both">Both</button>
+    <button data-s="dev" class="on">देवनागरी</button><button data-s="kn">ಕನ್ನಡ</button><button data-s="both">Both</button><button data-s="iast">Roman</button>
   </div>
   <input type="search" id="q" placeholder="Search the text (Devanagari or Kannada)…">
   <label class="chk"><input type="checkbox" id="showflags" checked> Reading notes</label>
@@ -130,12 +133,25 @@ function fillAd(s){ $('ad').innerHTML=Object.keys(tree[s]).map(Number).sort((a,b
 function lines(t){ // split a verse at the half-verse danda, keep the verse number on the last line
   return t.split(' । ').map((x,i,arr)=>esc(x)+(i<arr.length-1?' ।':'')).join('<br>'); }
 const toKn=t=>t.replace(/[\u0900-\u0963\u0966-\u097f]/g,c=>c==='ॐ'?'ಓಂ':String.fromCharCode(c.charCodeAt(0)-0x0900+0x0C80));
+// Roman (IAST) spelling, letter for letter; ळ is written ḻ so that it stays distinct from the vowel ऌ (ḷ)
+const IV={'अ':'a','आ':'ā','इ':'i','ई':'ī','उ':'u','ऊ':'ū','ऋ':'ṛ','ॠ':'ṝ','ऌ':'ḷ','ॡ':'ḹ','ए':'e','ऐ':'ai','ओ':'o','औ':'au'};
+const IS={'ा':'ā','ि':'i','ी':'ī','ु':'u','ू':'ū','ृ':'ṛ','ॄ':'ṝ','ॢ':'ḷ','ॣ':'ḹ','े':'e','ै':'ai','ो':'o','ौ':'au'};
+const IC={'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'ṅ','च':'c','छ':'ch','ज':'j','झ':'jh','ञ':'ñ','ट':'ṭ','ठ':'ṭh','ड':'ḍ','ढ':'ḍh','ण':'ṇ','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','ळ':'ḻ','व':'v','श':'ś','ष':'ṣ','स':'s','ह':'h'};
+const IM={'ं':'ṃ','ः':'ḥ','ँ':'m̐','ऽ':"'",'ॐ':'oṃ','।':'|','॥':'||'};
+function toIast(t){let o='';for(let i=0;i<t.length;i++){const c=t[i];
+  if(IC[c]){o+=IC[c];const n=t[i+1];if(IS[n]){o+=IS[n];i++;}else if(n==='्')i++;else o+='a';}
+  else if(IV[c])o+=(/a$/.test(o)&&/[इउ]/.test(c))?{'इ':'ï','उ':'ü'}[c]:IV[c];
+  else if(IM[c])o+=IM[c];
+  else if(c>='०'&&c<='९')o+=String(c.charCodeAt(0)-0x0966);
+  else o+=c;}return o;}
+window.toIast=toIast;
 function textBlock(r){
+  if(script==='iast') return `<div class="txt ia">${lines(r.t).split('<br>').map(toIast).join('<br>')}</div>`;
   let h='';
   if(script!=='kn') h+=`<div class="txt">${lines(r.t)}</div>`;
   if(script!=='dev') h+=`<div class="txt kn">${lines(r.kn.t)}</div>`;
   return h;}
-function both(dev,kn,cls){let h='';if(script!=='kn')h+=`<div class="${cls}">${esc(dev)}</div>`;if(script!=='dev'&&kn)h+=`<div class="${cls} kn">${esc(kn)}</div>`;return h;}
+function both(dev,kn,cls){if(script==='iast')return `<div class="${cls} ia">${esc(toIast(dev))}</div>`;let h='';if(script!=='kn')h+=`<div class="${cls}">${esc(dev)}</div>`;if(script!=='dev'&&kn)h+=`<div class="${cls} kn">${esc(kn)}</div>`;return h;}
 function verse(i,hit){const r=M[i];let h='';
   if(r.head) r.head.split(' | ').forEach((x,j)=>{h+=both(x,r.kn.head.split(' | ')[j],'head')});
   h+=`<div class="v${hit?' hit':''}" id="v-${r.k}">`;
@@ -143,9 +159,10 @@ function verse(i,hit){const r=M[i];let h='';
   h+=textBlock(r);
   if(r.post) h+=both(r.post,r.kn.post,'txt');
   if(r.fn&&r.fn.length){h+='<div class="fns">';r.fn.forEach((f,j)=>{
+    if(script==='iast'){h+=`<div class="fn ia"><b>${esc(f.n)}</b>${esc(toIast(f.t))}</div>`;return;}
     if(script!=='kn')h+=`<div class="fn"><b>${esc(f.n)}</b>${esc(f.t)}</div>`;
     if(script!=='dev')h+=`<div class="fn kn"><b>${esc(f.n)}</b>${esc(r.kn.fn[j])}</div>`;});h+='</div>';}
-  if(r.w) h+=`<div class="words"><span class="ml">ಪದಶಃ ಅರ್ಥ · machine-made word-by-word meaning, not from the book, not yet checked by a scholar</span>${r.w.map(p=>`<b>${esc(script==='kn'?toKn(p[0]):p[0])}</b> <span class="g">– ${esc(p[1])}</span>`).join('; ')}</div>`;
+  if(r.w) h+=`<div class="words"><span class="ml">ಪದಶಃ ಅರ್ಥ · machine-made word-by-word meaning, not from the book, not yet checked by a scholar</span>${r.w.map(p=>`<b${script==='iast'?' class="ia"':''}>${esc(script==='kn'?toKn(p[0]):script==='iast'?toIast(p[0]):p[0])}</b> <span class="g">– ${esc(p[1])}</span>`).join('; ')}</div>`;
   if(r.mkn) h+=`<div class="mean"><span class="ml">ಯಂತ್ರ ರಚಿತ ಕನ್ನಡ ಅರ್ಥ · machine-made Kannada meaning, not from the book, not yet checked by a scholar</span>${esc(r.mkn)}${r.mkn_note?`<span class="mn">${esc(r.mkn_note)}</span>`:''}</div>`;
   if(r.flag) h+=`<div class="flag">${esc(r.flag)}</div>`;
   h+=`<div class="meta"><span class="key">${r.k}</span><span class="pg" data-pg="${r.pg}">Book page ${r.pg}${r.pg_end?'–'+r.pg_end:''}</span>${r.flag?'<span class="flagdot" title="Has a reading note"></span>':''}</div></div>`;
@@ -168,7 +185,7 @@ function show(s,a,focus){
   if(idx<all.length-1){$('next').onclick=()=>go(all[idx+1]);$('next2').onclick=()=>go(all[idx+1]);}
   if(focus){const el=document.getElementById('v-'+focus);if(el)setTimeout(()=>el.scrollIntoView({block:'center'}),0);} else window.scrollTo(0,0);
 }
-function note(){return `<div class="note">The Devanagari is typed from the scanned book, page by page, exactly as printed; footnote readings marked ❀ are the book's readings from the oldest manuscript. Lines with a reading note have a glyph that is still to be re-checked against the page image; nothing has been corrected from outside the book. The Kannada is the same text written in Kannada letters (a letter-for-letter change of script, no change of wording). The Kannada meanings (ಅರ್ಥ) are machine-made: they are not in the book, they are not taken from any commentary, and no scholar has checked them yet. Click a book page number to see the scanned page.</div>`;}
+function note(){return `<div class="note">The Devanagari is typed from the scanned book, page by page, exactly as printed; footnote readings marked ❀ are the book's readings from the oldest manuscript. Lines with a reading note have a glyph that is still to be re-checked against the page image; nothing has been corrected from outside the book. The Kannada is the same text written in Kannada letters (a letter-for-letter change of script, no change of wording), and Roman is the same text in IAST letters, with ळ written ḻ. The Kannada meanings (ಅರ್ಥ) are machine-made: they are not in the book, they are not taken from any commentary, and no scholar has checked them yet. Click a book page number to see the scanned page.</div>`;}
 function search(q){
   const qq=q.trim(); if(!qq){route();return;}
   const res=[];for(let i=0;i<M.length&&res.length<200;i++){const r=M[i];const hay=r.t+' '+r.kn.t+' '+(r.sp||'')+' '+(r.fn||[]).map(f=>f.t).join(' ');if(hay.includes(qq))res.push(i);}
