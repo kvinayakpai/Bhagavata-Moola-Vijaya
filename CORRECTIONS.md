@@ -169,6 +169,11 @@ p. 507 line 17 (halves of a verse interchanged).
 | 8.19.28 | रेतस्यम्भः | रेतस्यमम्भः | scan p. 462; printed so |
 | 11.9.5 | वृणवानान् | वृण्वानान् | scan p. 798 |
 | 1.8.43 | सुपकौषधि | सुपक्वौषधि | scan p. 18 |
+| M.5.2 | वाक्यसन्त्रासा | वाक्यसंत्रासा | scan p. 901 |
+| P.1.34 | यूथपोऽहनत् | यूधपोऽहनत् | scan p. 883; printed so |
+| M.4.72 | व्यपोहयेत् | व्योपहयेत् | scan p. 900; printed so |
+| M.3.52 | किं | क्रिं | scan p. 896; printed so |
+| M.6.57 | मृदङ्गताललितं | मृदङ्गतालललितं | scan p. 906 |
 
 Earlier corrections (2026-12-23) are listed in `_state.txt`.
 | 1.13.19 | 33 | ह्युचलन्ति | ह्युच्चलन्ति | footnote 7 |
