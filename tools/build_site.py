@@ -13,6 +13,10 @@ SRC = os.path.join(ROOT, 'data', 'mula_dev.jsonl')
 OUT = os.path.join(ROOT, 'assets', 'mula.js')
 MEAN = os.path.join(ROOT, 'data', 'kn_meaning.jsonl')
 WORDS = os.path.join(ROOT, 'data', 'kn_words.jsonl')  # word-by-word Kannada, machine-made
+# appendix (keys P.*) and Māhātmya (keys M.*), book pages 882-909
+ASRC = os.path.join(ROOT, 'data', 'appendix_mula_dev.jsonl')
+AMEAN = os.path.join(ROOT, 'data', 'appendix_kn_meaning.jsonl')
+AWORDS = os.path.join(ROOT, 'data', 'appendix_kn_words.jsonl')
 
 SPECIAL = {'ॐ': 'ಓಂ', '।': '।', '॥': '॥'}
 
@@ -42,21 +46,24 @@ def check(s):
 ROMAN_SKANDHA = None
 
 def main():
-    rows = [json.loads(l) for l in open(SRC, encoding='utf-8')]
+    main_rows = [json.loads(l) for l in open(SRC, encoding='utf-8')]
+    rows = main_rows + [json.loads(l) for l in open(ASRC, encoding='utf-8')]
     mean = {}
-    if os.path.exists(MEAN):
-        for l in open(MEAN, encoding='utf-8'):
-            if l.strip():
-                m = json.loads(l); mean[m['k']] = m
+    for f in (MEAN, AMEAN):
+        if os.path.exists(f):
+            for l in open(f, encoding='utf-8'):
+                if l.strip():
+                    m = json.loads(l); mean[m['k']] = m
     keys = {r['k'] for r in rows}
     for k in mean:
         if k not in keys:
             sys.exit(f'meaning for unknown key {k}')
     words = {}
-    if os.path.exists(WORDS):
-        for l in open(WORDS, encoding='utf-8'):
-            if l.strip():
-                m = json.loads(l); words[m['k']] = m['w']
+    for f in (WORDS, AWORDS):
+        if os.path.exists(f):
+            for l in open(f, encoding='utf-8'):
+                if l.strip():
+                    m = json.loads(l); words[m['k']] = m['w']
     for k in words:
         if k not in keys:
             sys.exit(f'words for unknown key {k}')
@@ -83,7 +90,7 @@ def main():
             o['w'] = words[r['k']]
         out.append(o)
     last = rows[-1]
-    meta = {'rows': len(rows), 'last_key': last['k'], 'last_page': last['pg'], 'book_pages': 909, 'meanings': len(mean), 'words': len(words)}
+    meta = {'rows': len(main_rows), 'extra': len(rows) - len(main_rows), 'last_key': last['k'], 'last_page': last['pg'], 'book_pages': 909, 'meanings': len(mean), 'words': len(words)}
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write('window.MULA_META=' + json.dumps(meta, ensure_ascii=False) + ';\n')
         f.write('window.MULA=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
