@@ -20,8 +20,8 @@ Links:
 | 1 | Meanings that are partly a guess | 29 | Sheet "Still doubtful", rows marked "Priority" |
 | 2 | Other doubtful meanings or words | 226 | Sheet "Still doubtful", remaining rows |
 | 3 | Letters in the Sanskrit text | 36 | Sheet "Letters" |
-| 4 | Meanings already corrected, to be confirmed | 528 | Sheet "Rewritten" |
-| 5 | Everything else, page by page | about 14,150 verses | Not in the workbook; read beside the scans |
+| 4 | Meanings already corrected, to be confirmed | 593 | Sheet "Rewritten" |
+| 5 | Everything else, page by page | about 14,100 verses | Not in the workbook; read beside the scans |
 
 Steps 1 to 3 are the most useful if time is short. Eight of the 29 priority verses are in the Vedastuti (10.94).
 
@@ -56,7 +56,7 @@ For verses outside the workbook, a list with verse number, what is wrong and the
 - **Sanskrit text:** every page was compared with a machine reading of its scan, and the words that differed were looked at in the scan. An error that the machine reading shares can remain.
 - **Footnotes:** they went through the same comparison. The 11 pages where the placing of notes was in doubt were also compared by eye, and all agree with the scan.
 - **Doubtful meanings:** all 1,421 verses marked doubtful were read again beside the Sanskrit. 255 are still doubtful.
-- **Unmarked meanings:** about 13,936 were read in full: all of them from 1.1.1 to 12.9.30, and about 1,000 picked from the whole book. In a random 400, 4 had a clear error, about 1 in 100. In about 3,600 others, only the words that seemed to disagree were checked. All errors found are corrected.
-- **Not yet read again in full:** about 677 unmarked meanings, those after 12.9.30. At 1 in 100, over 0 of them may still have errors; the sample is small, so it could be 0 to over 0.
+- **Unmarked meanings:** all of them (about 14,600) have now been read once in full beside the Sanskrit. About 1 in 100 had a clear error in a random 400; reading the rest in order turned up 78 more errors. All errors found are corrected.
+- **What may remain:** this was one re-reading by a machine, not by a scholar. Some errors will have been missed, so the unmarked meanings still need your reading.
 
 All these checks were made by the same program that wrote the meanings. They do not replace a scholar's reading.
