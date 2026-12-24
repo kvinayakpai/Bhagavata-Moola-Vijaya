@@ -23,7 +23,7 @@ Links:
 | 4 | Meanings already corrected, to be confirmed | 521 | Sheet "Rewritten" |
 | 5 | Everything else, page by page | about 14,150 verses | Not in the workbook; read beside the scans |
 
-Steps 1 to 3 are the most useful if time is short. Twelve of the 29 priority verses are in the Vedastuti (10.94).
+Steps 1 to 3 are the most useful if time is short. Eight of the 29 priority verses are in the Vedastuti (10.94).
 
 Five letters in step 3 cannot be settled from the scan:
 
