@@ -179,6 +179,7 @@ p. 507 line 17 (halves of a verse interchanged).
 | 8.11.9 | परायुरृषयो | परायुऋषयो | scan p. 443; no repha in the scan |
 | 10.19.6 | सज्यमन्यत्र | सज्जमन्यत्र | scan p. 572; same glyph as गयाज्जयन्त्यां |
 | 10.27.21 | नीरिजत् | नीरैजत् | scan p. 588 |
+| 4.29.70 | सुमनसो | सुभनसो | scan p. 245; the scan clearly prints भ; no errata entry |
 
 Earlier corrections (2026-12-23) are listed in `_state.txt`.
 | 1.13.19 | 33 | ह्युचलन्ति | ह्युच्चलन्ति | footnote 7 |
