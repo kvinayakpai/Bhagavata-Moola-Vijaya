@@ -174,6 +174,7 @@ p. 507 line 17 (halves of a verse interchanged).
 | M.4.72 | व्यपोहयेत् | व्योपहयेत् | scan p. 900; printed so |
 | M.3.52 | किं | क्रिं | scan p. 896; printed so |
 | M.6.57 | मृदङ्गताललितं | मृदङ्गतालललितं | scan p. 906 |
+| 10.49.82 | क्षतबलो | क्षतंबलो | scan p. 644; printed with anusvara |
 
 Earlier corrections (2026-12-23) are listed in `_state.txt`.
 | 1.13.19 | 33 | ह्युचलन्ति | ह्युच्चलन्ति | footnote 7 |
