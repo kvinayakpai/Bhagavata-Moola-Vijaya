@@ -12,9 +12,10 @@ than this printing's. The typed text was compared with every entry and agrees wi
 | 4.29.59 (p. 244) | संशयोऽत्र न मे → संशयोऽत्र तु मे | this printing gives "अत्र तु" in a footnote |
 | 7.4.44 (p. 379) | अधमात्मजे → अघमात्मने | this printing has अघमात्मजे (seen on the scan) |
 
-Not found in the typed text of these pages, still to be looked for: p. 79 line 4 (…णाभिहता → …णोपहता), p. 458 line 7
-(शफार्याः → शफर्याः), p. 633 line 13 (तद्भागवत), p. 818 line 12 (मुखाच्छ्रुतात्; typed मुखाच्छ्रुतान्, 11.19.11),
-p. 507 line 17 (halves of a verse interchanged).
+Probably matched elsewhere, already in the corrected form: …णोपहता (3.6.18, p. 89; list says p. 79), शफर्याः (8.23.15, p. 470;
+list says p. 458), मुखाच्छ्रुतान् (11.19.11; the list's correction is the missing ु, and the scan has च्छ्रु).
+
+Still not located: p. 633 line 13 (तद्भागवत), p. 507 line 17 (halves of a verse interchanged).
 
 ## Corrections made
 
