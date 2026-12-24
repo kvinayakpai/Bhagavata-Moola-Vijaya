@@ -20,7 +20,7 @@ Links:
 | 1 | Meanings that are partly a guess | 29 | Sheet "Still doubtful", rows marked "Priority" |
 | 2 | Other doubtful meanings or words | 226 | Sheet "Still doubtful", remaining rows |
 | 3 | Letters in the Sanskrit text | 36 | Sheet "Letters" |
-| 4 | Meanings already corrected, to be confirmed | 521 | Sheet "Rewritten" |
+| 4 | Meanings already corrected, to be confirmed | 528 | Sheet "Rewritten" |
 | 5 | Everything else, page by page | about 14,150 verses | Not in the workbook; read beside the scans |
 
 Steps 1 to 3 are the most useful if time is short. Eight of the 29 priority verses are in the Vedastuti (10.94).
@@ -56,7 +56,7 @@ For verses outside the workbook, a list with verse number, what is wrong and the
 - **Sanskrit text:** every page was compared with a machine reading of its scan, and the words that differed were looked at in the scan. An error that the machine reading shares can remain.
 - **Footnotes:** they went through the same comparison. The 11 pages where the placing of notes was in doubt were also compared by eye, and all agree with the scan.
 - **Doubtful meanings:** all 1,421 verses marked doubtful were read again beside the Sanskrit. 255 are still doubtful.
-- **Unmarked meanings:** 763 were read in full. In a random 400, 4 had a clear error, about 1 in 100. In the 363 that looked most likely to be wrong, about 20 did. These are corrected.
-- **Not yet read again:** about 12,900 unmarked meanings. At the same rate, roughly 130 of them may have errors; the sample is small, so it could be 40 to over 300.
+- **Unmarked meanings:** about 1,000 were read in full. In a random 400, 4 had a clear error, about 1 in 100. In about 600 of the most suspicious, about 25 did. In about 3,600 others, only the words that seemed to disagree were checked. All errors found are corrected.
+- **Not yet read again in full:** about 12,600 unmarked meanings. At 1 in 100, over 100 of them may still have errors; the sample is small, so it could be 40 to over 300.
 
 All these checks were made by the same program that wrote the meanings. They do not replace a scholar's reading.
