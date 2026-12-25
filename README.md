@@ -5,6 +5,8 @@ Vaiṣṇava recension, modelled on the Tatva Jalam viewer (`kvinayakpai/Bhagava
 
 **Status (2026-12-24): first draft complete, machine-checked, not yet read in full by a person.** The main text of all 12 Skandhas (book pages 1–881, 14,367 verses), the appendix and the Māhātmya (pages 882–909, 596 verses) are typed. The viewer (`index.html`, built by `tools/build_site.py` into `assets/mula.js`) shows them in Devanagari, Kannada script and Roman (IAST) letters, with a Kannada meaning for every verse and a word-by-word Kannada meaning. The meanings are machine-made, are not from the book, and have not been checked by a scholar; doubtful words are marked. The text has been compared with the errata list. The verses and footnotes of every page have been compared with a machine reading of the scans, and the words that differed were looked at in the scan; corrections are listed in `CORRECTIONS.md`. An error that the machine reading also made can remain. Page scans are in the repository for all book pages (1–909). See `PLAN.md` and `_state.txt`.
 
+The concept map is built by `tools/build_concepts.py` from the typed ślokas and the subject list into `assets/concepts.js`, with its figures in `data/concept_research.md`. It counts word forms and co-occurrence only; the choice and grouping of concepts was made by AI.
+
 Chapter subjects shown in the viewer come from the book's printed विषयानुक्रमणिका (front matter pp. xx–xli), typed into `data/vishaya.txt` and built into `assets/vishaya.js` by `tools/build_vishaya.py`. They were typed from the scan by AI, compared once with the page images, and not proofread by a person.
 
 ## Source: one source of truth

@@ -19,7 +19,7 @@ FORMS = {
  'prakriti_purusha':'प्रकृति','triguna':'त्रिगुण|गुणत्रय','karmayoga':'कर्मयोग','jnanayoga':'ज्ञानयोग',
  'bhaktiyoga':'भक्तियोग','dhyana':'ध्यान','sannyasa_tyaga':'सन्न्यास|संन्यास','manas':'मनस्|मनो|मनः|मनसा|मनसि',
  'buddhi':'बुद्धि|बुद्ध्','ahankara':'अहङ्कार|अहंकार','indriya':'इन्द्रिय','shraddha':'श्रद्ध','sharanagati':'शरणा|शरणं',
- 'upasane':'उपास','yajna':'यज्ञ','tapas':'तपस्|तपो|तपः|तपसा','dana':'दान','svadharma':'स्वधर्म','satya':'सत्य',
+ 'upasane':'उपास','yajna':'यज्ञ','tapas':'तपस्|तपो|तपः|तपसा','dana':'दान(?!व|्त)','svadharma':'स्वधर्म','satya':'सत्य(?!भाम|वती|व्रत|क|ाया|जित)',
  'kama':'काम','krodha':'क्रोध','lobha':'लोभ','moha':'मोह','avidya':'अविद्य','moksha':'मोक्ष','ananda':'आनन्द',
  'shanti':'शान्ति','sthitaprajna':'स्थितप्रज्ञ',
 }

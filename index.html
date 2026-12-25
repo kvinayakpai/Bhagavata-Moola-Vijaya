@@ -139,8 +139,21 @@ svg.cmap .pn .nm{font-size:13px;font-weight:600;paint-order:stroke;stroke:var(--
 svg.cmap .hub{cursor:default}
 svg.cmap .hub .nm{fill:#fff;stroke:none;font-size:14px}
 svg.cmap .pn.on circle{stroke:var(--ink);stroke-width:3.5}
-.t-parabrahma{--c:#9a6200!important}.t-shritattva{--c:#8e3b6b!important}.t-jivatattva{--c:#2f5d8a!important}.t-prakriti{--c:#4f6b2a!important}.t-yoga{--c:#9e3a1a!important}
-.t-antahkarana{--c:#5b4b8a!important}.t-sadhana{--c:#1f6f6a!important}.t-dharma{--c:#7a5a2b!important}.t-dosha{--c:#8f2430!important}.t-phala{--c:#3d6650!important}
+.g-para{--c:#9a6200!important}.g-cosmos{--c:#4f6b2a!important}.g-self{--c:#2f5d8a!important}.g-sadhana{--c:#1f6f6a!important}
+.g-dharma{--c:#7a5a2b!important}.g-dosha{--c:#8f2430!important}.g-phala{--c:#5b4b8a!important}
+svg.net .band{font-family:var(--ui),var(--kn);font-size:11px;font-weight:700;letter-spacing:.06em;fill:var(--c)}
+svg.net .edge{stroke:#b59a63;opacity:.45}
+svg.net .edge.on{stroke:var(--rust);opacity:.75}
+svg.net .pill-n{cursor:pointer;font-family:var(--dev),var(--kn)}
+svg.net .pill-n rect{fill:var(--card);stroke:var(--c);stroke-width:1.6}
+svg.net .pill-n text{text-anchor:middle;fill:var(--ink)}
+svg.net .pill-n .nm{font-size:13px;font-weight:600}
+svg.net .pill-n .nm.long{font-size:10.5px}
+svg.net .pill-n .num{font-family:var(--ui);font-size:9.5px;fill:var(--ink-fade)}
+svg.net .pill-n.on rect{fill:var(--c)}
+svg.net .pill-n.on text{fill:#fff}
+svg.net .pill-n.dim{opacity:.28}
+.pick-bar{position:fixed;left:10px;right:10px;bottom:46px;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;background:var(--card);border:1px solid var(--rust);border-radius:12px;font-family:var(--dev),var(--kn);box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-family:var(--dev),var(--kn);font-size:14px;padding:6px 10px;border-radius:14px;border:1.5px solid var(--c);background:var(--card);color:var(--ink);cursor:pointer}
 .chip.on{background:var(--c);color:#fff}
@@ -342,6 +355,7 @@ window.BMV={M,tree,sks,$,esc,secName,sl,chName,toKn,toIast,verse,route,vishaya,V
 })();
 </script>
 <script src="assets/gita.js"></script>
+<script src="assets/concepts.js"></script>
 <script src="assets/tabs.js"></script>
 </body>
 </html>
