@@ -24,14 +24,14 @@ FORMS = {
  'shanti':'शान्ति','sthitaprajna':'स्थितप्रज्ञ',
 }
 
-js = ("const d=new Function('window',require('fs').readFileSync(process.argv[1],'utf8')+';return {NODES,SHLOKAS}')({});"
+js = ("const d=new Function('window',require('fs').readFileSync(process.argv[1],'utf8')+';return {NODES,SHLOKAS,TIERS}')({});"
       "console.log(JSON.stringify(d))")
 d = json.loads(subprocess.check_output(['node', '-e', js, os.path.join(GITA, 'data.js')]))
 concepts = []
 for n in d['NODES']:
     if n['id'] not in FORMS: continue
     s = d['SHLOKAS'].get(n['id'])
-    concepts.append({'id': n['id'], 'en': n['en'], 'dev': n['title'].get('dev', n['en']).split('—')[0].strip(),
+    concepts.append({'id': n['id'], 'en': n['en'], 'kn': n['kn'], 'tier': n['tier'], 'dev': n['title'].get('dev', n['en']).split('—')[0].strip(),
                      'forms': FORMS[n['id']], 'bg': s and {'ref': s['ref'], 'dev': s['dev'], 'kn': s['kn'], 'iast': s['iast']}})
 
 def norm(x):
@@ -63,5 +63,6 @@ for f in ('mula_dev.jsonl', 'appendix_mula_dev.jsonl'):
                 if (r['k'], ref) not in seen:
                     seen.add((r['k'], ref)); shared.append({'k': r['k'], 'bg': ref, 'line': part.strip(), 'gita': raw})
 with open(os.path.join(ROOT, 'assets', 'gita.js'), 'w', encoding='utf-8') as out:
-    out.write('window.GITA=' + json.dumps({'concepts': concepts, 'shared': shared}, ensure_ascii=False) + ';\n')
+    out.write('window.GITA=' + json.dumps({'concepts': concepts, 'shared': shared,
+                                     'tiers': [{k: t[k] for k in ('id', 'en', 'kn')} for t in d['TIERS']]}, ensure_ascii=False) + ';\n')
 print(len(concepts), 'concepts;', len(shared), 'shared half-lines')

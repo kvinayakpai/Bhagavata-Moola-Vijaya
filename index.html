@@ -71,6 +71,8 @@ main{padding:12px 16px 80px}
 .fn b{font-family:var(--ui);color:var(--ink);margin-right:4px}
 .flag{margin-top:8px;background:var(--flag-bg);color:var(--flag);border-radius:0 6px 6px 0;padding:6px 10px;font-size:12px;line-height:1.5}
 .flag::before{content:'Reading note: '}
+details.flag::before{content:none}
+details.flag summary{cursor:pointer}
 body:not(.showflags) .flag{display:none}
 .mean,.words{margin-top:10px;padding:10px 12px;background:rgba(0,0,0,.018);border-left:3px solid var(--rule);border-radius:0 6px 6px 0;font-family:var(--kn);font-size:15px;line-height:1.7;color:var(--ink-soft)}
 .ml{display:block;font-family:var(--ui);font-size:10px;color:var(--ink-fade);font-style:italic;margin-bottom:4px;line-height:1.5}
@@ -80,6 +82,15 @@ body:not(.showmean) .mean{display:none}
 .words span.g{font-family:var(--kn)}
 body:not(.showwords) .words{display:none}
 .flagdot{width:7px;height:7px;border-radius:50%;background:var(--flag);display:inline-block}
+.vis{font-family:var(--dev);font-size:15px;line-height:1.75;color:var(--ink-soft)}
+.vis.kn{font-family:var(--kn);font-size:14.5px}
+.vis.ia{font-family:var(--ui);font-size:13px}
+.vbox{background:var(--paper-2);border:1px solid var(--rule);border-radius:6px;padding:8px 12px;margin-bottom:12px}
+.vbox summary{cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--rust)}
+.vbox ul{margin:6px 0 0;padding-left:18px}
+.vsrc{font-family:var(--ui);font-size:10px;font-style:italic;color:var(--ink-fade);margin-top:6px}
+.entries a{flex-wrap:wrap}
+.entries .vis{flex:1 1 100%;font-size:13.5px}
 .col{text-align:center;font-family:var(--dev);font-size:16px;margin:14px 0 22px;color:var(--rust)}
 .empty{color:var(--ink-fade);text-align:center;padding:40px}
 .result{cursor:pointer}
@@ -118,6 +129,28 @@ svg.map .cn{cursor:pointer;font-family:var(--dev)}
 svg.map .cn circle{fill:var(--rust)}
 svg.map .cn.on circle{fill:var(--ink)}
 svg.map .cn.on text{font-weight:700;fill:var(--rust)}
+svg.cmap .edge{stroke-linecap:round;opacity:.85}
+svg.cmap .edge.on{stroke:var(--rust)}
+svg.cmap .pn{cursor:pointer;font-family:var(--dev),var(--kn);--c:#9e3a1a}
+svg.cmap .pn circle{fill:var(--c);stroke:var(--card);stroke-width:2}
+svg.cmap .pn text{text-anchor:middle}
+svg.cmap .pn .num{fill:#fff;font-family:var(--ui);font-weight:700;font-size:12px}
+svg.cmap .pn .nm{font-size:13px;font-weight:600;paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+svg.cmap .hub{cursor:default}
+svg.cmap .hub .nm{fill:#fff;stroke:none;font-size:14px}
+svg.cmap .pn.on circle{stroke:var(--ink);stroke-width:3.5}
+.t-parabrahma{--c:#9a6200!important}.t-shritattva{--c:#8e3b6b!important}.t-jivatattva{--c:#2f5d8a!important}.t-prakriti{--c:#4f6b2a!important}.t-yoga{--c:#9e3a1a!important}
+.t-antahkarana{--c:#5b4b8a!important}.t-sadhana{--c:#1f6f6a!important}.t-dharma{--c:#7a5a2b!important}.t-dosha{--c:#8f2430!important}.t-phala{--c:#3d6650!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--dev),var(--kn);font-size:14px;padding:6px 10px;border-radius:14px;border:1.5px solid var(--c);background:var(--card);color:var(--ink);cursor:pointer}
+.chip.on{background:var(--c);color:#fff}
+.chip small{font-family:var(--ui);font-size:10px;opacity:.75}
+.bars{display:flex;gap:2px;align-items:flex-end;margin-bottom:8px}
+.bars button{flex:1;min-width:0;padding:0;border:0;background:transparent;color:var(--ink-fade);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bars i{display:block;width:100%;background:var(--rust);opacity:.45;border-radius:2px}
+.bars button.on i{opacity:1}
+.bars small{font-size:8px}.bars b{font-size:10px}
+mark{background:rgba(158,58,26,.16);color:inherit;border-radius:3px}
 .sec{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-fade);margin:12px 0 6px}
 .pg2{margin-left:auto;font-weight:700}
 .msgs{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
@@ -165,6 +198,7 @@ svg.map .cn.on text{font-weight:700;fill:var(--rust)}
 <footer id="stats"></footer>
 <div id="lb"><div class="x" id="lbx">×</div><div class="cap" id="lbcap"></div><img id="lbimg" alt="Book page"></div>
 <script src="assets/mula.js"></script>
+<script src="assets/vishaya.js"></script>
 <script>
 (function(){
 const M=window.MULA, META=window.MULA_META;
@@ -186,13 +220,31 @@ function chName(s,a){const rows=tree[s][a];const last=M[rows[rows.length-1]];
   return {dev:'अध्यायः '+devDig(a),done:s>12};}
 let script=localStorage.getItem('bmv_script')||'dev';
 const $=id=>document.getElementById(id);
-$('prog').textContent=`All ${META.book_pages} book pages are typed: ${META.rows.toLocaleString()} ślokas in twelve Skandhas, and ${META.extra} in the appendix and Māhātmya. Compared with the book's errata list and machine-checked against the page scans; not yet read in full by a person. Machine-made Kannada meanings: ${(META.meanings||0).toLocaleString()} ślokas.`;
-$('stats').textContent=`${META.rows.toLocaleString()} ślokas · 12 Skandhas · ${META.extra} in appendix and Māhātmya · ${META.book_pages} book pages`;
+// interface words: Kannada when the ಕನ್ನಡ script is selected, English otherwise
+const L=(en,kn)=>script==='kn'?kn:en;
+const scr=t=>script==='kn'?toKn(t):script==='iast'?toIast(t):t;
+const STATIC=[['.brand h1','ಶ್ರೀಮದ್ಭಾಗವತಮ್ · ಮೂಲ ವಿಜಯ'],['.brand .crumb','ವೈಷ್ಣವ ಪಾಠ'],
+  ['#script [data-s=both]','ಎರಡೂ'],['#script [data-s=iast]','ರೋಮನ್'],['#script [data-s=dev]','ದೇವ'],
+  ['#tabs [data-view=browse]','ವಿಷಯಸೂಚಿ'],['#tabs [data-view=focus]','ಶ್ಲೋಕ'],['#tabs [data-view=chapters]','ಅಧ್ಯಾಯ'],['#tabs [data-view=map]','ನಕ್ಷೆ'],['#tabs [data-view=chat]','ಸಂವಾದ'],['#tabs [data-view=bridge]','ಸೇತು'],
+  ['#showflags+span','ಓದಿನ ಟಿಪ್ಪಣಿ'],['#showmean+span','ಕನ್ನಡ ಅರ್ಥ (ಯಂತ್ರ ರಚಿತ)'],['#showwords+span','ಪದಶಃ ಅರ್ಥ'],
+  ['.sub','ಶ್ರೀಮದ್ಭಾಗವತಮ್<br>ವೈಷ್ಣವ ಪಾಠ, ಸಂಪಾದಕರು: ಪಿ. ಎಸ್. ಶೇಷಗಿರಿ ಆಚಾರ್ಯ. ಶ್ರೀ ಪೇಜಾವರ ಅಧೋಕ್ಷಜ ಮಠ, ಉಡುಪಿ, ಮತ್ತು ಪೂರ್ಣಪ್ರಜ್ಞ ಸಂಶೋಧನ ಮಂದಿರಂ, ಬೆಂಗಳೂರು, ನಾಲ್ಕನೆಯ ಮುದ್ರಣ, ೨೦೧೨. ಸಂಸ್ಕೃತ ಮೂಲ ಮಾತ್ರ, ಮುದ್ರಿತ ಪುಸ್ತಕದ ಪುಟಚಿತ್ರಗಳಿಂದ ಟೈಪ್ ಮಾಡಿದ್ದು.<br><span id="prog"></span>']];
+const EN={};
+function chrome(){
+  STATIC.forEach(([q,kn],n)=>{const el=document.querySelector(q);if(EN[n]===undefined)EN[n]=el.innerHTML;el.innerHTML=L(EN[n],kn);});
+  const rows=META.rows.toLocaleString(), mn=(META.meanings||0).toLocaleString();
+  $('prog').textContent=L(`All ${META.book_pages} book pages are typed: ${rows} ślokas in twelve Skandhas, and ${META.extra} in the appendix and Māhātmya. Compared with the book's errata list and machine-checked against the page scans; not yet read in full by a person. Machine-made Kannada meanings: ${mn} ślokas.`,
+    `ಪುಸ್ತಕದ ಎಲ್ಲ ${META.book_pages} ಪುಟಗಳನ್ನು ಟೈಪ್ ಮಾಡಲಾಗಿದೆ: ಹನ್ನೆರಡು ಸ್ಕಂಧಗಳಲ್ಲಿ ${rows} ಶ್ಲೋಕಗಳು, ಪರಿಶಿಷ್ಟ ಮತ್ತು ಮಾಹಾತ್ಮ್ಯದಲ್ಲಿ ${META.extra}. ಪುಸ್ತಕದ ಶುದ್ಧಿಪತ್ರದೊಂದಿಗೆ ಹೋಲಿಸಿ, ಪುಟಚಿತ್ರಗಳೊಂದಿಗೆ ಯಂತ್ರದಿಂದ ಪರಿಶೀಲಿಸಲಾಗಿದೆ; ಇನ್ನೂ ಒಬ್ಬ ವ್ಯಕ್ತಿ ಪೂರ್ತಿ ಓದಿಲ್ಲ. ಯಂತ್ರ ರಚಿತ ಕನ್ನಡ ಅರ್ಥ: ${mn} ಶ್ಲೋಕಗಳು.`);
+  $('stats').textContent=L(`${rows} ślokas · 12 Skandhas · ${META.extra} in appendix and Māhātmya · ${META.book_pages} book pages`,`${rows} ಶ್ಲೋಕಗಳು · ೧೨ ಸ್ಕಂಧಗಳು · ಪರಿಶಿಷ್ಟ ಮತ್ತು ಮಾಹಾತ್ಮ್ಯದಲ್ಲಿ ${META.extra} · ${META.book_pages} ಪುಟಗಳು`);
+  $('q').placeholder=L('Search the text (Devanagari or Kannada)…','ಪಠ್ಯದಲ್ಲಿ ಹುಡುಕಿ (ದೇವನಾಗರಿ ಅಥವಾ ಕನ್ನಡ)…');
+  $('ad').setAttribute('aria-label',L('Adhyaya','ಅಧ್ಯಾಯ'));
+  document.documentElement.lang=L('en','kn');
+  fillSk();
+}
 function fillSk(){ $('sk').innerHTML=sks.map(s=>`<option value="${s}">${s}</option>`).join('');
-  $('skgrid').innerHTML=sks.map(s=>`<button class="ch-btn" data-sk="${s}" title="${secName(s)}">${s>12?secName(s):s}</button>`).join('');
+  $('skgrid').innerHTML=sks.map(s=>`<button class="ch-btn" data-sk="${s}" title="${scr(secName(s))}">${s>12?scr(secName(s)):s}</button>`).join('');
   $('skgrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value='';const h=sl(b.dataset.sk)+'.'+Object.keys(tree[b.dataset.sk])[0];if(location.hash.slice(1)===h)window.BMV.refresh();else location.hash=h;});
 }
-function fillAd(s){ $('ad').innerHTML=Object.keys(tree[s]).map(Number).sort((a,b)=>a-b).map(a=>{const c=chName(s,a);return `<option value="${a}">${a}. ${c.dev}${c.done?'':' (typing in progress)'}</option>`}).join(''); }
+function fillAd(s){ $('ad').innerHTML=Object.keys(tree[s]).map(Number).sort((a,b)=>a-b).map(a=>{const c=chName(s,a);return `<option value="${a}">${a}. ${scr(c.dev)}${c.done?'':' (typing in progress)'}</option>`}).join(''); }
 function lines(t){ // split a verse at the half-verse danda, keep the verse number on the last line
   return t.split(' । ').map((x,i,arr)=>esc(x)+(i<arr.length-1?' ।':'')).join('<br>'); }
 const toKn=t=>t.replace(/[\u0900-\u0963\u0966-\u097f]/g,c=>c==='ॐ'?'ಓಂ':String.fromCharCode(c.charCodeAt(0)-0x0900+0x0C80));
@@ -218,7 +270,7 @@ function both(dev,kn,cls){if(script==='iast')return `<div class="${cls} ia">${es
 function verse(i,hit){const r=M[i];let h='';
   if(r.head) r.head.split(' | ').forEach((x,j)=>{h+=both(x,r.kn.head.split(' | ')[j],'head')});
   h+=`<div class="v${hit?' hit':''}" id="v-${r.k}">`;
-  h+=`<div class="meta"><span class="key">${r.k}</span><span class="pg" data-pg="${r.pg}">Book page ${r.pg}${r.pg_end?'–'+r.pg_end:''}</span>${r.flag?'<span class="flagdot" title="Has a reading note"></span>':''}</div>`;
+  h+=`<div class="meta"><span class="key">${r.k}</span><span class="pg" data-pg="${r.pg}">${L('Book page','ಪುಟ')} ${r.pg}${r.pg_end?'–'+r.pg_end:''}</span>${r.flag?`<span class="flagdot" title="${L('Has a reading note','ಓದಿನ ಟಿಪ್ಪಣಿ ಇದೆ')}"></span>`:''}</div>`;
   if(r.sp) h+=both(r.sp,r.kn.sp,'sp');
   h+=textBlock(r);
   if(r.post) h+=both(r.post,r.kn.post,'txt');
@@ -226,12 +278,19 @@ function verse(i,hit){const r=M[i];let h='';
     if(script==='iast'){h+=`<div class="fn ia"><b>${esc(f.n)}</b>${esc(toIast(f.t))}</div>`;return;}
     if(script!=='kn')h+=`<div class="fn"><b>${esc(f.n)}</b>${esc(f.t)}</div>`;
     if(script!=='dev')h+=`<div class="fn kn"><b>${esc(f.n)}</b>${esc(r.kn.fn[j])}</div>`;});h+='</div>';}
-  if(r.w) h+=`<div class="words"><span class="ml">ಪದಶಃ ಅರ್ಥ · machine-made word-by-word meaning, not from the book, not yet checked by a scholar</span>${r.w.map(p=>`<b${script==='iast'?' class="ia"':''}>${esc(script==='kn'?toKn(p[0]):script==='iast'?toIast(p[0]):p[0])}</b> <span class="g">– ${esc(p[1])}</span>`).join('; ')}</div>`;
-  if(r.mkn) h+=`<div class="mean"><span class="ml">ಯಂತ್ರ ರಚಿತ ಕನ್ನಡ ಅರ್ಥ · machine-made Kannada meaning, not from the book, not yet checked by a scholar</span>${esc(r.mkn)}${r.mkn_note?`<span class="mn">${esc(r.mkn_note)}</span>`:''}</div>`;
-  if(r.flag) h+=`<div class="flag">${esc(r.flag)}</div>`;
+  if(r.w) h+=`<div class="words"><span class="ml">ಪದಶಃ ಅರ್ಥ ${L('· machine-made word-by-word meaning, not from the book, not yet checked by a scholar','· ಯಂತ್ರ ರಚಿತ, ಪುಸ್ತಕದ್ದಲ್ಲ, ವಿದ್ವಾಂಸರು ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ')}</span>${r.w.map(p=>`<b${script==='iast'?' class="ia"':''}>${esc(script==='kn'?toKn(p[0]):script==='iast'?toIast(p[0]):p[0])}</b> <span class="g">– ${esc(p[1])}</span>`).join('; ')}</div>`;
+  if(r.mkn) h+=`<div class="mean"><span class="ml">ಯಂತ್ರ ರಚಿತ ಕನ್ನಡ ಅರ್ಥ · ${L('machine-made Kannada meaning, not from the book, not yet checked by a scholar','ಪುಸ್ತಕದ್ದಲ್ಲ, ವಿದ್ವಾಂಸರು ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ')}</span>${esc(r.mkn)}${r.mkn_note?`<span class="mn">${esc(r.mkn_note)}</span>`:''}</div>`;
+  if(r.flag) h+=script==='kn'?`<details class="flag"><summary>ಓದಿನ ಟಿಪ್ಪಣಿ (ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿದೆ)</summary>${esc(r.flag)}</details>`:`<div class="flag">${esc(r.flag)}</div>`;
   h+='</div>';
   if(r.colophon) h+=both(r.colophon,r.kn.colophon,'col');
   return h;}
+// chapter subjects as printed in the book's विषयानुक्रमणिका
+const VIS=window.VISHAYA||{};
+const vsrc=()=>L("From the book's विषयानुक्रमणिका (pp. xx–xli), typed from the scan by AI; not proofread by a person.",'ಪುಸ್ತಕದ ವಿಷಯಾನುಕ್ರಮಣಿಕೆಯಿಂದ (ಪುಟ xx–xli); ಪುಟಚಿತ್ರದಿಂದ ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ ಟೈಪ್ ಮಾಡಿದ್ದು, ವ್ಯಕ್ತಿ ಕರಡು ತಿದ್ದಿಲ್ಲ.');
+const visIn=t=>script==='kn'?toKn(t):script==='iast'?toIast(t):t;
+const visCls=()=>'vis'+(script==='kn'?' kn':script==='iast'?' ia':'');
+function vishaya(s,a,open){const t=VIS[s+'.'+a];if(!t)return '';
+  return `<details class="vbox"${open?' open':''}><summary>${L('विषयाः · In this chapter','ಈ ಅಧ್ಯಾಯದ ವಿಷಯಗಳು')}</summary><ul class="${visCls()}">${(t.match(/[^।]+।?/g)||[]).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(visIn(x))}</li>`).join('')}</ul><div class="vsrc">${vsrc()}</div></details>`;}
 function show(s,a,focus){
   $('sk').value=s; fillAd(s); $('ad').value=a;
   $('skgrid').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.sk==s));
@@ -239,10 +298,11 @@ function show(s,a,focus){
   const all=[];sks.forEach(S=>Object.keys(tree[S]).map(Number).sort((x,y)=>x-y).forEach(A=>all.push([S,A])));
   const idx=all.findIndex(p=>p[0]==s&&p[1]==a);
   const c=chName(s,a);
-  let h=`<div class="chhead"><div class="chtitle">${secIn(s)} ${c.dev}${c.done?'':' <small style="font-size:13px;color:var(--ink-fade);font-family:var(--ui)">typing in progress</small>'}</div>
-  <div class="nav"><button id="prev" ${idx<=0?'disabled':''}>‹ Previous</button> <button id="next" ${idx>=all.length-1?'disabled':''}>Next ›</button></div></div>`;
+  let h=`<div class="chhead"><div class="chtitle">${scr(secIn(s)+' '+c.dev)}${c.done?'':' <small style="font-size:13px;color:var(--ink-fade);font-family:var(--ui)">typing in progress</small>'}</div>
+  <div class="nav"><button id="prev" ${idx<=0?'disabled':''}>‹ ${L('Previous','ಹಿಂದೆ')}</button> <button id="next" ${idx>=all.length-1?'disabled':''}>${L('Next','ಮುಂದೆ')} ›</button></div></div>`;
+  h+=vishaya(s,a,true);
   tree[s][a].forEach(i=>h+=verse(i,focus&&M[i].k===focus));
-  h+=`<div class="nav" style="text-align:right"><button id="next2" ${idx>=all.length-1?'disabled':''}>Next chapter ›</button></div>`;
+  h+=`<div class="nav" style="text-align:right"><button id="next2" ${idx>=all.length-1?'disabled':''}>${L('Next chapter','ಮುಂದಿನ ಅಧ್ಯಾಯ')} ›</button></div>`;
   h+=note();
   $('view').innerHTML=h;
   const go=p=>{location.hash=sl(p[0])+'.'+p[1];};
@@ -250,13 +310,15 @@ function show(s,a,focus){
   if(idx<all.length-1){$('next').onclick=()=>go(all[idx+1]);$('next2').onclick=()=>go(all[idx+1]);}
   if(focus){const el=document.getElementById('v-'+focus);if(el)setTimeout(()=>el.scrollIntoView({block:'center'}),0);} else window.scrollTo(0,0);
 }
-function note(){return `<div class="note">The Devanagari is typed from the scanned book, page by page, exactly as printed; footnote readings marked ❀ are the book's readings from the oldest manuscript. Lines with a reading note have a glyph that is still to be re-checked against the page image; nothing has been corrected from outside the book. The Kannada is the same text written in Kannada letters (a letter-for-letter change of script, no change of wording), and Roman is the same text in IAST letters, with ळ written ḻ. The Kannada meanings (ಅರ್ಥ) are machine-made: they are not in the book, they are not taken from any commentary, and no scholar has checked them yet. Click a book page number to see the scanned page.</div>`;}
+function note(){return `<div class="note">${L(`The Devanagari is typed from the scanned book, page by page, exactly as printed; footnote readings marked ❀ are the book's readings from the oldest manuscript. Lines with a reading note have a glyph that is still to be re-checked against the page image; nothing has been corrected from outside the book. The Kannada is the same text written in Kannada letters (a letter-for-letter change of script, no change of wording), and Roman is the same text in IAST letters, with ळ written ḻ. The Kannada meanings (ಅರ್ಥ) are machine-made: they are not in the book, they are not taken from any commentary, and no scholar has checked them yet. Click a book page number to see the scanned page.`,'ದೇವನಾಗರಿ ಪಠ್ಯವನ್ನು ಪುಸ್ತಕದ ಪುಟಚಿತ್ರಗಳಿಂದ, ಮುದ್ರಿಸಿದಂತೆಯೇ, ಪುಟಪುಟವಾಗಿ ಟೈಪ್ ಮಾಡಲಾಗಿದೆ; ❀ ಗುರುತಿನ ಅಡಿಟಿಪ್ಪಣಿ ಪಾಠಗಳು ಅತ್ಯಂತ ಹಳೆಯ ಹಸ್ತಪ್ರತಿಯವು. ಓದಿನ ಟಿಪ್ಪಣಿ ಇರುವ ಸಾಲುಗಳ ಒಂದು ಅಕ್ಷರವನ್ನು ಪುಟಚಿತ್ರದೊಂದಿಗೆ ಮತ್ತೆ ಪರಿಶೀಲಿಸಬೇಕಿದೆ; ಪುಸ್ತಕದ ಹೊರಗಿನಿಂದ ಏನನ್ನೂ ತಿದ್ದಿಲ್ಲ. ಕನ್ನಡ ಲಿಪಿಯ ಪಠ್ಯವು ಅದೇ ಪಠ್ಯದ ಲಿಪ್ಯಂತರ. ಕನ್ನಡ ಅರ್ಥಗಳು ಯಂತ್ರ ರಚಿತ: ಅವು ಪುಸ್ತಕದಲ್ಲಿಲ್ಲ, ಯಾವ ವ್ಯಾಖ್ಯಾನದಿಂದಲೂ ತೆಗೆದವಲ್ಲ, ವಿದ್ವಾಂಸರು ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ. ಪುಟಚಿತ್ರ ನೋಡಲು ಪುಟಸಂಖ್ಯೆಯನ್ನು ಒತ್ತಿ.')}</div>`;}
 function search(q){
   const qq=q.trim(); if(!qq){window.BMV.refresh();return;}
   window.BMV.setTab('chapters');
   const res=[];for(let i=0;i<M.length&&res.length<200;i++){const r=M[i];const hay=r.t+' '+r.kn.t+' '+(r.sp||'')+' '+(r.fn||[]).map(f=>f.t).join(' ');if(hay.includes(qq))res.push(i);}
-  let h=`<div class="chhead"><div class="chtitle" style="font-family:var(--ui);font-size:17px">${res.length>=200?'First 200':res.length} result${res.length==1?'':'s'} for “${esc(qq)}”</div></div>`;
-  if(!res.length)h+='<div class="empty">No śloka typed so far contains that text.</div>';
+  let h=`<div class="chhead"><div class="chtitle" style="font-family:var(--ui);font-size:17px">${L(`${res.length>=200?'First 200':res.length} result${res.length==1?'':'s'} for “${esc(qq)}”`,`“${esc(qq)}”: ${res.length>=200?'ಮೊದಲ 200':res.length} ಫಲಿತಾಂಶ`)}</div></div>`;
+  const ch=Object.keys(VIS).filter(k=>VIS[k].includes(qq)||toKn(VIS[k]).includes(qq));
+  if(ch.length)h+=`<details class="vbox" open><summary>${L(`${ch.length} chapter${ch.length==1?' lists it among its':'s list it among their'} subjects`,`${ch.length} ಅಧ್ಯಾಯಗಳ ವಿಷಯಸೂಚಿಯಲ್ಲಿದೆ`)}</summary><ul class="${visCls()}">${ch.map(k=>`<li><a class="ref" href="#${k}" onclick="document.getElementById('q').value=''">${k}</a> ${esc(visIn(VIS[k]))}</li>`).join('')}</ul></details>`;
+  if(!res.length)h+=`<div class="empty">${L('No śloka typed so far contains that text.','ಈ ಪಠ್ಯವಿರುವ ಶ್ಲೋಕ ಸಿಗಲಿಲ್ಲ.')}</div>`;
   res.forEach(i=>{h+=`<div class="result" data-k="${M[i].k}">${verse(i)}</div>`;});
   $('view').innerHTML=h;
   document.querySelectorAll('.result').forEach(el=>el.addEventListener('click',e=>{if(e.target.classList.contains('pg'))return;$('q').value='';location.hash=el.dataset.k;}));
@@ -267,16 +329,16 @@ function route(){
   if(p[0]&&tree[p[0]]){s=p[0];if(p[1]&&tree[s][p[1]])a=p[1];else a=Number(Object.keys(tree[s])[0]);if(p[2])focus=h;}
   show(s,a,focus);
 }
-fillSk();
-document.querySelectorAll('#script button').forEach(b=>{b.classList.toggle('on',b.dataset.s===script);b.onclick=()=>{script=b.dataset.s;localStorage.setItem('bmv_script',script);document.querySelectorAll('#script button').forEach(x=>x.classList.toggle('on',x===b));$('q').value?search($('q').value):window.BMV.refresh();};});
+chrome();
+document.querySelectorAll('#script button').forEach(b=>{b.classList.toggle('on',b.dataset.s===script);b.onclick=()=>{script=b.dataset.s;localStorage.setItem('bmv_script',script);document.querySelectorAll('#script button').forEach(x=>x.classList.toggle('on',x===b));chrome();$('q').value?search($('q').value):window.BMV.refresh();};});
 $('ad').onchange=()=>{location.hash=sl($('sk').value)+'.'+$('ad').value;};
 let t;$('q').oninput=()=>{clearTimeout(t);t=setTimeout(()=>search($('q').value),250);};
 $('showflags').onchange=e=>document.body.classList.toggle('showflags',e.target.checked);
 $('showmean').onchange=e=>document.body.classList.toggle('showmean',e.target.checked);
 $('showwords').onchange=e=>document.body.classList.toggle('showwords',e.target.checked);
-document.addEventListener('click',e=>{if(e.target.classList.contains('pg')){const n=String(e.target.dataset.pg).padStart(4,'0');$('lbimg').src='pages/page_'+n+'.jpg';$('lbcap').textContent='Book page '+e.target.dataset.pg+' (scan)';$('lb').classList.add('on');e.stopPropagation();}});
+document.addEventListener('click',e=>{if(e.target.classList.contains('pg')){const n=String(e.target.dataset.pg).padStart(4,'0');$('lbimg').src='pages/page_'+n+'.jpg';$('lbcap').textContent=L('Book page '+e.target.dataset.pg+' (scan)','ಪುಟ '+e.target.dataset.pg+' (ಪುಟಚಿತ್ರ)');$('lb').classList.add('on');e.stopPropagation();}});
 $('lbx').onclick=()=>{$('lb').classList.remove('on');};$('lb').onclick=e=>{if(e.target.id==='lb')$('lb').classList.remove('on');};
-window.BMV={M,tree,sks,$,esc,secName,sl,chName,toKn,toIast,verse,route,script:()=>script};
+window.BMV={M,tree,sks,$,esc,secName,sl,chName,toKn,toIast,verse,route,vishaya,VIS,vsrc,visCls,L,scr,script:()=>script};
 })();
 </script>
 <script src="assets/gita.js"></script>

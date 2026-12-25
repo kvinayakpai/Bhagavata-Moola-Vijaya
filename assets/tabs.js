@@ -1,6 +1,6 @@
 // Browse, Focus, Map, Chat and Bridge tabs. Chapters is the reading view in index.html.
 (function(){
-const B=window.BMV, G=window.GITA, {M,tree,sks,$,esc,secName,sl,chName,toKn,toIast}=B;
+const B=window.BMV, G=window.GITA, {M,tree,sks,$,esc,secName,sl,chName,toKn,toIast,vishaya,VIS,vsrc,visCls,L}=B;
 const TABS=['browse','focus','chapters','map','chat','bridge'];
 const order=[];sks.forEach(s=>Object.keys(tree[s]).map(Number).sort((a,b)=>a-b).forEach(a=>tree[s][a].forEach(i=>order.push(i))));
 const byKey={};M.forEach((r,i)=>byKey[r.k]=i);
@@ -13,15 +13,15 @@ let tab='browse', focusKey=M[order[0]].k;
 // ---------- Browse ----------
 function browse(){
   $('view-browse').innerHTML=sks.map(s=>{const ads=Object.keys(tree[s]).map(Number).sort((a,b)=>a-b);
-    return `<details class="tier"${s==sks[0]?' open':''}><summary><span class="tname">${esc(skName(s))}</span><span class="tcount">${ads.length} अध्याय · ${ads.reduce((n,a)=>n+tree[s][a].length,0)}</span></summary><ul class="entries">${
-    ads.map(a=>`<li><a href="#${sl(s)}.${a}"><span>${a}. ${esc(sc(chName(s,a).dev))}</span><span class="ref">${tree[s][a].length} ślokas</span></a></li>`).join('')}</ul></details>`;}).join('');
+    return `<details class="tier"${s==sks[0]?' open':''}><summary><span class="tname">${esc(skName(s))}</span><span class="tcount">${ads.length} ${sc('अध्याय')} · ${ads.reduce((n,a)=>n+tree[s][a].length,0)}</span></summary><ul class="entries">${
+    ads.map(a=>`<li><a href="#${sl(s)}.${a}"><span>${a}. ${esc(sc(chName(s,a).dev))}</span><span class="ref">${tree[s][a].length} ${L('ślokas','ಶ್ಲೋಕ')}</span>${VIS[s+'.'+a]?`<span class="${visCls()}">${esc(sc(VIS[s+'.'+a]))}</span>`:''}</a></li>`).join('')}</ul></details>`;}).join('')+`<p class="hint">${vsrc()}</p>`;
 }
 // ---------- Focus ----------
 function focus(){
   const i=byKey[focusKey], n=order.indexOf(i), r=M[i], s=sx(r.k), a=Number(r.k.split('.')[1]);
-  $('view-focus').innerHTML=`<div class="chhead"><form id="go"><input id="gok" value="${r.k}" aria-label="Verse number" size="9"> <button class="pill">Go</button></form>
-    <div class="nav"><button id="fp" ${n<=0?'disabled':''}>‹ Previous</button> <button id="fn" ${n>=order.length-1?'disabled':''}>Next ›</button></div></div>
-    <div class="crumbs"><a href="#${sl(s)}.${a}">${esc(skName(s))} · ${esc(sc(chName(s,a).dev))}</a></div>${B.verse(i)}`;
+  $('view-focus').innerHTML=`<div class="chhead"><form id="go"><input id="gok" value="${r.k}" aria-label="${L('Verse number','ಶ್ಲೋಕ ಸಂಖ್ಯೆ')}" size="9"> <button class="pill">${L('Go','ತೆರೆ')}</button></form>
+    <div class="nav"><button id="fp" ${n<=0?'disabled':''}>‹ ${L('Previous','ಹಿಂದೆ')}</button> <button id="fn" ${n>=order.length-1?'disabled':''}>${L('Next','ಮುಂದೆ')} ›</button></div></div>
+    <div class="crumbs"><a href="#${sl(s)}.${a}">${esc(skName(s))} · ${esc(sc(chName(s,a).dev))}</a></div>${vishaya(s,a,false)}${B.verse(i)}`;
   $('fp').onclick=()=>location.hash='focus/'+M[order[n-1]].k;
   $('fn').onclick=()=>location.hash='focus/'+M[order[n+1]].k;
   $('go').onsubmit=e=>{e.preventDefault();const k=$('gok').value.trim();if(byKey[k]!==undefined)location.hash='focus/'+k;else $('gok').classList.add('bad');};
@@ -43,7 +43,7 @@ function speakers(){
   order.forEach(i=>{const r=M[i];if(mapSk&&sx(r.k)!==mapSk)return;
     if(r.sp){cur=speaker(r.sp);const o=by[cur]=by[cur]||{n:0,at:[]};o.n++;o.at.push(r.k);}});
   const list=Object.entries(by).sort((a,b)=>b[1].n-a[1].n), max=list.length?list[0][1].n:1;
-  return `<p class="hint">Each printed “उवाच / ऊचुः” line, counted. Names are kept as printed; two names for one person stay separate.</p>`+
+  return `<p class="hint">${L('Each printed “उवाच / ऊचुः” line, counted. Names are kept as printed; two names for one person stay separate.','ಮುದ್ರಿತ “ಉವಾಚ / ಊಚುಃ” ಸಾಲುಗಳ ಎಣಿಕೆ. ಹೆಸರುಗಳು ಮುದ್ರಿಸಿದಂತೆಯೇ ಇವೆ; ಒಬ್ಬರ ಎರಡು ಹೆಸರುಗಳು ಬೇರೆಬೇರೆಯಾಗಿ ಉಳಿದಿವೆ.')}</p>`+
    list.map(([name,o])=>`<details class="spk"><summary><span>${esc(sc(name))}</span><b>${o.n}</b><i style="width:${Math.max(2,100*o.n/max)}%"></i></summary><div class="refs">${o.at.map(link).join(' ')}</div></details>`).join('');
 }
 function treeMap(){
@@ -53,47 +53,72 @@ function treeMap(){
     ads.forEach((a,j)=>{const x=80+(j%cols)*34, yy=y+Math.floor(j/cols)*H;
       svg+=`<a href="#${sl(s)}.${a}"><circle cx="${x}" cy="${yy}" r="12" class="node"/><text x="${x}" y="${yy+4}" text-anchor="middle">${a}</text><title>${esc(skName(s))} ${a}</title></a>`;});
     y+=h+14;});
-  return `<p class="hint">Skandha, then its Adhyayas. P is the appendix, M the Māhātmya. Tap an Adhyaya to read it.</p><svg class="map" viewBox="0 0 360 ${y}"><path d="M22 20V${y-30}" class="edge"/>${svg}</svg>`;
+  return `<p class="hint">${L(`Skandha, then its Adhyayas. P is the appendix, M the Māhātmya. Tap an Adhyaya to read it${mapSk?'':'; pick one Skandha above to see its subjects'}.`,
+    `ಸ್ಕಂಧ, ನಂತರ ಅದರ ಅಧ್ಯಾಯಗಳು. P ಪರಿಶಿಷ್ಟ, M ಮಾಹಾತ್ಮ್ಯ. ಓದಲು ಅಧ್ಯಾಯವನ್ನು ಒತ್ತಿ${mapSk?'':'; ವಿಷಯಗಳಿಗಾಗಿ ಮೇಲೆ ಒಂದು ಸ್ಕಂಧ ಆರಿಸಿ'}.`)}</p><svg class="map" viewBox="0 0 360 ${y}"><path d="M22 20V${y-30}" class="edge"/>${svg}</svg>`+
+    (mapSk?Object.keys(tree[mapSk]).map(Number).sort((a,b)=>a-b).map(a=>VIS[mapSk+'.'+a]?`<div class="v"><div class="meta"><a class="ref" href="#${sl(mapSk)}.${a}">${mapSk}.${a}</a></div><div class="${visCls()}">${esc(sc(VIS[mapSk+'.'+a]))}</div></div>`:'').join(''):'');
 }
+let partner=null, shownN=0;
+const cname=c=>sc(c.dev);
+const mark=(k,cs)=>{const res=cs.map(c=>new RegExp('^[ऽ\'"(]*(?:'+c.forms+')'));
+  return M[byKey[k]].t.split(' ').map(w=>res.some(r=>r.test(w))?`<mark>${esc(sc(w))}</mark>`:esc(sc(w))).join(' ');};
 function graph(){
-  const list=concepts().map(o=>({c:o.c,keys:mapSk?o.keys.filter(k=>sx(k)===mapSk):o.keys})).filter(o=>o.keys.length);
-  const sets=list.map(o=>new Set(o.keys)), R=140, pos=list.map((o,i)=>{const t=2*Math.PI*i/list.length-Math.PI/2;return [200+R*Math.cos(t),200+R*Math.sin(t),t];});
-  const edges=[];for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){const k=list[i].keys.filter(x=>sets[j].has(x));if(k.length)edges.push({i,j,k});}
-  const sel=list.findIndex(o=>o.c.id===picked), max=Math.max(1,...edges.map(e=>e.k.length));
-  const shown=sel<0?edges.slice().sort((a,b)=>b.k.length-a.k.length).slice(0,60):edges.filter(e=>e.i===sel||e.j===sel).sort((a,b)=>b.k.length-a.k.length);
-  let svg=shown.map(e=>`<path class="edge" style="stroke-width:${(0.5+4*e.k.length/max).toFixed(1)}" d="M${pos[e.i][0]} ${pos[e.i][1]}Q200 200 ${pos[e.j][0]} ${pos[e.j][1]}"/>`).join('');
-  svg+=list.map((o,i)=>{const [x,y,t]=pos[i], left=Math.cos(t)<0, deg=t*180/Math.PI+(left?180:0);
-    return `<g data-c="${o.c.id}" class="cn${i===sel?' on':''}"><circle cx="${x}" cy="${y}" r="6"/><text transform="translate(${200+(R+11)*Math.cos(t)} ${200+(R+11)*Math.sin(t)}) rotate(${deg})" text-anchor="${left?'end':'start'}" y="3">${esc(sc(o.c.dev))}</text></g>`;}).join('');
-  let d='';
-  if(sel>=0){const o=list[sel];d=`<div class="v"><div class="meta"><span class="key">${esc(sc(o.c.dev))} · ${esc(o.c.en)}</span><span>${o.keys.length} ślokas</span></div>
-    ${shown.map(e=>{const x=list[e.i===sel?e.j:e.i];return `<details class="spk"><summary><span>with ${esc(sc(x.c.dev))}</span><b>${e.k.length}</b></summary><div class="refs">${e.k.map(link).join(' ')}</div></details>`;}).join('')}
-    <details class="spk"><summary><span>All ślokas with this word</span></summary><div class="refs">${o.keys.map(link).join(' ')}</div></details></div>`;}
-  return `<p class="hint">The concept names are those of the Gītā map. A line means both words occur in the same śloka here. This is a match of letters, not of meaning, so words joined by sandhi or inside a compound can be missed. Tap a concept.</p><svg class="map" viewBox="-20 -20 440 440">${svg}</svg>${d}`;
+  const all=concepts(), list=all.map(o=>({c:o.c,keys:mapSk?o.keys.filter(k=>sx(k)===mapSk):o.keys})).filter(o=>o.keys.length);
+  if(!list.length)return `<div class="empty">${L('No concept word found here.','ಇಲ್ಲಿ ಪರಿಕಲ್ಪನೆಯ ಪದ ಸಿಗಲಿಲ್ಲ.')}</div>`;
+  const o=list.find(x=>x.c.id===picked)||list.reduce((a,b)=>b.keys.length>a.keys.length?b:a);
+  picked=o.c.id;
+  const mine=new Set(o.keys);
+  const links=list.filter(x=>x!==o).map(x=>({c:x.c,keys:x.keys.filter(k=>mine.has(k))})).filter(x=>x.keys.length).sort((a,b)=>b.keys.length-a.keys.length);
+  const top=links.slice(0,8), max=top.length?top[0].keys.length:1;
+  const sel=links.find(x=>x.c.id===partner);
+  if(sel&&!top.includes(sel))top[top.length-1]=sel;
+  let lines='', nodes='';
+  top.forEach((x,i)=>{const t=2*Math.PI*i/top.length-Math.PI/2, px=180+128*Math.cos(t), py=184+136*Math.sin(t), on=x===sel;
+    lines+=`<path class="edge${on?' on':''}" style="stroke-width:${(1.5+9*x.keys.length/max).toFixed(1)}" d="M180 184L${px} ${py}"/>`;
+    nodes+=`<g data-p="${x.c.id}" class="pn t-${x.c.tier}${on?' on':''}" role="button" tabindex="0"><circle cx="${px}" cy="${py}" r="21"/><text class="num" x="${px}" y="${py+4}">${x.keys.length}</text><text class="nm" x="${px}" y="${py+37}">${esc(cname(x.c))}</text></g>`;});
+  const svg=`<svg class="map cmap" viewBox="0 0 360 380">${lines}<g class="pn hub t-${o.c.tier}"><circle cx="180" cy="184" r="46"/><text class="nm" x="180" y="182">${esc(cname(o.c))}</text><text class="num" x="180" y="200">${o.keys.length}</text></g>${nodes}</svg>`;
+  // where the word occurs, Skandha by Skandha
+  const full=all.find(x=>x.c.id===o.c.id).keys, per=sks.map(s=>[s,full.filter(k=>sx(k)===s).length]), pm=Math.max(...per.map(p=>p[1]));
+  const bars=`<div class="sec">${L(`${cname(o.c)} across the book (tap a bar)`,`${cname(o.c)} — ಸ್ಕಂಧವಾರು (ಒತ್ತಿ ನೋಡಿ)`)}</div><div class="bars">${per.map(([s,n])=>`<button data-s="${s}" class="${s===mapSk?'on':''}"><small>${n}</small><i style="height:${Math.round(46*n/pm)+1}px"></i><b>${s===13?'P':s===14?'M':s}</b></button>`).join('')}</div>`;
+  const keys=sel?sel.keys:o.keys, pair=sel?[o.c,sel.c]:[o.c], n=Math.max(shownN,5);
+  const verses=`<div class="sec">${sel?L(`Ślokas with both ${cname(o.c)} and ${cname(sel.c)}`,`${cname(o.c)} ಮತ್ತು ${cname(sel.c)} ಎರಡೂ ಇರುವ ಶ್ಲೋಕಗಳು`):L(`Ślokas with ${cname(o.c)}`,`${cname(o.c)} ಇರುವ ಶ್ಲೋಕಗಳು`)} (${keys.length})</div>
+    ${sel?`<div class="bar2"><button class="pill" id="recentre">${L(`Put ${cname(sel.c)} in the middle`,`${cname(sel.c)} ಅನ್ನು ನಡುವೆ ಇಡಿ`)}</button></div>`:''}
+    ${keys.slice(0,n).map(k=>`<div class="v"><div class="meta">${link(k)}</div><div class="txt${B.script()==='kn'?' kn':B.script()==='iast'?' ia':''}">${mark(k,pair)}</div></div>`).join('')}
+    ${n<keys.length?`<button class="pill" id="cmore">${L('Show more','ಇನ್ನಷ್ಟು ತೋರಿಸಿ')}</button>`:''}`;
+  // all concepts, under the headings of the Gita map
+  const picker=`<details class="vbox" id="pick"><summary>${L(`Choose another concept (${list.length})`,`ಬೇರೆ ಪರಿಕಲ್ಪನೆ ಆರಿಸಿ (${list.length})`)}</summary>${G.tiers.map(t=>{const m=list.filter(x=>x.c.tier===t.id).sort((a,b)=>b.keys.length-a.keys.length);
+    return m.length?`<div class="sec">${esc(L(t.en,t.kn))}</div><div class="chips">${m.map(x=>`<button data-c="${x.c.id}" class="chip t-${t.id}${x===o?' on':''}">${esc(cname(x.c))} <small>${x.keys.length}</small></button>`).join('')}</div>`:'';}).join('')}</details>`;
+  return `${picker}<p class="hint">${L('The middle circle is one concept; around it are the words that share the most ślokas with it. The number and line width show how many. Tap a circle to read those ślokas. Matching is by letters, not meaning, so words hidden by sandhi or compounds can be missed, and look-alike words (मनोरथ under मनः) can be counted. Concept names and groups are those of the Gītā map.',
+    'ನಡುವಿನ ವೃತ್ತ ಒಂದು ಪರಿಕಲ್ಪನೆ; ಅದರೊಂದಿಗೆ ಹೆಚ್ಚು ಶ್ಲೋಕಗಳಲ್ಲಿ ಬರುವ ಪದಗಳು ಸುತ್ತಲೂ ಇವೆ. ಸಂಖ್ಯೆ ಮತ್ತು ರೇಖೆಯ ದಪ್ಪ ಎಷ್ಟು ಶ್ಲೋಕ ಎಂಬುದನ್ನು ತೋರಿಸುತ್ತವೆ. ಆ ಶ್ಲೋಕಗಳನ್ನು ಓದಲು ವೃತ್ತವನ್ನು ಒತ್ತಿ. ಹೋಲಿಕೆ ಅಕ್ಷರಗಳದ್ದು, ಅರ್ಥದ್ದಲ್ಲ; ಸಂಧಿ ಅಥವಾ ಸಮಾಸದಲ್ಲಿ ಅಡಗಿದ ಪದಗಳು ತಪ್ಪಿಹೋಗಬಹುದು; ಒಂದೇ ರೀತಿ ಕಾಣುವ ಬೇರೆ ಪದಗಳೂ (ಮನಃ ಅಡಿಯಲ್ಲಿ ಮನೋರಥ) ಎಣಿಕೆಗೆ ಸೇರಬಹುದು. ಪರಿಕಲ್ಪನೆಗಳ ಹೆಸರು ಮತ್ತು ವರ್ಗಗಳು ಗೀತಾ ನಕ್ಷೆಯವು.')}</p>${svg}${bars}${verses}`;
 }
 function map(){
   const el=$('view-map');
-  el.innerHTML=`<div class="bar2"><div class="seg">${[['speakers','Speakers'],['tree','Tree'],['graph','Concepts']].map(([k,n])=>`<button data-m="${k}" class="${k===mapKind?'on':''}">${n}</button>`).join('')}</div>
-   <select id="msk"><option value="0">All Skandhas</option>${sks.map(s=>`<option value="${s}" ${s===mapSk?'selected':''}>${s>12?esc(skName(s)):s}</option>`).join('')}</select></div>
+  el.innerHTML=`<div class="bar2"><div class="seg">${[['speakers',L('Speakers','ವಕ್ತಾರರು')],['tree',L('Tree','ವೃಕ್ಷ')],['graph',L('Concepts','ಪರಿಕಲ್ಪನೆ')]].map(([k,n])=>`<button data-m="${k}" class="${k===mapKind?'on':''}">${n}</button>`).join('')}</div>
+   <select id="msk"><option value="0">${L('All Skandhas','ಎಲ್ಲ ಸ್ಕಂಧಗಳು')}</option>${sks.map(s=>`<option value="${s}" ${s===mapSk?'selected':''}>${s>12?esc(skName(s)):L('Skandha ','ಸ್ಕಂಧ ')+s}</option>`).join('')}</select></div>
    ${mapKind==='speakers'?speakers():mapKind==='tree'?treeMap():graph()}`;
   el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mapKind=b.dataset.m;map();});
-  el.querySelectorAll('[data-c]').forEach(g=>g.onclick=()=>{picked=picked===g.dataset.c?null:g.dataset.c;map();});
-  $('msk').onchange=e=>{mapSk=Number(e.target.value);map();};
+  const redraw=()=>{const y=window.scrollY;map();window.scrollTo(0,y);};
+  el.querySelectorAll('[data-c]').forEach(g=>g.onclick=()=>{picked=g.dataset.c;partner=null;shownN=0;map();});
+  el.querySelectorAll('[data-p]').forEach(g=>{g.onclick=()=>{partner=partner===g.dataset.p?null:g.dataset.p;shownN=0;redraw();};g.onkeydown=e=>{if(e.key==='Enter')g.onclick();};});
+  el.querySelectorAll('.bars [data-s]').forEach(b=>b.onclick=()=>{mapSk=mapSk===Number(b.dataset.s)?0:Number(b.dataset.s);shownN=0;redraw();});
+  if($('recentre'))$('recentre').onclick=()=>{picked=partner;partner=null;shownN=0;map();};
+  if($('cmore'))$('cmore').onclick=()=>{shownN=Math.max(shownN,5)+20;redraw();};
+  $('msk').onchange=e=>{mapSk=Number(e.target.value);shownN=0;map();};
 }
 // ---------- Bridge ----------
 let brid='';
 function bridge(){
   const list=concepts(), o=list.find(x=>x.c.id===brid), GURL='https://kvinayakpai.github.io/Bhagavadgita/viewer.html';
-  const gv=c=>c.bg?`<div class="v"><div class="meta"><span class="key">${c.bg.ref}</span><span>Gītā anchor verse</span></div><div class="txt${B.script()==='kn'?' kn':B.script()==='iast'?' ia':''}">${esc(B.script()==='kn'?c.bg.kn:B.script()==='iast'?c.bg.iast:c.bg.dev).replace(/\n/g,'<br>')}</div></div>`:'';
-  let h=`<p class="hint">Links are made by matching letters only; no commentary draws them. <a href="${GURL}" target="_blank" rel="noopener">Open the Gītā site ›</a></p>
-   <div class="bar2"><select id="bsel"><option value="">Same half-verse in both (${G.shared.length})</option>${list.map(x=>`<option value="${x.c.id}" ${x.c.id===brid?'selected':''}>${esc(sc(x.c.dev))} · ${esc(x.c.en)} (${x.keys.length})</option>`).join('')}</select></div>`;
-  if(o) h+=gv(o.c)+`<div class="sec">Bhāgavatam ślokas with this word (${o.keys.length})</div><div id="bres"></div><button class="pill" id="more">Show more</button>`;
-  else h+=G.shared.map(x=>`<div class="v"><div class="meta">${link(x.k)}<span class="pg2">${x.bg}</span></div><div class="txt">${esc(sc(x.line))}</div></div>`).join('')||'<div class="empty">No shared half-verse found.</div>';
+  const gv=c=>c.bg?`<div class="v"><div class="meta"><span class="key">${c.bg.ref}</span><span>${L('Gītā anchor verse','ಗೀತೆಯ ಆಧಾರ ಶ್ಲೋಕ')}</span></div><div class="txt${B.script()==='kn'?' kn':B.script()==='iast'?' ia':''}">${esc(B.script()==='kn'?c.bg.kn:B.script()==='iast'?c.bg.iast:c.bg.dev).replace(/\n/g,'<br>')}</div></div>`:'';
+  let h=`<p class="hint">${L('Links are made by matching letters only; no commentary draws them.','ಕೊಂಡಿಗಳು ಅಕ್ಷರ ಹೋಲಿಕೆಯಿಂದ ಮಾತ್ರ ಮಾಡಿದವು; ಯಾವ ವ್ಯಾಖ್ಯಾನವೂ ಅವನ್ನು ಹೇಳಿಲ್ಲ.')} <a href="${GURL}" target="_blank" rel="noopener">${L('Open the Gītā site','ಗೀತಾ ತಾಣ ತೆರೆಯಿರಿ')} ›</a></p>
+   <div class="bar2"><select id="bsel"><option value="">${L('Same half-verse in both','ಎರಡರಲ್ಲೂ ಇರುವ ಅರ್ಧಶ್ಲೋಕ')} (${G.shared.length})</option>${list.map(x=>`<option value="${x.c.id}" ${x.c.id===brid?'selected':''}>${esc(sc(x.c.dev))} · ${esc(L(x.c.en,x.c.kn))} (${x.keys.length})</option>`).join('')}</select></div>`;
+  if(o) h+=gv(o.c)+`<div class="sec">${L('Bhāgavatam ślokas with this word','ಈ ಪದವಿರುವ ಭಾಗವತ ಶ್ಲೋಕಗಳು')} (${o.keys.length})</div><div id="bres"></div><button class="pill" id="more">${L('Show more','ಇನ್ನಷ್ಟು ತೋರಿಸಿ')}</button>`;
+  else h+=G.shared.map(x=>`<div class="v"><div class="meta">${link(x.k)}<span class="pg2">${x.bg.replace('BG',L('BG','ಗೀತೆ'))}</span></div><div class="txt">${esc(sc(x.line))}</div></div>`).join('')||`<div class="empty">${L('No shared half-verse found.','ಸಮಾನ ಅರ್ಧಶ್ಲೋಕ ಸಿಗಲಿಲ್ಲ.')}</div>`;
   $('view-bridge').innerHTML=h;
   $('bsel').onchange=e=>{brid=e.target.value;bridge();};
   if(o){let n=0;const add=()=>{o.keys.slice(n,n+20).forEach(k=>$('bres').insertAdjacentHTML('beforeend',`<div class="v"><div class="meta">${link(k)}</div><div class="txt">${esc(sc(M[byKey[k]].t))}</div></div>`));n+=20;$('more').hidden=n>=o.keys.length;};$('more').onclick=add;add();}
 }
 // ---------- Chat ----------
-const msgs=[];let busy=false, chatLang='English';
+const msgs=[];let busy=false, chatLang='';
 const key=()=>(localStorage.getItem('bmv_api_key')||'').replace(/\s+/g,'');
 async function claude(system,messages){
   const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
@@ -109,20 +134,24 @@ async function find(q){
   const score=new Map();
   (j.refs||[]).forEach(ref=>order.forEach(i=>{const k=M[i].k;if(k===ref||k.startsWith(ref+'.'))score.set(i,1000);}));
   (j.terms||[]).filter(t=>typeof t==='string'&&t.length>1).forEach(t=>{const hit=order.filter(i=>(M[i].t+' '+(M[i].mkn||'')+' '+(M[i].sp||'')).includes(t));
-    const w=Math.log(order.length/(hit.length+1));hit.forEach(i=>score.set(i,(score.get(i)||0)+w));});
+    const w=Math.log(order.length/(hit.length+1));hit.forEach(i=>score.set(i,(score.get(i)||0)+w));
+    const ch=Object.keys(VIS).filter(k=>VIS[k].includes(t)||toKn(VIS[k]).includes(t)), cw=Math.log(Object.keys(VIS).length/(ch.length+1))/2;
+    ch.forEach(k=>{const [s,a]=k.split('.');((tree[s]||{})[a]||[]).forEach(i=>score.set(i,(score.get(i)||0)+cw));});});
   return [...score].sort((a,b)=>b[1]-a[1]).slice(0,40).map(x=>x[0]);
 }
 async function send(q,spoken){
   q=q.trim();if(!q||busy)return;
   if(!key()){chat();return;}
+  if(!chatLang)chatLang=L('English','Kannada');
   busy=true;msgs.push({role:'user',content:q});chat();
   try{
     const found=await find(q);
     let a;
-    if(!found.length)a='No śloka matching this question was found in the book’s text.';
+    if(!found.length)a=L('No śloka matching this question was found in the book’s text.','ಈ ಪ್ರಶ್ನೆಗೆ ಹೊಂದುವ ಶ್ಲೋಕ ಪುಸ್ತಕದ ಪಠ್ಯದಲ್ಲಿ ಸಿಗಲಿಲ್ಲ.');
     else{
       const src=found.map(i=>`[${M[i].k}] ${M[i].sp||''} ${M[i].t}\nKannada meaning (machine-made): ${M[i].mkn||''}`).join('\n\n');
-      a=await claude(`Answer ONLY from the verses given below, taken from one printed edition of the Śrīmad Bhāgavatam. Use no other knowledge, edition, commentary or tradition. Cite the verse number in square brackets for every statement. If the verses do not answer the question, say so. Answer in ${chatLang}.\n\nVERSES:\n${src}`,
+      const subj=[...new Set(found.map(i=>M[i].k.split('.').slice(0,2).join('.')))].filter(k=>VIS[k]).map(k=>`[chapter ${k}] ${VIS[k]}`).join('\n');
+      a=await claude(`Answer ONLY from the verses and the book's printed chapter subjects given below, taken from one printed edition of the Śrīmad Bhāgavatam. Use no other knowledge, edition, commentary or tradition. Cite the verse number in square brackets for every statement. If the verses do not answer the question, say so. Answer in ${chatLang}.\n\nVERSES:\n${src}\n\nCHAPTER SUBJECTS (from the book's own list; cite as "chapter 10.3"):\n${subj}`,
         msgs.filter(m=>!m.err).map(m=>({role:m.role,content:m.content})));
     }
     msgs.push({role:'assistant',content:a});
@@ -132,18 +161,19 @@ async function send(q,spoken){
 }
 const LANGS={English:'en-IN',Kannada:'kn-IN',Hindi:'hi-IN',Sanskrit:'hi-IN'};
 function chat(){
+  const lang=chatLang||L('English','Kannada'), names={English:L('English','ಇಂಗ್ಲಿಷ್'),Kannada:L('Kannada','ಕನ್ನಡ'),Hindi:L('Hindi','ಹಿಂದಿ'),Sanskrit:L('Sanskrit','ಸಂಸ್ಕೃತ')};
   const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
-  $('view-chat').innerHTML=`<div class="bar2"><select id="clang">${Object.keys(LANGS).map(l=>`<option ${l===chatLang?'selected':''}>${l}</option>`).join('')}</select>
-    <button class="pill" id="ckey">API key</button><button class="pill" id="cnew">↺ New conversation</button></div>
-    <p class="hint">Answers are written by AI (Claude) from ślokas it finds in this book. They can be wrong or miss ślokas; check the cited verses. Your key is kept in this browser and sent only to api.anthropic.com.</p>
-    ${key()?'':'<div class="empty">Chat needs your Anthropic API key. Tap “API key”.</div>'}
+  $('view-chat').innerHTML=`<div class="bar2"><select id="clang">${Object.keys(LANGS).map(l=>`<option value="${l}" ${l===lang?'selected':''}>${names[l]}</option>`).join('')}</select>
+    <button class="pill" id="ckey">${L('API key','API ಕೀ')}</button><button class="pill" id="cnew">↺ ${L('New conversation','ಹೊಸ ಸಂವಾದ')}</button></div>
+    <p class="hint">${L('Answers are written by AI (Claude) from ślokas it finds in this book. They can be wrong or miss ślokas; check the cited verses. Your key is kept in this browser and sent only to api.anthropic.com.','ಈ ಪುಸ್ತಕದಲ್ಲಿ ಹುಡುಕಿದ ಶ್ಲೋಕಗಳಿಂದ ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ (Claude) ಉತ್ತರ ಬರೆಯುತ್ತದೆ. ಉತ್ತರ ತಪ್ಪಿರಬಹುದು ಅಥವಾ ಶ್ಲೋಕಗಳು ಬಿಟ್ಟುಹೋಗಿರಬಹುದು; ಉಲ್ಲೇಖಿಸಿದ ಶ್ಲೋಕಗಳನ್ನು ನೋಡಿ. ನಿಮ್ಮ ಕೀ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ, api.anthropic.com ಗೆ ಮಾತ್ರ ಹೋಗುತ್ತದೆ.')}</p>
+    ${key()?'':`<div class="empty">${L('Chat needs your Anthropic API key. Tap “API key”.','ಸಂವಾದಕ್ಕೆ ನಿಮ್ಮ Anthropic API ಕೀ ಬೇಕು. “API ಕೀ” ಒತ್ತಿ.')}</div>`}
     <div class="msgs">${msgs.map(m=>`<div class="bubble ${m.role}">${esc(m.content).replace(/\[((?:\d+|P|M)\.\d+\.[\d-]+)\]/g,(x,k)=>byKey[k]!==undefined?'['+link(k)+']':x)}</div>`).join('')}${busy?'<div class="bubble assistant">…</div>':''}</div>
-    <form class="ask" id="ask"><textarea id="cin" rows="1" placeholder="Ask about the Bhāgavatam…"></textarea>${Rec?'<button type="button" id="mic" aria-label="Speak">🎤</button>':''}<button aria-label="Send" ${busy?'disabled':''}>➤</button></form>`;
+    <form class="ask" id="ask"><textarea id="cin" rows="1" placeholder="${L('Ask about the Bhāgavatam…','ಭಾಗವತದ ಬಗ್ಗೆ ಕೇಳಿ…')}"></textarea>${Rec?`<button type="button" id="mic" aria-label="${L('Speak','ಮಾತನಾಡಿ')}">🎤</button>`:''}<button aria-label="${L('Send','ಕಳುಹಿಸಿ')}" ${busy?'disabled':''}>➤</button></form>`;
   $('clang').onchange=e=>chatLang=e.target.value;
-  $('ckey').onclick=()=>{const v=prompt('Anthropic API key (leave blank to remove):',key());if(v===null)return;v.trim()?localStorage.setItem('bmv_api_key',v.trim()):localStorage.removeItem('bmv_api_key');chat();};
+  $('ckey').onclick=()=>{const v=prompt(L('Anthropic API key (leave blank to remove):','Anthropic API ಕೀ (ತೆಗೆಯಲು ಖಾಲಿ ಬಿಡಿ):'),key());if(v===null)return;v.trim()?localStorage.setItem('bmv_api_key',v.trim()):localStorage.removeItem('bmv_api_key');chat();};
   $('cnew').onclick=()=>{if(busy)return;msgs.length=0;window.speechSynthesis&&speechSynthesis.cancel();chat();};
   $('ask').onsubmit=e=>{e.preventDefault();send($('cin').value);};
-  if(Rec)$('mic').onclick=()=>{const r=new Rec();r.lang=LANGS[chatLang];r.onresult=e=>send(e.results[0][0].transcript,true);r.start();$('mic').classList.add('on');r.onend=()=>$('mic')&&$('mic').classList.remove('on');};
+  if(Rec)$('mic').onclick=()=>{const r=new Rec();r.lang=LANGS[lang];r.onresult=e=>send(e.results[0][0].transcript,true);r.start();$('mic').classList.add('on');r.onend=()=>$('mic')&&$('mic').classList.remove('on');};
 }
 // ---------- routing ----------
 function setTab(t){
