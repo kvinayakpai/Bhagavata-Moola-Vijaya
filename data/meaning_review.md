@@ -69,3 +69,12 @@ Sanskrit and the Kannada. The Kannada data has not been changed.
 - 5.5.3: राति "friends" in the meaning, "wealth" in the gloss.
 - 5.10.26, 5.11.13, 5.15.12-13, 5.17.18: followed the Sanskrit over the Kannada meaning.
 - 5.19.24, 5.23.24-27, 5.24.19: Kannada worth a second look.
+
+## Skandha 6
+- 6.1.29: प्लावितेन "drawn-out" (gloss), not "trembling".
+- 6.3.2: वृश्चति read as "none but you can cut this doubt".
+
+## Skandha 7
+- 7.1.34, 7.1.47: मातृष्वसृ "mother's sister" (Kannada: younger aunt).
+- 7.2.7: घृणेः differs between gloss and meaning.
+- 7.13.12: मधु glossed "liquor", translated "honey".
