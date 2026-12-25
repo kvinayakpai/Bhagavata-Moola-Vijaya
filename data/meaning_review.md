@@ -45,3 +45,6 @@ Sanskrit and the Kannada. The Kannada data has not been changed.
 - 3.28.15: भूतसूक्ष्म as "subtle elements".
 - 3.30.27: printed मैत्र्या भिन्नेन may be मैत्र्याऽभिन्नेन; check against the book.
 - 3.32.13: followed the glosses ("protector of those who surrender").
+- 3.14.18: नगान् / नागान् rendered differently in gloss and meaning.
+- 3.16.1: meaning and gloss differ on whom Diti feared.
+- 3.16.19: Kannada meaning lists "arṇa"; text and gloss give ūrṇa (used ūrṇa).
