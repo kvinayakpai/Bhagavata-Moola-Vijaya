@@ -78,3 +78,8 @@ Sanskrit and the Kannada. The Kannada data has not been changed.
 - 7.1.34, 7.1.47: मातृष्वसृ "mother's sister" (Kannada: younger aunt).
 - 7.2.7: घृणेः differs between gloss and meaning.
 - 7.13.12: मधु glossed "liquor", translated "honey".
+
+## Skandhas 6 (end), 8 and 9
+- Kannada gloss and meaning disagree or look doubtful: 6.19.23, 8.7.27, 8.11.9, 8.12.34, 9.6.32, 9.6.33, 9.12.9, 9.13.37, 9.17.28.
+- Where the Sanskrit or gloss was followed over the Kannada meaning: 8.1.28, 8.12.2, 8.12.19, 8.13.5, 8.14.3, 8.14.4, 8.23.48, 9.16.17.
+- Other departures: 8.4.22, 8.9.9, 8.19.6, 8.20.21, 9.7.19, 9.7.33, 9.9.22, 9.19.41.
