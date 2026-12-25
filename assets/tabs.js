@@ -291,9 +291,9 @@ function stotras(n){
       return `<a class="st" href="#stotras/${i}"><span><b>${esc(name(x))}</b><small>${x.keys[0]}–${x.keys[x.keys.length-1].split('.')[2]} · ${x.keys.length} ${L('ślokas','ಶ್ಲೋಕ','श्लोक','श्लोकाः')}</small></span><i>›</i></a>`;}).join('')}`).join('');
     return;
   }
-  mlang=localStorage.getItem('bmv_mlang:'+B.script())||(B.script()==='hi'?'hi':B.script()==='en'?'en':'kn');
-  const names={kn:'ಕನ್ನಡ',en:'English',hi:'हिन्दी'};
-  const meaning=k=>mlang==='kn'?M[byKey[k]].mkn:X.m[mlang][k];
+  mlang=localStorage.getItem('bmv_mlang:'+B.script())||(B.script()==='hi'?'hi':B.script()==='en'?'en':B.script()==='dev'&&s.keys.every(k=>(window.MEANING_FILES.sa||[]).includes(k.split('.')[0]))?'sa':'kn');
+  const names={kn:'ಕನ್ನಡ',sa:'संस्कृतम्',en:'English',hi:'हिन्दी'};
+  const meaning=k=>mlang==='kn'?M[byKey[k]].mkn:mlang==='sa'?(B.meaningsOf('sa',k)||{}).m:X.m[mlang][k];
   const script=B.script(), line=(dev,knText,cls)=>script==='iast'?`<div class="${cls} ia">${dev.split(' । ').map(p=>esc(toIast(p))).join(' |<br>')}</div>`
     :(script!=='kn'?`<div class="${cls}">${dev.split(' । ').map(esc).join(' ।<br>')}</div>`:'')+(script==='kn'||script==='both'?`<div class="${cls} kn">${knText.split(' । ').map(esc).join(' ।<br>')}</div>`:'');
   const have=s.keys.filter(meaning).length;
@@ -308,6 +308,8 @@ function stotras(n){
   el.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>{const l=b.dataset.ml;mean=!!l;if(l){mlang=l;localStorage.setItem('bmv_mlang:'+B.script(),l);}const y=window.scrollY;stotras(n);window.scrollTo(0,y);});
   el.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{zoom=Math.min(1.6,Math.max(.8,zoom+0.1*Number(b.dataset.z)));localStorage.setItem('bmv_zoom',zoom);el.querySelector('.chant').style.setProperty('--z',zoom);});
 }
+
+B.onMeanings(()=>{if(tab==='stotras'&&mlang==='sa'&&/^#stotras\//.test(location.hash)){const y=window.scrollY;stotras(Number(location.hash.split('/')[1]));window.scrollTo(0,y);}});
 
 // ---------- routing ----------
 function setTab(t){

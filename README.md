@@ -35,3 +35,10 @@ The only source for this project is the printed book:
 
 The edited text, footnotes and scans are © Pūrṇaprajña Saṃśodhana Mandiram. The owner of this project chose
 on 2026-12-12 to publish the digitized text and page images in this public repository as each batch is done.
+
+## Sanskrit, Hindi and English meanings
+The देव, हिन्दी and English modes show machine-made meanings and word-by-word meanings
+(written by AI from the Sanskrit and the machine-made Kannada; not from the book, not checked
+by a scholar). They are added Skandha by Skandha; where not yet written, the Kannada is shown
+and labelled. Data: `data/{sa,hi,en}_meaning.jsonl`; build: `python3 tools/build_meanings.py`;
+batches and checks: `tools/meaning_batches.py`; points to check: `data/meaning_review.md`.
