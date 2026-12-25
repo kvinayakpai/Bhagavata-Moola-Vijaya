@@ -48,3 +48,18 @@ Sanskrit and the Kannada. The Kannada data has not been changed.
 - 3.14.18: नगान् / नागान् rendered differently in gloss and meaning.
 - 3.16.1: meaning and gloss differ on whom Diti feared.
 - 3.16.19: Kannada meaning lists "arṇa"; text and gloss give ūrṇa (used ūrṇa).
+
+## Skandha 4
+- 4.1.58, 4.4.12: followed the Sanskrit, not the Kannada meaning.
+- 4.4.23, 4.18.20: Kannada meaning and gloss disagree.
+- 4.7.4, 4.7.7, 4.8.25: followed the Sanskrit (भूयसे क्षेमाय; यज्ञः; विश्वसृजं).
+- 4.9.10: the Kannada note is cut off.
+- 4.10.8: कृतधिया glossed "grateful".
+- 4.13.22: अंहः read as "what offence".
+- 4.13.28: check यत्र गृह्णन्ति against the printed book.
+- 4.15.23: "O Sūta", not "Sūta and others".
+- 4.22.9: Kannada meaning is garbled (followed the Sanskrit).
+- 4.24.25, 4.24.30, 4.24.50: meaning and glosses differ.
+- 4.26.15: व्यङ्गे रथे "chariot lacking its parts", not "without a wheel".
+- 4.28.58, 4.31.15, 4.31.21, 4.31.26: meaning and gloss differ.
+- 4.31.25: स्त्रैणं taken as the woman-ruled (father).
