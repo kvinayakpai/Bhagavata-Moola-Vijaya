@@ -1,1 +1,1 @@
-window.MEANING_FILES={"sa": ["1"], "hi": ["1"], "en": ["1"]};
+window.MEANING_FILES={"sa": ["1", "2", "3"], "hi": ["1", "2", "3"], "en": ["1", "2", "3"]};
