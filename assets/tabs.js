@@ -151,17 +151,73 @@ function map(){
   $('msk').onchange=e=>{mapSk=Number(e.target.value);shownN=0;map();};
 }
 // ---------- Bridge ----------
-let brid='';
+let brid='', bview='words', bsk=0, bn={};
 function bridge(){
-  const list=concepts(), o=list.find(x=>x.c.id===brid), GURL='https://kvinayakpai.github.io/Bhagavadgita/viewer.html';
-  const gv=c=>c.bg?`<div class="v"><div class="meta"><span class="key">${c.bg.ref}</span><span>${L('Gītā anchor verse','ಗೀತೆಯ ಆಧಾರ ಶ್ಲೋಕ')}</span></div><div class="txt${B.script()==='kn'?' kn':B.script()==='iast'?' ia':''}">${esc(B.script()==='kn'?c.bg.kn:B.script()==='iast'?c.bg.iast:c.bg.dev).replace(/\n/g,'<br>')}</div></div>`:'';
-  let h=`<p class="hint">${L('Links are made by matching letters only; no commentary draws them.','ಕೊಂಡಿಗಳು ಅಕ್ಷರ ಹೋಲಿಕೆಯಿಂದ ಮಾತ್ರ ಮಾಡಿದವು; ಯಾವ ವ್ಯಾಖ್ಯಾನವೂ ಅವನ್ನು ಹೇಳಿಲ್ಲ.')} <a href="${GURL}" target="_blank" rel="noopener">${L('Open the Gītā site','ಗೀತಾ ತಾಣ ತೆರೆಯಿರಿ')} ›</a></p>
-   <div class="bar2"><select id="bsel"><option value="">${L('Same half-verse in both','ಎರಡರಲ್ಲೂ ಇರುವ ಅರ್ಧಶ್ಲೋಕ')} (${G.shared.length})</option>${list.map(x=>`<option value="${x.c.id}" ${x.c.id===brid?'selected':''}>${esc(sc(x.c.dev))} · ${esc(L(x.c.en,x.c.kn))} (${x.keys.length})</option>`).join('')}</select></div>`;
-  if(o) h+=gv(o.c)+`<div class="sec">${L('Bhāgavatam ślokas with this word','ಈ ಪದವಿರುವ ಭಾಗವತ ಶ್ಲೋಕಗಳು')} (${o.keys.length})</div><div id="bres"></div><button class="pill" id="more">${L('Show more','ಇನ್ನಷ್ಟು ತೋರಿಸಿ')}</button>`;
-  else h+=G.shared.map(x=>`<div class="v"><div class="meta">${link(x.k)}<span class="pg2">${x.bg.replace('BG',L('BG','ಗೀತೆ'))}</span></div><div class="txt">${esc(sc(x.line))}</div></div>`).join('')||`<div class="empty">${L('No shared half-verse found.','ಸಮಾನ ಅರ್ಧಶ್ಲೋಕ ಸಿಗಲಿಲ್ಲ.')}</div>`;
-  $('view-bridge').innerHTML=h;
-  $('bsel').onchange=e=>{brid=e.target.value;bridge();};
-  if(o){let n=0;const add=()=>{o.keys.slice(n,n+20).forEach(k=>$('bres').insertAdjacentHTML('beforeend',`<div class="v"><div class="meta">${link(k)}</div><div class="txt">${esc(sc(M[byKey[k]].t))}</div></div>`));n+=20;$('more').hidden=n>=o.keys.length;};$('more').onclick=add;add();}
+  const X=window.BRIDGE, GURL='https://kvinayakpai.github.io/Bhagavadgita/viewer.html';
+  const tc=()=>B.script()==='kn'?' kn':B.script()==='iast'?' ia':'';
+  const bg=ref=>`${L('BG','ಗೀತೆ')} ${ref}`;
+  const inSk=k=>!bsk||sx(k)===bsk;
+  const gorder=Object.keys(X.gita);
+  const more=(id,total,step)=>{const n=bn[id]||step;return n<total?`<button class="pill" data-more="${id}" data-step="${step}">${L('Show more','ಇನ್ನಷ್ಟು ತೋರಿಸಿ')} (${total-n})</button>`:'';};
+  // one pair of half-verses with the same wording in bold
+  const seg=p=>`${esc(sc(p[0]))}<mark>${esc(sc(p[1]))}</mark>${esc(sc(p[2]))}`;
+  const card=r=>`<div class="v pair"><div class="meta">${link(r.k)}<span class="pg2">${L('Bhāgavatam','ಭಾಗವತ')}</span></div><div class="txt${tc()}">${seg(r.a)}</div>
+    <div class="meta two"><span class="key">${bg(r.bg)}</span><span class="pg2">${r.full?L('same half-verse','ಅರ್ಧಶ್ಲೋಕ ಒಂದೇ'):L(`${r.n} syllables alike`,`${r.n} ಅಕ್ಷರಗಳು ಒಂದೇ`)}</span></div><div class="txt${tc()}">${seg(r.b)}</div></div>`;
+  const pairs=(runs,id,step)=>runs.slice(0,bn[id]||step).map(card).join('')+more(id,runs.length,step);
+
+  const all=C.concepts.map(c=>({c,keys:c.keys,g:X.keys[c.id]||[]})).filter(o=>o.keys.length&&o.g.length);
+  const o=all.find(x=>x.c.id===brid);
+  let h=`<p class="hint">${L('Both books are compared by their letters only; no meaning is compared and no commentary draws these links.','ಎರಡೂ ಗ್ರಂಥಗಳನ್ನು ಅಕ್ಷರಗಳಿಂದ ಮಾತ್ರ ಹೋಲಿಸಲಾಗಿದೆ; ಅರ್ಥವನ್ನಲ್ಲ, ಯಾವ ವ್ಯಾಖ್ಯಾನವೂ ಈ ಕೊಂಡಿಗಳನ್ನು ಹಾಕಿಲ್ಲ.')} <a class="ref" href="${GURL}" target="_blank" rel="noopener">${L('Open the Gītā site','ಗೀತಾ ತಾಣ ತೆರೆಯಿರಿ')} ›</a></p>
+    <div class="bar2"><div class="seg">${[['words',L('Shared wording','ಸಮಾನ ಪದಗಳು')+` (${X.runs.length})`],['concepts',L('Shared concepts','ಸಮಾನ ಪರಿಕಲ್ಪನೆಗಳು')+` (${all.length})`]].map(([k,t])=>`<button data-bv="${k}" class="${k===bview?'on':''}">${t}</button>`).join('')}</div></div>`;
+
+  if(bview==='words'){
+    const per=sks.map(s=>[s,new Set(X.runs.filter(r=>sx(r.k)===s).map(r=>r.k)).size]), pm=Math.max(1,...per.map(p=>p[1]));
+    const runs=X.runs.filter(r=>inSk(r.k)), full=runs.filter(r=>r.full), part=runs.filter(r=>!r.full);
+    h+=`<div class="sec">${L('Ślokas by Skandha (tap a bar)','ಸ್ಕಂಧವಾರು ಶ್ಲೋಕಗಳು (ಒತ್ತಿ ನೋಡಿ)')}</div><div class="bars">${per.map(([s,n])=>`<button data-bs="${s}" class="${s===bsk?'on':''}"><small>${n}</small><i style="height:${Math.round(46*n/pm)+1}px"></i><b>${s===13?'P':s===14?'M':s}</b></button>`).join('')}</div>`;
+    if(full.length)h+=`<div class="sec">${L('Same half-verse in both','ಎರಡರಲ್ಲೂ ಇರುವ ಅರ್ಧಶ್ಲೋಕ')} (${full.length})</div>${full.map(card).join('')}`;
+    if(part.length)h+=`<div class="sec">${L('Same phrase, 8 syllables or more','ಸಮಾನ ಪದಗುಚ್ಛ, ೮ ಅಥವಾ ಹೆಚ್ಚು ಅಕ್ಷರ')} (${part.length})</div>${pairs(part,'part',10)}`;
+    if(!runs.length)h+=`<div class="empty">${L('No shared wording found here.','ಇಲ್ಲಿ ಸಮಾನ ಪದಗಳು ಸಿಗಲಿಲ್ಲ.')}</div>`;
+  } else if(!o){
+    // pairs of concepts that pass the strong-link test in each book separately
+    const N=order.length, GN=gorder.length;
+    all.forEach(x=>{x.set=new Set(x.keys);x.gs={c:x.c,keys:x.g,set:new Set(x.g)};});
+    const both=[];
+    all.forEach((x,i)=>all.slice(i+1).forEach(y=>{const p=tie(x,y,N);if(!strong(p))return;const q=tie(x.gs,y.gs,GN);if(strong(q))both.push({x,y,n:p.n,m:q.n,z:p.z+q.z});}));
+    both.sort((p,q)=>q.z-p.z);
+    h+=`<details class="vbox"><summary>${L(`Pairs of concepts linked in both books (${both.length})`,`ಎರಡೂ ಗ್ರಂಥಗಳಲ್ಲಿ ಜೋಡಿಯಾಗುವ ಪರಿಕಲ್ಪನೆಗಳು (${both.length})`)}</summary>
+      <p class="hint">${L('In each book the two share at least 4 ślokas, twice as many as chance. Figures: Bhāgavatam / Gītā.','ಪ್ರತಿ ಗ್ರಂಥದಲ್ಲೂ ಇವೆರಡು ಕನಿಷ್ಠ ೪ ಶ್ಲೋಕಗಳಲ್ಲಿ, ಆಕಸ್ಮಿಕಕ್ಕಿಂತ ಎರಡು ಪಟ್ಟು, ಒಟ್ಟಿಗೆ ಬರುತ್ತವೆ. ಸಂಖ್ಯೆಗಳು: ಭಾಗವತ / ಗೀತೆ.')}</p>
+      <div class="chips">${both.map(p=>`<button class="chip g-${p.x.c.g}" data-bc="${p.x.c.id}">${esc(cname(p.x.c))} – ${esc(cname(p.y.c))} <small>${p.n} / ${p.m}</small></button>`).join('')}</div></details>`;
+    const top=Math.max(...all.map(x=>Math.max(x.keys.length/N,x.g.length/GN)));
+    const bar=(v,n,cls)=>`<span class="cbar ${cls}"><i style="width:${Math.max(2,Math.round(100*v/top))}%"></i><small>${n}</small></span>`;
+    h+=`<p class="hint">${L('Bars show what share of each book’s ślokas has the word: upper Bhāgavatam, lower Gītā. Tap a concept.','ಪಟ್ಟಿಗಳು ಪ್ರತಿ ಗ್ರಂಥದ ಎಷ್ಟು ಪಾಲು ಶ್ಲೋಕಗಳಲ್ಲಿ ಪದವಿದೆ ಎಂದು ತೋರಿಸುತ್ತವೆ: ಮೇಲೆ ಭಾಗವತ, ಕೆಳಗೆ ಗೀತೆ. ಪರಿಕಲ್ಪನೆಯನ್ನು ಒತ್ತಿ.')}</p>`;
+    h+=C.groups.map(g=>{const m=all.filter(x=>x.c.g===g.id).sort((p,q)=>q.g.length-p.g.length);
+      return m.length?`<div class="sec">${esc(L(g.en,g.kn))}</div>${m.map(x=>`<button class="crow g-${g.id}" data-bc="${x.c.id}"><b>${esc(cname(x.c))}</b><span>${bar(x.keys.length/N,x.keys.length,'sb')}${bar(x.g.length/GN,x.g.length,'bg')}</span></button>`).join('')}`:'';}).join('');
+  } else {
+    const N=order.length, GN=gorder.length;
+    const links=(keys,pick,n)=>{const me={c:o.c,keys,set:new Set(keys)};return all.filter(x=>x!==o).map(x=>tie(me,{c:x.c,keys:pick(x)},n)).filter(strong).sort((p,q)=>q.z-p.z);};
+    const sb=links(o.keys,x=>x.keys,N), gt=links(o.g,x=>x.g,GN), ids=l=>new Set(l.map(t=>t.c.id)), inG=ids(gt), inS=ids(sb);
+    const chips=l=>l.length?`<div class="chips">${l.map(t=>`<button class="chip g-${t.c.g}" data-bc="${t.c.id}">${esc(cname(t.c))} <small>${t.n}</small></button>`).join('')}</div>`:`<p class="hint">${L('None passes the test.','ಯಾವುದೂ ಇಲ್ಲ.')}</p>`;
+    const gkc=(G.concepts.find(c=>c.id===o.c.id)||{}).bg;
+    const res=pat(o.c), hit=t=>res.test(t), bold=t=>t.split(/(\s+)/).map(w=>hit(w)?`<mark>${esc(sc(w))}</mark>`:/\n/.test(w)?'<br>':esc(sc(w))).join('');
+    const with_=X.runs.filter(r=>[r.a[1],r.b[1]].some(s=>s.split(/\s+/).some(hit)));
+    h+=`<button class="pill" data-bc="">‹ ${L('All concepts','ಎಲ್ಲ ಪರಿಕಲ್ಪನೆಗಳು')}</button>
+      <h3 class="bh">${esc(cname(o.c))}<small>${L(`Bhāgavatam ${o.keys.length} ślokas · Gītā ${o.g.length}`,`ಭಾಗವತ ${o.keys.length} ಶ್ಲೋಕ · ಗೀತೆ ${o.g.length}`)}</small></h3>
+      <div class="sec">${L('Linked in both books','ಎರಡೂ ಗ್ರಂಥಗಳಲ್ಲಿ ಜೋಡಿ')}</div>${chips(sb.filter(t=>inG.has(t.c.id)))}
+      <div class="sec">${L('Linked only in the Bhāgavatam','ಭಾಗವತದಲ್ಲಿ ಮಾತ್ರ ಜೋಡಿ')}</div>${chips(sb.filter(t=>!inG.has(t.c.id)).slice(0,8))}
+      <div class="sec">${L('Linked only in the Gītā','ಗೀತೆಯಲ್ಲಿ ಮಾತ್ರ ಜೋಡಿ')}</div>${chips(gt.filter(t=>!inS.has(t.c.id)).slice(0,8))}
+      ${with_.length?`<div class="sec">${L('Shared wording with this word in it','ಈ ಪದವಿರುವ ಸಮಾನ ಪದಗುಚ್ಛ')} (${with_.length})</div>${pairs(with_,'with',3)}`:''}
+      <div class="sec">${L('Gītā verses with this word','ಈ ಪದವಿರುವ ಗೀತಾ ಶ್ಲೋಕಗಳು')} (${o.g.length})</div>
+      ${o.g.slice(0,bn.g||5).map(r=>`<div class="v"><div class="meta"><span class="key">${bg(r)}</span>${gkc&&gkc.ref==='BG '+r?`<span class="pg2">${L('Gītā site’s anchor verse','ಗೀತಾ ತಾಣದ ಆಧಾರ ಶ್ಲೋಕ')}</span>`:''}</div><div class="txt${tc()}">${bold(X.gita[r])}</div></div>`).join('')}${more('g',o.g.length,5)}
+      <div class="sec">${L('Bhāgavatam ślokas with this word','ಈ ಪದವಿರುವ ಭಾಗವತ ಶ್ಲೋಕಗಳು')} (${o.keys.length})</div>
+      ${o.keys.slice(0,bn.s||10).map(k=>`<div class="v"><div class="meta">${link(k)}</div><div class="txt${tc()}">${mark(k,[o.c])}</div></div>`).join('')}${more('s',o.keys.length,10)}`;
+  }
+  h+=`<p class="hint">${L('Word forms hidden by sandhi can be missed and look-alike words counted. The list of concepts was chosen by AI (Claude).','ಸಂಧಿಯಲ್ಲಿ ಅಡಗಿದ ರೂಪಗಳು ತಪ್ಪಿಹೋಗಬಹುದು, ಒಂದೇ ರೀತಿ ಕಾಣುವ ಪದಗಳು ಸೇರಬಹುದು. ಪರಿಕಲ್ಪನೆಗಳ ಪಟ್ಟಿಯನ್ನು ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ (Claude) ಆರಿಸಿದೆ.')}</p>`;
+  const el=$('view-bridge'), redraw=()=>{const y=window.scrollY;bridge();window.scrollTo(0,y);};
+  el.innerHTML=h;
+  el.querySelectorAll('[data-bv]').forEach(b=>b.onclick=()=>{bview=b.dataset.bv;brid='';bn={};bridge();});
+  el.querySelectorAll('[data-bs]').forEach(b=>b.onclick=()=>{const s=Number(b.dataset.bs);bsk=bsk===s?0:s;bn={};redraw();});
+  el.querySelectorAll('[data-bc]').forEach(b=>b.onclick=()=>{brid=b.dataset.bc;bn={};bridge();window.scrollTo(0,0);});
+  el.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const id=b.dataset.more,step=Number(b.dataset.step);bn[id]=(bn[id]||step)+20;redraw();});
 }
 // ---------- Chat ----------
 const msgs=[];let busy=false, chatLang='';

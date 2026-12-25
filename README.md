@@ -7,6 +7,8 @@ Vaiṣṇava recension, modelled on the Tatva Jalam viewer (`kvinayakpai/Bhagava
 
 The concept map is built by `tools/build_concepts.py` from the typed ślokas and the subject list into `assets/concepts.js`, with its figures in `data/concept_research.md`. It counts word forms and co-occurrence only; the choice and grouping of concepts was made by AI.
 
+The Bridge tab is built by `tools/build_bridge.py <path-to-Bhagavadgita>` into `assets/bridge.js`: half-verses of the two books that share 8 or more syllables, and the concept word forms counted in the Gita verses as well. Only letters are compared.
+
 Chapter subjects shown in the viewer come from the book's printed विषयानुक्रमणिका (front matter pp. xx–xli), typed into `data/vishaya.txt` and built into `assets/vishaya.js` by `tools/build_vishaya.py`. They were typed from the scan by AI, compared once with the page images, and not proofread by a person.
 
 ## Source: one source of truth
