@@ -63,3 +63,9 @@ Sanskrit and the Kannada. The Kannada data has not been changed.
 - 4.26.15: व्यङ्गे रथे "chariot lacking its parts", not "without a wheel".
 - 4.28.58, 4.31.15, 4.31.21, 4.31.26: meaning and gloss differ.
 - 4.31.25: स्त्रैणं taken as the woman-ruled (father).
+
+## Skandha 5
+- 5.2.15: "not tied up" (gloss and text), Kannada meaning "not proper".
+- 5.5.3: राति "friends" in the meaning, "wealth" in the gloss.
+- 5.10.26, 5.11.13, 5.15.12-13, 5.17.18: followed the Sanskrit over the Kannada meaning.
+- 5.19.24, 5.23.24-27, 5.24.19: Kannada worth a second look.
