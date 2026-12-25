@@ -164,6 +164,18 @@ svg.net .pill-n.dim{opacity:.28}
 .cbar small{font-family:var(--ui);font-size:10px;color:var(--ink-fade)}
 .bh{font-family:var(--dev),var(--kn);font-size:22px;margin:12px 0 4px}
 .bh small{display:block;font-family:var(--ui),var(--kn);font-size:12px;font-weight:400;color:var(--ink-fade)}
+.st{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin-bottom:8px;text-decoration:none;color:var(--ink)}
+.st b{display:block;font-family:var(--ui),var(--kn);font-size:16px}
+.st small{color:var(--ink-fade);font-size:12px}
+.st i{font-style:normal;color:var(--ink-fade)}
+.chant{--z:1}
+.sl{padding:12px 2px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.sl .sp{font-family:var(--dev),var(--kn);font-size:calc(15px*var(--z));color:var(--rust);margin-bottom:4px}
+.sl .ct{font-family:var(--dev);font-size:calc(20px*var(--z));line-height:1.75}
+.sl .ct.kn{font-family:var(--kn)}
+.sl .ct.ia{font-family:var(--ui);font-size:calc(17px*var(--z))}
+.sl .ref{font-size:11px}
+.sl .mn{font-family:var(--ui),var(--kn),var(--dev);font-size:calc(14px*var(--z));line-height:1.65;color:var(--ink-soft);margin:6px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-family:var(--dev),var(--kn);font-size:14px;padding:6px 10px;border-radius:14px;border:1.5px solid var(--c);background:var(--card);color:var(--ink);cursor:pointer}
 .chip.on{background:var(--c);color:#fff}
@@ -195,7 +207,7 @@ mark{background:rgba(158,58,26,.16);color:inherit;border-radius:3px}
     <button data-s="dev" class="on">देव</button><button data-s="kn">ಕನ್ನಡ</button><button data-s="both">Both</button><button data-s="iast">Roman</button>
   </div>
 </header>
-<nav class="tabs" id="tabs"><button data-view="browse">Browse</button><button data-view="focus">Focus</button><button data-view="chapters">Chapters</button><button data-view="map">Map</button><button data-view="chat">Chat</button><button data-view="bridge">Bridge</button></nav>
+<nav class="tabs" id="tabs"><button data-view="browse">Browse</button><button data-view="focus">Focus</button><button data-view="chapters">Chapters</button><button data-view="stotras">Stotras</button><button data-view="map">Map</button><button data-view="chat">Chat</button><button data-view="bridge">Bridge</button></nav>
 <div class="search" id="searchbar"><input type="search" id="q" placeholder="Search the text (Devanagari or Kannada)…"></div>
 </div>
 <main>
@@ -213,6 +225,7 @@ mark{background:rgba(158,58,26,.16);color:inherit;border-radius:3px}
   <div class="sub">श्रीमद्भागवतम् · ಶ್ರೀಮದ್ಭಾಗವತಮ್<br>Vaiṣṇava recension (वैष्णवपाठः), edited by P.S. Śeṣagiri Ācārya. Sri Pejavara Adhokshaja Mutt, Udupi, and Poornaprajna Samshodhana Mandiram, Bengaluru, 4th edition, 2012. Sanskrit mūla only, typed from the page images of the printed book.<br><span id="prog"></span></div>
   <div id="view"></div>
 </div>
+<div id="view-stotras" hidden></div>
 <div id="view-map" hidden></div>
 <div id="view-chat" hidden></div>
 <div id="view-bridge" hidden></div>
@@ -248,7 +261,7 @@ const L=(en,kn)=>script==='kn'?kn:en;
 const scr=t=>script==='kn'?toKn(t):script==='iast'?toIast(t):t;
 const STATIC=[['.brand h1','ಶ್ರೀಮದ್ಭಾಗವತಮ್ · ಮೂಲ ವಿಜಯ'],['.brand .crumb','ವೈಷ್ಣವ ಪಾಠ'],
   ['#script [data-s=both]','ಎರಡೂ'],['#script [data-s=iast]','ರೋಮನ್'],['#script [data-s=dev]','ದೇವ'],
-  ['#tabs [data-view=browse]','ವಿಷಯಸೂಚಿ'],['#tabs [data-view=focus]','ಶ್ಲೋಕ'],['#tabs [data-view=chapters]','ಅಧ್ಯಾಯ'],['#tabs [data-view=map]','ನಕ್ಷೆ'],['#tabs [data-view=chat]','ಸಂವಾದ'],['#tabs [data-view=bridge]','ಸೇತು'],
+  ['#tabs [data-view=browse]','ವಿಷಯಸೂಚಿ'],['#tabs [data-view=focus]','ಶ್ಲೋಕ'],['#tabs [data-view=chapters]','ಅಧ್ಯಾಯ'],['#tabs [data-view=stotras]','ಸ್ತೋತ್ರ'],['#tabs [data-view=map]','ನಕ್ಷೆ'],['#tabs [data-view=chat]','ಸಂವಾದ'],['#tabs [data-view=bridge]','ಸೇತು'],
   ['#showflags+span','ಓದಿನ ಟಿಪ್ಪಣಿ'],['#showmean+span','ಕನ್ನಡ ಅರ್ಥ (ಯಂತ್ರ ರಚಿತ)'],['#showwords+span','ಪದಶಃ ಅರ್ಥ'],
   ['.sub','ಶ್ರೀಮದ್ಭಾಗವತಮ್<br>ವೈಷ್ಣವ ಪಾಠ, ಸಂಪಾದಕರು: ಪಿ. ಎಸ್. ಶೇಷಗಿರಿ ಆಚಾರ್ಯ. ಶ್ರೀ ಪೇಜಾವರ ಅಧೋಕ್ಷಜ ಮಠ, ಉಡುಪಿ, ಮತ್ತು ಪೂರ್ಣಪ್ರಜ್ಞ ಸಂಶೋಧನ ಮಂದಿರಂ, ಬೆಂಗಳೂರು, ನಾಲ್ಕನೆಯ ಮುದ್ರಣ, ೨೦೧೨. ಸಂಸ್ಕೃತ ಮೂಲ ಮಾತ್ರ, ಮುದ್ರಿತ ಪುಸ್ತಕದ ಪುಟಚಿತ್ರಗಳಿಂದ ಟೈಪ್ ಮಾಡಿದ್ದು.<br><span id="prog"></span>']];
 const EN={};
@@ -367,6 +380,7 @@ window.BMV={M,tree,sks,$,esc,secName,sl,chName,toKn,toIast,verse,route,vishaya,V
 <script src="assets/gita.js"></script>
 <script src="assets/concepts.js"></script>
 <script src="assets/bridge.js"></script>
+<script src="assets/stotras.js"></script>
 <script src="assets/tabs.js"></script>
 </body>
 </html>

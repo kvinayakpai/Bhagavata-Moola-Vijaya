@@ -1,7 +1,7 @@
 // Browse, Focus, Map, Chat and Bridge tabs. Chapters is the reading view in index.html.
 (function(){
 const B=window.BMV, G=window.GITA, {M,tree,sks,$,esc,secName,sl,chName,toKn,toIast,vishaya,VIS,vsrc,visCls,L}=B;
-const TABS=['browse','focus','chapters','map','chat','bridge'];
+const TABS=['browse','focus','chapters','stotras','map','chat','bridge'];
 const order=[];sks.forEach(s=>Object.keys(tree[s]).map(Number).sort((a,b)=>a-b).forEach(a=>tree[s][a].forEach(i=>order.push(i))));
 const byKey={};M.forEach((r,i)=>byKey[r.k]=i);
 const sx=k=>{const p=k.split('.')[0];return p==='P'?13:p==='M'?14:Number(p);};
@@ -277,6 +277,37 @@ function chat(){
   $('ask').onsubmit=e=>{e.preventDefault();send($('cin').value);};
   if(Rec)$('mic').onclick=()=>{const r=new Rec();r.lang=LANGS[lang];r.onresult=e=>send(e.results[0][0].transcript,true);r.start();$('mic').classList.add('on');r.onend=()=>$('mic')&&$('mic').classList.remove('on');};
 }
+// ---------- Stotras: stutis and gītās for chanting ----------
+let mlang=null, mean=true, zoom=Number(localStorage.getItem('bmv_zoom'))||1;
+function stotras(n){
+  const X=window.STOTRAS, el=$('view-stotras'), kn=B.script()==='kn';
+  const name=s=>kn?s.kn:B.script()==='iast'?toIast(s.dev):s.en;
+  const s=X.list[n];
+  if(!s){
+    const groups=[];X.list.forEach((x,i)=>{const k=sx(x.keys[0]);let g=groups.find(g=>g.k===k);if(!g)groups.push(g={k,items:[]});g.items.push(i);});
+    groups.sort((a,b)=>a.k-b.k);
+    el.innerHTML=groups.map(g=>`<div class="sec">${esc(skName(g.k))}</div>${g.items.map(i=>{const x=X.list[i];
+      return `<a class="st" href="#stotras/${i}"><span><b>${esc(name(x))}</b><small>${x.keys[0]}–${x.keys[x.keys.length-1].split('.')[2]} · ${x.keys.length} ${L('ślokas','ಶ್ಲೋಕ')}</small></span><i>›</i></a>`;}).join('')}`).join('');
+    return;
+  }
+  if(!mlang)mlang=localStorage.getItem('bmv_mlang')||'kn';
+  const names={kn:'ಕನ್ನಡ',en:'English',hi:'हिन्दी'};
+  const meaning=k=>mlang==='kn'?M[byKey[k]].mkn:X.m[mlang][k];
+  const script=B.script(), line=(dev,knText,cls)=>script==='iast'?`<div class="${cls} ia">${dev.split(' । ').map(p=>esc(toIast(p))).join(' |<br>')}</div>`
+    :(script!=='kn'?`<div class="${cls}">${dev.split(' । ').map(esc).join(' ।<br>')}</div>`:'')+(script!=='dev'?`<div class="${cls} kn">${knText.split(' । ').map(esc).join(' ।<br>')}</div>`:'');
+  const have=s.keys.filter(meaning).length;
+  el.innerHTML=`<a class="pill" href="#stotras">‹ ${L('All stotras','ಎಲ್ಲ ಸ್ತೋತ್ರ')}</a>
+    <h3 class="bh">${esc(name(s))}<small>${s.keys[0]}–${s.keys[s.keys.length-1].split('.')[2]} · ${s.keys.length} ${L('ślokas','ಶ್ಲೋಕ')}</small></h3>
+    <div class="bar2"><div class="seg">${Object.keys(names).map(l=>`<button data-ml="${l}" class="${mean&&l===mlang?'on':''}">${names[l]}</button>`).join('')}<button data-ml="" class="${mean?'':'on'}">${L('Śloka only','ಶ್ಲೋಕ ಮಾತ್ರ')}</button></div>
+      <div class="seg"><button data-z="-1" aria-label="${L('Smaller','ಚಿಕ್ಕದು')}">A−</button><button data-z="1" aria-label="${L('Larger','ದೊಡ್ಡದು')}">A+</button></div></div>
+    ${mean?`<p class="hint">${L('Meanings are written by AI, are not from the book and have not been checked by a scholar.','ಅರ್ಥಗಳನ್ನು ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ ಬರೆದಿದೆ; ಅವು ಪುಸ್ತಕದಲ್ಲಿಲ್ಲ, ವಿದ್ವಾಂಸರು ಪರಿಶೀಲಿಸಿಲ್ಲ.')}${have<s.keys.length?` <b>${names[mlang]}: ${L(`not yet written for ${s.keys.length-have} of these ślokas.`,`${s.keys.length-have} ಶ್ಲೋಕಗಳಿಗೆ ಇನ್ನೂ ಬರೆದಿಲ್ಲ.`)}</b>`:''}</p>`:''}
+    <div class="chant" style="--z:${zoom}">${s.keys.map(k=>{const r=M[byKey[k]], m=meaning(k);
+      return `<div class="sl">${r.sp?line(r.sp,(r.kn&&r.kn.sp)||toKn(r.sp),'sp'):''}${line(r.t,r.kn.t,'ct')}<a class="ref" href="#focus/${k}">${k}</a>${mean&&m?`<p class="mn ${mlang}">${esc(m)}</p>`:''}</div>`;}).join('')}</div>
+    <div class="bar2">${n>0?`<a class="pill" href="#stotras/${n-1}">‹ ${esc(name(X.list[n-1]))}</a>`:''}${n<X.list.length-1?`<a class="pill" href="#stotras/${n+1}">${esc(name(X.list[n+1]))} ›</a>`:''}</div>`;
+  el.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>{const l=b.dataset.ml;mean=!!l;if(l){mlang=l;localStorage.setItem('bmv_mlang',l);}const y=window.scrollY;stotras(n);window.scrollTo(0,y);});
+  el.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{zoom=Math.min(1.6,Math.max(.8,zoom+0.1*Number(b.dataset.z)));localStorage.setItem('bmv_zoom',zoom);el.querySelector('.chant').style.setProperty('--z',zoom);});
+}
+
 // ---------- routing ----------
 function setTab(t){
   tab=t;
@@ -286,7 +317,8 @@ function setTab(t){
 }
 function route(){
   const h=decodeURIComponent(location.hash.slice(1)), [name,arg]=h.split('/');
-  if(!h||TABS.includes(name)){
+  if(name==='stotras'){setTab('stotras');stotras(arg===undefined?-1:Number(arg));window.scrollTo(0,0);}
+  else if(!h||TABS.includes(name)){
     const t=name||'browse';
     if(byKey[arg]!==undefined)focusKey=arg;
     setTab(t);
