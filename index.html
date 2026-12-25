@@ -204,7 +204,7 @@ mark{background:rgba(158,58,26,.16);color:inherit;border-radius:3px}
 <header class="top">
   <div class="brand"><h1>Śrīmad <em>Bhāgavatam</em> · Moola Vijaya</h1><span class="crumb">Vaiṣṇava recension</span></div>
   <div class="seg" id="script">
-    <button data-s="dev" class="on">देव</button><button data-s="kn">ಕನ್ನಡ</button><button data-s="both">Both</button><button data-s="iast">Roman</button>
+    <button data-s="dev">देव</button><button data-s="kn">ಕನ್ನಡ</button><button data-s="hi">हिन्दी</button><button data-s="en" class="on">English</button><button data-s="both">Both</button><button data-s="iast">Roman</button>
   </div>
 </header>
 <nav class="tabs" id="tabs"><button data-view="browse">Browse</button><button data-view="focus">Focus</button><button data-view="chapters">Chapters</button><button data-view="stotras">Stotras</button><button data-view="map">Map</button><button data-view="chat">Chat</button><button data-view="bridge">Bridge</button></nav>
@@ -219,8 +219,8 @@ mark{background:rgba(158,58,26,.16);color:inherit;border-radius:3px}
 <div class="ch-controls">
   <select id="ad" class="dev" aria-label="Adhyaya"></select>
   <label class="chk"><input type="checkbox" id="showflags" checked><span>Reading notes</span></label>
-  <label class="chk"><input type="checkbox" id="showmean" checked><span>ಕನ್ನಡ ಅರ್ಥ (machine-made)</span></label>
-  <label class="chk"><input type="checkbox" id="showwords" checked><span>ಪದಶಃ ಅರ್ಥ (word by word)</span></label>
+  <label class="chk"><input type="checkbox" id="showmean" checked><span>Kannada meaning (machine-made)</span></label>
+  <label class="chk"><input type="checkbox" id="showwords" checked><span>Word by word (Kannada)</span></label>
 </div>
   <div class="sub">श्रीमद्भागवतम् · ಶ್ರೀಮದ್ಭಾಗವತಮ್<br>Vaiṣṇava recension (वैष्णवपाठः), edited by P.S. Śeṣagiri Ācārya. Sri Pejavara Adhokshaja Mutt, Udupi, and Poornaprajna Samshodhana Mandiram, Bengaluru, 4th edition, 2012. Sanskrit mūla only, typed from the page images of the printed book.<br><span id="prog"></span></div>
   <div id="view"></div>
@@ -254,26 +254,28 @@ function chName(s,a){const rows=tree[s][a];const last=M[rows[rows.length-1]];
   if(last.colophon){const m=last.colophon.match(/([^\s]+ऽध्यायः)/);if(m)return {dev:m[1].replace(/^.*स्कन्धे(ऽ)?/,(x,g)=>g?'अ':''),done:true};}
   if(s==14&&a==7) return {dev:'सप्ताहपारायणविश्रामस्थलानि',done:true};
   return {dev:'अध्यायः '+devDig(a),done:s>12};}
-let script=localStorage.getItem('bmv_script')||'dev';
+let script=localStorage.getItem('bmv_script')||'en';
 const $=id=>document.getElementById(id);
-// interface words: Kannada when the ಕನ್ನಡ script is selected, English otherwise
-const L=(en,kn)=>script==='kn'?kn:en;
+// interface words: Kannada for ಕನ್ನಡ, Hindi for हिन्दी, Sanskrit for देव; English otherwise
+const L=(en,kn,hi,sa)=>({kn,hi,dev:sa})[script]??en;
+const hasKn=()=>script==='kn'||script==='both';
+window.HG={para:'परम तत्त्व',cosmos:'सृष्टि',self:'जीव',sadhana:'साधन',dharma:'धर्म',dosha:'दोष और बन्धन',phala:'फल'};
 const scr=t=>script==='kn'?toKn(t):script==='iast'?toIast(t):t;
-const STATIC=[['.brand h1','ಶ್ರೀಮದ್ಭಾಗವತಮ್ · ಮೂಲ ವಿಜಯ'],['.brand .crumb','ವೈಷ್ಣವ ಪಾಠ'],
-  ['#script [data-s=both]','ಎರಡೂ'],['#script [data-s=iast]','ರೋಮನ್'],['#script [data-s=dev]','ದೇವ'],
-  ['#tabs [data-view=browse]','ವಿಷಯಸೂಚಿ'],['#tabs [data-view=focus]','ಶ್ಲೋಕ'],['#tabs [data-view=chapters]','ಅಧ್ಯಾಯ'],['#tabs [data-view=stotras]','ಸ್ತೋತ್ರ'],['#tabs [data-view=map]','ನಕ್ಷೆ'],['#tabs [data-view=chat]','ಸಂವಾದ'],['#tabs [data-view=bridge]','ಸೇತು'],
-  ['#showflags+span','ಓದಿನ ಟಿಪ್ಪಣಿ'],['#showmean+span','ಕನ್ನಡ ಅರ್ಥ (ಯಂತ್ರ ರಚಿತ)'],['#showwords+span','ಪದಶಃ ಅರ್ಥ'],
-  ['.sub','ಶ್ರೀಮದ್ಭಾಗವತಮ್<br>ವೈಷ್ಣವ ಪಾಠ, ಸಂಪಾದಕರು: ಪಿ. ಎಸ್. ಶೇಷಗಿರಿ ಆಚಾರ್ಯ. ಶ್ರೀ ಪೇಜಾವರ ಅಧೋಕ್ಷಜ ಮಠ, ಉಡುಪಿ, ಮತ್ತು ಪೂರ್ಣಪ್ರಜ್ಞ ಸಂಶೋಧನ ಮಂದಿರಂ, ಬೆಂಗಳೂರು, ನಾಲ್ಕನೆಯ ಮುದ್ರಣ, ೨೦೧೨. ಸಂಸ್ಕೃತ ಮೂಲ ಮಾತ್ರ, ಮುದ್ರಿತ ಪುಸ್ತಕದ ಪುಟಚಿತ್ರಗಳಿಂದ ಟೈಪ್ ಮಾಡಿದ್ದು.<br><span id="prog"></span>']];
+const STATIC=[['.brand h1','ಶ್ರೀಮದ್ಭಾಗವತಮ್ · ಮೂಲ ವಿಜಯ','श्रीमद्भागवतम् · मूल विजय','श्रीमद्भागवतम् · मूलविजयः'],['.brand .crumb','ವೈಷ್ಣವ ಪಾಠ','वैष्णव पाठ','वैष्णवपाठः'],
+  ['#script [data-s=both]','ಎರಡೂ','दोनों','उभयम्'],['#script [data-s=iast]','ರೋಮನ್','रोमन','रोमकम्'],['#script [data-s=dev]','ದೇವ','देव','देव'],
+  ['#tabs [data-view=browse]','ವಿಷಯಸೂಚಿ','विषय-सूची','विषयसूची'],['#tabs [data-view=focus]','ಶ್ಲೋಕ','श्लोक','श्लोकः'],['#tabs [data-view=chapters]','ಅಧ್ಯಾಯ','अध्याय','अध्यायाः'],['#tabs [data-view=stotras]','ಸ್ತೋತ್ರ','स्तोत्र','स्तोत्राणि'],['#tabs [data-view=map]','ನಕ್ಷೆ','नक्शा','मानचित्रम्'],['#tabs [data-view=chat]','ಸಂವಾದ','संवाद','संवादः'],['#tabs [data-view=bridge]','ಸೇತು','सेतु','सेतुः'],
+  ['#showflags+span','ಓದಿನ ಟಿಪ್ಪಣಿ','पाठ-टिप्पणी','पाठटिप्पणी'],['#showmean+span','ಕನ್ನಡ ಅರ್ಥ (ಯಂತ್ರ ರಚಿತ)','कन्नड़ अर्थ (यंत्र-निर्मित)','कन्नडार्थः (यन्त्रनिर्मितः)'],['#showwords+span','ಪದಶಃ ಅರ್ಥ','शब्दशः अर्थ (कन्नड़)','प्रतिपदार्थः (कन्नडे)'],
+  ['.sub','ಶ್ರೀಮದ್ಭಾಗವತಮ್<br>ವೈಷ್ಣವ ಪಾಠ, ಸಂಪಾದಕರು: ಪಿ. ಎಸ್. ಶೇಷಗಿರಿ ಆಚಾರ್ಯ. ಶ್ರೀ ಪೇಜಾವರ ಅಧೋಕ್ಷಜ ಮಠ, ಉಡುಪಿ, ಮತ್ತು ಪೂರ್ಣಪ್ರಜ್ಞ ಸಂಶೋಧನ ಮಂದಿರಂ, ಬೆಂಗಳೂರು, ನಾಲ್ಕನೆಯ ಮುದ್ರಣ, ೨೦೧೨. ಸಂಸ್ಕೃತ ಮೂಲ ಮಾತ್ರ, ಮುದ್ರಿತ ಪುಸ್ತಕದ ಪುಟಚಿತ್ರಗಳಿಂದ ಟೈಪ್ ಮಾಡಿದ್ದು.<br><span id="prog"></span>','श्रीमद्भागवतम्<br>वैष्णव पाठ, सम्पादक: पी. एस. शेषगिरि आचार्य। श्री पेजावर अधोक्षज मठ, उडुपि, और पूर्णप्रज्ञ संशोधन मन्दिरम्, बेंगलूरु, चौथा संस्करण, २०१२। केवल संस्कृत मूल, छपी पुस्तक के पृष्ठ-चित्रों से टाइप किया गया।<br><span id="prog"></span>','श्रीमद्भागवतम्<br>वैष्णवपाठः, सम्पादकः पि. एस्. शेषगिरि आचार्यः। श्रीपेजावर अधोक्षज मठः, उडुपी, पूर्णप्रज्ञसंशोधनमन्दिरं च, बेङ्गलूरु, चतुर्थं मुद्रणम्, २०१२। संस्कृतमूलमात्रम्, मुद्रितपुस्तकस्य पृष्ठचित्रेभ्यः टङ्कितम्।<br><span id="prog"></span>']];
 const EN={};
 function chrome(){
-  STATIC.forEach(([q,kn],n)=>{const el=document.querySelector(q);if(EN[n]===undefined)EN[n]=el.innerHTML;el.innerHTML=L(EN[n],kn);});
+  STATIC.forEach(([q,kn,hi,sa],n)=>{const el=document.querySelector(q);if(EN[n]===undefined)EN[n]=el.innerHTML;el.innerHTML=L(EN[n],kn,hi,sa);});
   const rows=META.rows.toLocaleString(), mn=(META.meanings||0).toLocaleString();
   $('prog').textContent=L(`All ${META.book_pages} book pages are typed: ${rows} ślokas in twelve Skandhas, and ${META.extra} in the appendix and Māhātmya. Compared with the book's errata list and machine-checked against the page scans; not yet read in full by a person. Machine-made Kannada meanings: ${mn} ślokas.`,
-    `ಪುಸ್ತಕದ ಎಲ್ಲ ${META.book_pages} ಪುಟಗಳನ್ನು ಟೈಪ್ ಮಾಡಲಾಗಿದೆ: ಹನ್ನೆರಡು ಸ್ಕಂಧಗಳಲ್ಲಿ ${rows} ಶ್ಲೋಕಗಳು, ಪರಿಶಿಷ್ಟ ಮತ್ತು ಮಾಹಾತ್ಮ್ಯದಲ್ಲಿ ${META.extra}. ಪುಸ್ತಕದ ಶುದ್ಧಿಪತ್ರದೊಂದಿಗೆ ಹೋಲಿಸಿ, ಪುಟಚಿತ್ರಗಳೊಂದಿಗೆ ಯಂತ್ರದಿಂದ ಪರಿಶೀಲಿಸಲಾಗಿದೆ; ಇನ್ನೂ ಒಬ್ಬ ವ್ಯಕ್ತಿ ಪೂರ್ತಿ ಓದಿಲ್ಲ. ಯಂತ್ರ ರಚಿತ ಕನ್ನಡ ಅರ್ಥ: ${mn} ಶ್ಲೋಕಗಳು.`);
-  $('stats').textContent=L(`${rows} ślokas · 12 Skandhas · ${META.extra} in appendix and Māhātmya · ${META.book_pages} book pages`,`${rows} ಶ್ಲೋಕಗಳು · ೧೨ ಸ್ಕಂಧಗಳು · ಪರಿಶಿಷ್ಟ ಮತ್ತು ಮಾಹಾತ್ಮ್ಯದಲ್ಲಿ ${META.extra} · ${META.book_pages} ಪುಟಗಳು`);
-  $('q').placeholder=L('Search the text (Devanagari or Kannada)…','ಪಠ್ಯದಲ್ಲಿ ಹುಡುಕಿ (ದೇವನಾಗರಿ ಅಥವಾ ಕನ್ನಡ)…');
-  $('ad').setAttribute('aria-label',L('Adhyaya','ಅಧ್ಯಾಯ'));
-  document.documentElement.lang=L('en','kn');
+    `ಪುಸ್ತಕದ ಎಲ್ಲ ${META.book_pages} ಪುಟಗಳನ್ನು ಟೈಪ್ ಮಾಡಲಾಗಿದೆ: ಹನ್ನೆರಡು ಸ್ಕಂಧಗಳಲ್ಲಿ ${rows} ಶ್ಲೋಕಗಳು, ಪರಿಶಿಷ್ಟ ಮತ್ತು ಮಾಹಾತ್ಮ್ಯದಲ್ಲಿ ${META.extra}. ಪುಸ್ತಕದ ಶುದ್ಧಿಪತ್ರದೊಂದಿಗೆ ಹೋಲಿಸಿ, ಪುಟಚಿತ್ರಗಳೊಂದಿಗೆ ಯಂತ್ರದಿಂದ ಪರಿಶೀಲಿಸಲಾಗಿದೆ; ಇನ್ನೂ ಒಬ್ಬ ವ್ಯಕ್ತಿ ಪೂರ್ತಿ ಓದಿಲ್ಲ. ಯಂತ್ರ ರಚಿತ ಕನ್ನಡ ಅರ್ಥ: ${mn} ಶ್ಲೋಕಗಳು.`,`पुस्तक के सभी ${META.book_pages} पृष्ठ टाइप हो चुके हैं: बारह स्कन्धों में ${rows} श्लोक, और परिशिष्ट तथा माहात्म्य में ${META.extra}। पुस्तक के शुद्धिपत्र से मिलाया गया है और पृष्ठ-चित्रों से यंत्र द्वारा जाँचा गया है; किसी व्यक्ति ने अभी पूरा नहीं पढ़ा है। यंत्र-निर्मित कन्नड़ अर्थ: ${mn} श्लोक।`,`पुस्तकस्य सर्वाणि ${META.book_pages} पृष्ठानि टङ्कितानि: द्वादशसु स्कन्धेषु ${rows} श्लोकाः, परिशिष्टे माहात्म्ये च ${META.extra}। पुस्तकस्य शुद्धिपत्रेण सह तोलितं, पृष्ठचित्रैः यन्त्रेण परीक्षितं च; केनापि जनेन अद्यापि साकल्येन न पठितम्। यन्त्रनिर्मितः कन्नडार्थः: ${mn} श्लोकानाम्।`);
+  $('stats').textContent=L(`${rows} ślokas · 12 Skandhas · ${META.extra} in appendix and Māhātmya · ${META.book_pages} book pages`,`${rows} ಶ್ಲೋಕಗಳು · ೧೨ ಸ್ಕಂಧಗಳು · ಪರಿಶಿಷ್ಟ ಮತ್ತು ಮಾಹಾತ್ಮ್ಯದಲ್ಲಿ ${META.extra} · ${META.book_pages} ಪುಟಗಳು`,`${rows} श्लोक · १२ स्कन्ध · परिशिष्ट और माहात्म्य में ${META.extra} · ${META.book_pages} पृष्ठ`,`${rows} श्लोकाः · १२ स्कन्धाः · परिशिष्टे माहात्म्ये च ${META.extra} · ${META.book_pages} पृष्ठानि`);
+  $('q').placeholder=L('Search the text (Devanagari or Kannada)…','ಪಠ್ಯದಲ್ಲಿ ಹುಡುಕಿ (ದೇವನಾಗರಿ ಅಥವಾ ಕನ್ನಡ)…','पाठ में खोजें (देवनागरी या कन्नड़)…','पाठे अन्विष्यताम् (देवनागर्यां कन्नडे वा)…');
+  $('ad').setAttribute('aria-label',L('Adhyaya','ಅಧ್ಯಾಯ','अध्याय','अध्यायः'));
+  document.documentElement.lang=L('en','kn','hi','sa');
   fillSk();
 }
 function fillSk(){ $('sk').innerHTML=sks.map(s=>`<option value="${s}">${s}</option>`).join('');
@@ -300,33 +302,33 @@ function textBlock(r){
   if(script==='iast') return `<div class="txt ia">${lines(r.t).split('<br>').map(toIast).join('<br>')}</div>`;
   let h='';
   if(script!=='kn') h+=`<div class="txt">${lines(r.t)}</div>`;
-  if(script!=='dev') h+=`<div class="txt kn">${lines(r.kn.t)}</div>`;
+  if(hasKn()) h+=`<div class="txt kn">${lines(r.kn.t)}</div>`;
   return h;}
-function both(dev,kn,cls){if(script==='iast')return `<div class="${cls} ia">${esc(toIast(dev))}</div>`;let h='';if(script!=='kn')h+=`<div class="${cls}">${esc(dev)}</div>`;if(script!=='dev'&&kn)h+=`<div class="${cls} kn">${esc(kn)}</div>`;return h;}
+function both(dev,kn,cls){if(script==='iast')return `<div class="${cls} ia">${esc(toIast(dev))}</div>`;let h='';if(script!=='kn')h+=`<div class="${cls}">${esc(dev)}</div>`;if(hasKn()&&kn)h+=`<div class="${cls} kn">${esc(kn)}</div>`;return h;}
 function verse(i,hit){const r=M[i];let h='';
   if(r.head) r.head.split(' | ').forEach((x,j)=>{h+=both(x,r.kn.head.split(' | ')[j],'head')});
   h+=`<div class="v${hit?' hit':''}" id="v-${r.k}">`;
-  h+=`<div class="meta"><span class="key">${r.k}</span><span class="pg" data-pg="${r.pg}">${L('Book page','ಪುಟ')} ${r.pg}${r.pg_end?'–'+r.pg_end:''}</span>${r.flag?`<span class="flagdot" title="${L('Has a reading note','ಓದಿನ ಟಿಪ್ಪಣಿ ಇದೆ')}"></span>`:''}</div>`;
+  h+=`<div class="meta"><span class="key">${r.k}</span><span class="pg" data-pg="${r.pg}">${L('Book page','ಪುಟ','पृष्ठ','पृष्ठम्')} ${r.pg}${r.pg_end?'–'+r.pg_end:''}</span>${r.flag?`<span class="flagdot" title="${L('Has a reading note','ಓದಿನ ಟಿಪ್ಪಣಿ ಇದೆ','पाठ-टिप्पणी है','पाठटिप्पणी अस्ति')}"></span>`:''}</div>`;
   if(r.sp) h+=both(r.sp,r.kn.sp,'sp');
   h+=textBlock(r);
   if(r.post) h+=both(r.post,r.kn.post,'txt');
   if(r.fn&&r.fn.length){h+='<div class="fns">';r.fn.forEach((f,j)=>{
     if(script==='iast'){h+=`<div class="fn ia"><b>${esc(f.n)}</b>${esc(toIast(f.t))}</div>`;return;}
     if(script!=='kn')h+=`<div class="fn"><b>${esc(f.n)}</b>${esc(f.t)}</div>`;
-    if(script!=='dev')h+=`<div class="fn kn"><b>${esc(f.n)}</b>${esc(r.kn.fn[j])}</div>`;});h+='</div>';}
-  if(r.w) h+=`<div class="words"><span class="ml">ಪದಶಃ ಅರ್ಥ ${L('· machine-made word-by-word meaning, not from the book, not yet checked by a scholar','· ಯಂತ್ರ ರಚಿತ, ಪುಸ್ತಕದ್ದಲ್ಲ, ವಿದ್ವಾಂಸರು ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ')}</span>${r.w.map(p=>`<b${script==='iast'?' class="ia"':''}>${esc(script==='kn'?toKn(p[0]):script==='iast'?toIast(p[0]):p[0])}</b> <span class="g">– ${esc(p[1])}</span>`).join('; ')}</div>`;
-  if(r.mkn) h+=`<div class="mean"><span class="ml">ಯಂತ್ರ ರಚಿತ ಕನ್ನಡ ಅರ್ಥ · ${L('machine-made Kannada meaning, not from the book, not yet checked by a scholar','ಪುಸ್ತಕದ್ದಲ್ಲ, ವಿದ್ವಾಂಸರು ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ')}</span>${esc(r.mkn)}${r.mkn_note?`<span class="mn">${esc(r.mkn_note)}</span>`:''}</div>`;
-  if(r.flag) h+=script==='kn'?`<details class="flag"><summary>ಓದಿನ ಟಿಪ್ಪಣಿ (ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿದೆ)</summary>${esc(r.flag)}</details>`:`<div class="flag">${esc(r.flag)}</div>`;
+    if(hasKn())h+=`<div class="fn kn"><b>${esc(f.n)}</b>${esc(r.kn.fn[j])}</div>`;});h+='</div>';}
+  if(r.w) h+=`<div class="words"><span class="ml">${L('Word by word, in Kannada','ಪದಶಃ ಅರ್ಥ','शब्दशः अर्थ (कन्नड़)','प्रतिपदार्थः (कन्नडे)')} ${L('· machine-made word-by-word meaning, not from the book, not yet checked by a scholar','· ಯಂತ್ರ ರಚಿತ, ಪುಸ್ತಕದ್ದಲ್ಲ, ವಿದ್ವಾಂಸರು ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ','· यंत्र-निर्मित, पुस्तक का नहीं, किसी विद्वान ने अभी नहीं जाँचा','· यन्त्रनिर्मितः, पुस्तकस्थः न, विदुषा अद्यापि न परीक्षितः')}</span>${r.w.map(p=>`<b${script==='iast'?' class="ia"':''}>${esc(script==='kn'?toKn(p[0]):script==='iast'?toIast(p[0]):p[0])}</b> <span class="g">– ${esc(p[1])}</span>`).join('; ')}</div>`;
+  if(r.mkn) h+=`<div class="mean"><span class="ml">${L('machine-made Kannada meaning, not from the book, not yet checked by a scholar','ಯಂತ್ರ ರಚಿತ ಕನ್ನಡ ಅರ್ಥ · ಪುಸ್ತಕದ್ದಲ್ಲ, ವಿದ್ವಾಂಸರು ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ','यंत्र-निर्मित कन्नड़ अर्थ, पुस्तक का नहीं, किसी विद्वान ने अभी नहीं जाँचा','यन्त्रनिर्मितः कन्नडार्थः, पुस्तकस्थः न, विदुषा अद्यापि न परीक्षितः')}</span>${esc(r.mkn)}${r.mkn_note?`<span class="mn">${esc(r.mkn_note)}</span>`:''}</div>`;
+  if(r.flag) h+=(script==='kn'||script==='hi'||script==='dev')?`<details class="flag"><summary>${L('','ಓದಿನ ಟಿಪ್ಪಣಿ (ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿದೆ)','पाठ-टिप्पणी (अंग्रेज़ी में)','पाठटिप्पणी (आङ्ग्लभाषायाम्)')}</summary>${esc(r.flag)}</details>`:`<div class="flag">${esc(r.flag)}</div>`;
   h+='</div>';
   if(r.colophon) h+=both(r.colophon,r.kn.colophon,'col');
   return h;}
 // chapter subjects as printed in the book's विषयानुक्रमणिका
 const VIS=window.VISHAYA||{};
-const vsrc=()=>L("From the book's विषयानुक्रमणिका (pp. xx–xli), typed from the scan by AI; not proofread by a person.",'ಪುಸ್ತಕದ ವಿಷಯಾನುಕ್ರಮಣಿಕೆಯಿಂದ (ಪುಟ xx–xli); ಪುಟಚಿತ್ರದಿಂದ ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ ಟೈಪ್ ಮಾಡಿದ್ದು, ವ್ಯಕ್ತಿ ಕರಡು ತಿದ್ದಿಲ್ಲ.');
+const vsrc=()=>L("From the book's विषयानुक्रमणिका (pp. xx–xli), typed from the scan by AI; not proofread by a person.",'ಪುಸ್ತಕದ ವಿಷಯಾನುಕ್ರಮಣಿಕೆಯಿಂದ (ಪುಟ xx–xli); ಪುಟಚಿತ್ರದಿಂದ ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ ಟೈಪ್ ಮಾಡಿದ್ದು, ವ್ಯಕ್ತಿ ಕರಡು ತಿದ್ದಿಲ್ಲ.','पुस्तक की विषयानुक्रमणिका से (पृ. xx–xli); स्कैन से कृत्रिम बुद्धि द्वारा टाइप; किसी व्यक्ति ने नहीं जाँचा।','पुस्तकस्य विषयानुक्रमणिकातः (पृ. xx–xli); पृष्ठचित्रात् कृत्रिमबुद्ध्या टङ्कितम्; जनेन न शोधितम्।');
 const visIn=t=>script==='kn'?toKn(t):script==='iast'?toIast(t):t;
 const visCls=()=>'vis'+(script==='kn'?' kn':script==='iast'?' ia':'');
 function vishaya(s,a,open){const t=VIS[s+'.'+a];if(!t)return '';
-  return `<details class="vbox"${open?' open':''}><summary>${L('विषयाः · In this chapter','ಈ ಅಧ್ಯಾಯದ ವಿಷಯಗಳು')}</summary><ul class="${visCls()}">${(t.match(/[^।]+।?/g)||[]).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(visIn(x))}</li>`).join('')}</ul><div class="vsrc">${vsrc()}</div></details>`;}
+  return `<details class="vbox"${open?' open':''}><summary>${L('विषयाः · In this chapter','ಈ ಅಧ್ಯಾಯದ ವಿಷಯಗಳು','इस अध्याय के विषय','अस्य अध्यायस्य विषयाः')}</summary><ul class="${visCls()}">${(t.match(/[^।]+।?/g)||[]).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(visIn(x))}</li>`).join('')}</ul><div class="vsrc">${vsrc()}</div></details>`;}
 function show(s,a,focus){
   $('sk').value=s; fillAd(s); $('ad').value=a;
   $('skgrid').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.sk==s));
@@ -335,10 +337,10 @@ function show(s,a,focus){
   const idx=all.findIndex(p=>p[0]==s&&p[1]==a);
   const c=chName(s,a);
   let h=`<div class="chhead"><div class="chtitle">${scr(secIn(s)+' '+c.dev)}${c.done?'':' <small style="font-size:13px;color:var(--ink-fade);font-family:var(--ui)">typing in progress</small>'}</div>
-  <div class="nav"><button id="prev" ${idx<=0?'disabled':''}>‹ ${L('Previous','ಹಿಂದೆ')}</button> <button id="next" ${idx>=all.length-1?'disabled':''}>${L('Next','ಮುಂದೆ')} ›</button></div></div>`;
+  <div class="nav"><button id="prev" ${idx<=0?'disabled':''}>‹ ${L('Previous','ಹಿಂದೆ','पिछला','पूर्वः')}</button> <button id="next" ${idx>=all.length-1?'disabled':''}>${L('Next','ಮುಂದೆ','अगला','अग्रिमः')} ›</button></div></div>`;
   h+=vishaya(s,a,true);
   tree[s][a].forEach(i=>h+=verse(i,focus&&M[i].k===focus));
-  h+=`<div class="nav" style="text-align:right"><button id="next2" ${idx>=all.length-1?'disabled':''}>${L('Next chapter','ಮುಂದಿನ ಅಧ್ಯಾಯ')} ›</button></div>`;
+  h+=`<div class="nav" style="text-align:right"><button id="next2" ${idx>=all.length-1?'disabled':''}>${L('Next chapter','ಮುಂದಿನ ಅಧ್ಯಾಯ','अगला अध्याय','अग्रिमः अध्यायः')} ›</button></div>`;
   h+=note();
   $('view').innerHTML=h;
   const go=p=>{location.hash=sl(p[0])+'.'+p[1];};
@@ -346,15 +348,15 @@ function show(s,a,focus){
   if(idx<all.length-1){$('next').onclick=()=>go(all[idx+1]);$('next2').onclick=()=>go(all[idx+1]);}
   if(focus){const el=document.getElementById('v-'+focus);if(el)setTimeout(()=>el.scrollIntoView({block:'center'}),0);} else window.scrollTo(0,0);
 }
-function note(){return `<div class="note">${L(`The Devanagari is typed from the scanned book, page by page, exactly as printed; footnote readings marked ❀ are the book's readings from the oldest manuscript. Lines with a reading note have a glyph that is still to be re-checked against the page image; nothing has been corrected from outside the book. The Kannada is the same text written in Kannada letters (a letter-for-letter change of script, no change of wording), and Roman is the same text in IAST letters, with ळ written ḻ. The Kannada meanings (ಅರ್ಥ) are machine-made: they are not in the book, they are not taken from any commentary, and no scholar has checked them yet. Click a book page number to see the scanned page.`,'ದೇವನಾಗರಿ ಪಠ್ಯವನ್ನು ಪುಸ್ತಕದ ಪುಟಚಿತ್ರಗಳಿಂದ, ಮುದ್ರಿಸಿದಂತೆಯೇ, ಪುಟಪುಟವಾಗಿ ಟೈಪ್ ಮಾಡಲಾಗಿದೆ; ❀ ಗುರುತಿನ ಅಡಿಟಿಪ್ಪಣಿ ಪಾಠಗಳು ಅತ್ಯಂತ ಹಳೆಯ ಹಸ್ತಪ್ರತಿಯವು. ಓದಿನ ಟಿಪ್ಪಣಿ ಇರುವ ಸಾಲುಗಳ ಒಂದು ಅಕ್ಷರವನ್ನು ಪುಟಚಿತ್ರದೊಂದಿಗೆ ಮತ್ತೆ ಪರಿಶೀಲಿಸಬೇಕಿದೆ; ಪುಸ್ತಕದ ಹೊರಗಿನಿಂದ ಏನನ್ನೂ ತಿದ್ದಿಲ್ಲ. ಕನ್ನಡ ಲಿಪಿಯ ಪಠ್ಯವು ಅದೇ ಪಠ್ಯದ ಲಿಪ್ಯಂತರ. ಕನ್ನಡ ಅರ್ಥಗಳು ಯಂತ್ರ ರಚಿತ: ಅವು ಪುಸ್ತಕದಲ್ಲಿಲ್ಲ, ಯಾವ ವ್ಯಾಖ್ಯಾನದಿಂದಲೂ ತೆಗೆದವಲ್ಲ, ವಿದ್ವಾಂಸರು ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ. ಪುಟಚಿತ್ರ ನೋಡಲು ಪುಟಸಂಖ್ಯೆಯನ್ನು ಒತ್ತಿ.')}</div>`;}
+function note(){return `<div class="note">${L(`The Devanagari is typed from the scanned book, page by page, exactly as printed; footnote readings marked ❀ are the book's readings from the oldest manuscript. Lines with a reading note have a glyph that is still to be re-checked against the page image; nothing has been corrected from outside the book. The Kannada is the same text written in Kannada letters (a letter-for-letter change of script, no change of wording), and Roman is the same text in IAST letters, with ळ written ḻ. The Kannada meanings (ಅರ್ಥ) are machine-made: they are not in the book, they are not taken from any commentary, and no scholar has checked them yet. Click a book page number to see the scanned page.`,'ದೇವನಾಗರಿ ಪಠ್ಯವನ್ನು ಪುಸ್ತಕದ ಪುಟಚಿತ್ರಗಳಿಂದ, ಮುದ್ರಿಸಿದಂತೆಯೇ, ಪುಟಪುಟವಾಗಿ ಟೈಪ್ ಮಾಡಲಾಗಿದೆ; ❀ ಗುರುತಿನ ಅಡಿಟಿಪ್ಪಣಿ ಪಾಠಗಳು ಅತ್ಯಂತ ಹಳೆಯ ಹಸ್ತಪ್ರತಿಯವು. ಓದಿನ ಟಿಪ್ಪಣಿ ಇರುವ ಸಾಲುಗಳ ಒಂದು ಅಕ್ಷರವನ್ನು ಪುಟಚಿತ್ರದೊಂದಿಗೆ ಮತ್ತೆ ಪರಿಶೀಲಿಸಬೇಕಿದೆ; ಪುಸ್ತಕದ ಹೊರಗಿನಿಂದ ಏನನ್ನೂ ತಿದ್ದಿಲ್ಲ. ಕನ್ನಡ ಲಿಪಿಯ ಪಠ್ಯವು ಅದೇ ಪಠ್ಯದ ಲಿಪ್ಯಂತರ. ಕನ್ನಡ ಅರ್ಥಗಳು ಯಂತ್ರ ರಚಿತ: ಅವು ಪುಸ್ತಕದಲ್ಲಿಲ್ಲ, ಯಾವ ವ್ಯಾಖ್ಯಾನದಿಂದಲೂ ತೆಗೆದವಲ್ಲ, ವಿದ್ವಾಂಸರು ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ. ಪುಟಚಿತ್ರ ನೋಡಲು ಪುಟಸಂಖ್ಯೆಯನ್ನು ಒತ್ತಿ.',`देवनागरी पाठ स्कैन की गई पुस्तक से, पृष्ठ-दर-पृष्ठ, जैसा छपा है वैसा ही टाइप किया गया है; ❀ से चिह्नित पाद-टिप्पणी के पाठ सबसे प्राचीन पाण्डुलिपि से पुस्तक के पाठ हैं। जिन पंक्तियों पर पाठ-टिप्पणी है, उनमें कोई अक्षर पृष्ठ-चित्र से फिर जाँचना बाकी है; पुस्तक के बाहर से कुछ भी ठीक नहीं किया गया है। कन्नड़ वही पाठ कन्नड़ अक्षरों में है (केवल लिपि-परिवर्तन), और रोमन वही पाठ IAST अक्षरों में, जहाँ ळ को ḻ लिखा है। अर्थ यंत्र-निर्मित हैं: वे पुस्तक में नहीं हैं, किसी टीका से नहीं लिए गए, और किसी विद्वान ने अभी नहीं जाँचे। स्कैन पृष्ठ देखने के लिए पृष्ठ-संख्या दबाएँ।`,`देवनागरीपाठः पुटचित्रीकृतात् पुस्तकात् प्रतिपृष्ठं यथामुद्रितं टङ्कितः; ❀ चिह्निताः पादटिप्पणीपाठाः प्राचीनतमकोशात् पुस्तकस्य पाठाः। यासु पङ्क्तिषु पाठटिप्पणी अस्ति तासु किञ्चित् अक्षरं पृष्ठचित्रेण पुनः परीक्षणीयम्; पुस्तकात् बहिः किमपि न शोधितम्। कन्नडपाठः स एव पाठः कन्नडाक्षरैः (केवलं लिपिपरिवर्तनम्), रोमकपाठश्च IAST अक्षरैः, यत्र ळ इति ḻ लिखितम्। अर्थाः यन्त्रनिर्मिताः: ते पुस्तके न सन्ति, कस्याश्चित् टीकायाः न गृहीताः, विदुषा अद्यापि न परीक्षिताः। पृष्ठचित्रं द्रष्टुं पृष्ठसङ्ख्यां स्पृशतु।`)}</div>`;}
 function search(q){
   const qq=q.trim(); if(!qq){window.BMV.refresh();return;}
   window.BMV.setTab('chapters');
   const res=[];for(let i=0;i<M.length&&res.length<200;i++){const r=M[i];const hay=r.t+' '+r.kn.t+' '+(r.sp||'')+' '+(r.fn||[]).map(f=>f.t).join(' ');if(hay.includes(qq))res.push(i);}
-  let h=`<div class="chhead"><div class="chtitle" style="font-family:var(--ui);font-size:17px">${L(`${res.length>=200?'First 200':res.length} result${res.length==1?'':'s'} for “${esc(qq)}”`,`“${esc(qq)}”: ${res.length>=200?'ಮೊದಲ 200':res.length} ಫಲಿತಾಂಶ`)}</div></div>`;
+  let h=`<div class="chhead"><div class="chtitle" style="font-family:var(--ui);font-size:17px">${L(`${res.length>=200?'First 200':res.length} result${res.length==1?'':'s'} for “${esc(qq)}”`,`“${esc(qq)}”: ${res.length>=200?'ಮೊದಲ 200':res.length} ಫಲಿತಾಂಶ`,`“${esc(qq)}” के लिए ${res.length>=200?'पहले 200':res.length} परिणाम`,`“${esc(qq)}” इत्यस्य ${res.length>=200?'प्रथमानि 200':res.length} फलानि`)}</div></div>`;
   const ch=Object.keys(VIS).filter(k=>VIS[k].includes(qq)||toKn(VIS[k]).includes(qq));
-  if(ch.length)h+=`<details class="vbox" open><summary>${L(`${ch.length} chapter${ch.length==1?' lists it among its':'s list it among their'} subjects`,`${ch.length} ಅಧ್ಯಾಯಗಳ ವಿಷಯಸೂಚಿಯಲ್ಲಿದೆ`)}</summary><ul class="${visCls()}">${ch.map(k=>`<li><a class="ref" href="#${k}" onclick="document.getElementById('q').value=''">${k}</a> ${esc(visIn(VIS[k]))}</li>`).join('')}</ul></details>`;
-  if(!res.length)h+=`<div class="empty">${L('No śloka typed so far contains that text.','ಈ ಪಠ್ಯವಿರುವ ಶ್ಲೋಕ ಸಿಗಲಿಲ್ಲ.')}</div>`;
+  if(ch.length)h+=`<details class="vbox" open><summary>${L(`${ch.length} chapter${ch.length==1?' lists it among its':'s list it among their'} subjects`,`${ch.length} ಅಧ್ಯಾಯಗಳ ವಿಷಯಸೂಚಿಯಲ್ಲಿದೆ`,`${ch.length} अध्यायों के विषयों में यह है`,`${ch.length} अध्यायानां विषयेषु एतत् अस्ति`)}</summary><ul class="${visCls()}">${ch.map(k=>`<li><a class="ref" href="#${k}" onclick="document.getElementById('q').value=''">${k}</a> ${esc(visIn(VIS[k]))}</li>`).join('')}</ul></details>`;
+  if(!res.length)h+=`<div class="empty">${L('No śloka typed so far contains that text.','ಈ ಪಠ್ಯವಿರುವ ಶ್ಲೋಕ ಸಿಗಲಿಲ್ಲ.','अब तक टाइप किए किसी श्लोक में यह पाठ नहीं है।','टङ्कितेषु कस्मिन्नपि श्लोके अयं पाठः नास्ति।')}</div>`;
   res.forEach(i=>{h+=`<div class="result" data-k="${M[i].k}">${verse(i)}</div>`;});
   $('view').innerHTML=h;
   document.querySelectorAll('.result').forEach(el=>el.addEventListener('click',e=>{if(e.target.classList.contains('pg'))return;$('q').value='';location.hash=el.dataset.k;}));
@@ -372,7 +374,7 @@ let t;$('q').oninput=()=>{clearTimeout(t);t=setTimeout(()=>search($('q').value),
 $('showflags').onchange=e=>document.body.classList.toggle('showflags',e.target.checked);
 $('showmean').onchange=e=>document.body.classList.toggle('showmean',e.target.checked);
 $('showwords').onchange=e=>document.body.classList.toggle('showwords',e.target.checked);
-document.addEventListener('click',e=>{if(e.target.classList.contains('pg')){const n=String(e.target.dataset.pg).padStart(4,'0');$('lbimg').src='pages/page_'+n+'.jpg';$('lbcap').textContent=L('Book page '+e.target.dataset.pg+' (scan)','ಪುಟ '+e.target.dataset.pg+' (ಪುಟಚಿತ್ರ)');$('lb').classList.add('on');e.stopPropagation();}});
+document.addEventListener('click',e=>{if(e.target.classList.contains('pg')){const n=String(e.target.dataset.pg).padStart(4,'0');$('lbimg').src='pages/page_'+n+'.jpg';$('lbcap').textContent=L('Book page '+e.target.dataset.pg+' (scan)','ಪುಟ '+e.target.dataset.pg+' (ಪುಟಚಿತ್ರ)','पृष्ठ '+e.target.dataset.pg+' (स्कैन)','पृष्ठम् '+e.target.dataset.pg+' (चित्रम्)');$('lb').classList.add('on');e.stopPropagation();}});
 $('lbx').onclick=()=>{$('lb').classList.remove('on');};$('lb').onclick=e=>{if(e.target.id==='lb')$('lb').classList.remove('on');};
 window.BMV={M,tree,sks,$,esc,secName,sl,chName,toKn,toIast,verse,route,vishaya,VIS,vsrc,visCls,L,scr,script:()=>script};
 })();
