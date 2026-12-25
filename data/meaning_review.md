@@ -83,3 +83,7 @@ Sanskrit and the Kannada. The Kannada data has not been changed.
 - Kannada gloss and meaning disagree or look doubtful: 6.19.23, 8.7.27, 8.11.9, 8.12.34, 9.6.32, 9.6.33, 9.12.9, 9.13.37, 9.17.28.
 - Where the Sanskrit or gloss was followed over the Kannada meaning: 8.1.28, 8.12.2, 8.12.19, 8.13.5, 8.14.3, 8.14.4, 8.23.48, 9.16.17.
 - Other departures: 8.4.22, 8.9.9, 8.19.6, 8.20.21, 9.7.19, 9.7.33, 9.9.22, 9.19.41.
+
+## Skandha 10
+- Kannada gloss and meaning disagree or look doubtful: 10.3.19, 10.3.36, 10.7.10, 10.7.23, 10.9.5, 10.24.25.
+- Departures or points to check: 10.3.23, 10.3.37, 10.7.7, 10.8.18, 10.9.31, 10.9.48, 10.13.39, 10.18.9, 10.94.46, 10.98.47, 10.102.7, 10.102.11.
