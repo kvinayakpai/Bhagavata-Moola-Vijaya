@@ -87,3 +87,5 @@ Sanskrit and the Kannada. The Kannada data has not been changed.
 ## Skandha 10
 - Kannada gloss and meaning disagree or look doubtful: 10.3.19, 10.3.36, 10.7.10, 10.7.23, 10.9.5, 10.24.25.
 - Departures or points to check: 10.3.23, 10.3.37, 10.7.7, 10.8.18, 10.9.31, 10.9.48, 10.13.39, 10.18.9, 10.94.46, 10.98.47, 10.102.7, 10.102.11.
+- Further gloss and meaning disagreements: 10.45.19, 10.56.10, 10.61.40, 10.65.15–16, 10.68.31.
+- Further departures from the Kannada meaning: 10.45.42, 10.47.13, 10.49.77, 10.51.36, 10.51.56, 10.63.18, 10.63.23, 10.68.43, 10.71.12.
