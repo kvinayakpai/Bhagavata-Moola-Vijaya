@@ -89,3 +89,7 @@ Sanskrit and the Kannada. The Kannada data has not been changed.
 - Departures or points to check: 10.3.23, 10.3.37, 10.7.7, 10.8.18, 10.9.31, 10.9.48, 10.13.39, 10.18.9, 10.94.46, 10.98.47, 10.102.7, 10.102.11.
 - Further gloss and meaning disagreements: 10.45.19, 10.56.10, 10.61.40, 10.65.15–16, 10.68.31.
 - Further departures from the Kannada meaning: 10.45.42, 10.47.13, 10.49.77, 10.51.36, 10.51.56, 10.63.18, 10.63.23, 10.68.43, 10.71.12.
+
+## Skandhas 10 (rest), 11, 12 and Māhātmya
+- Kannada gloss and meaning disagree or look doubtful: 10.31.24, 11.22.41, M.3.17, M.5.1.
+- Departures from the Kannada or points to check: 10.29.15, 10.31.18, 10.32.13, 10.35.9, 10.37.17, 10.40.21, 10.40.24, 10.40.31, 10.76.24, 10.94.9, 11.7.49, 11.27.14, 11.31.20, M.4.59, M.5.28.
